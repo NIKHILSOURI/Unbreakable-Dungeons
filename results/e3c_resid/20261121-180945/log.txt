@@ -1,0 +1,11 @@
+[      3s] v2 data 20000 1000
+[      3s] basis numbers 1.380416 M
+[     30s] residual mode: anchor codes computed for 19796 routes
+[     32s] sequences: 19796 of 20000 (NW=32), length 404
+[     34s] seed 0: 2.78M params
+[    147s]   step 1000 loss 1.682 (109s)
+[    254s]   step 2000 loss 1.560 (217s)
+[    363s]   step 3000 loss 1.471 (325s)
+[    471s]   step 4000 loss 1.389 (433s)
+[    580s]   step 5000 loss 1.382 (542s)
+[    770s]   step 6000 loss 1.382 (732s)

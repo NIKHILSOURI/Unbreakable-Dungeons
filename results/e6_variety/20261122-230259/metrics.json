@@ -1,0 +1,39 @@
+{
+ "rows": [
+  {
+   "name": "real_test",
+   "n": 300,
+   "variety": 0.9466320276260376,
+   "one_nna": 0.0,
+   "tpkl": 0.0,
+   "feature_gap": 0.0,
+   "copy_rate": 0.0,
+   "nn_iou_median": 0.3048003315925598,
+   "nn_iou_p95": 0.3755545184016228
+  },
+  {
+   "name": "fixture_all_rock",
+   "n": 300,
+   "variety": 0.0,
+   "one_nna": 1.0,
+   "tpkl": NaN,
+   "feature_gap": 6.014453655273126
+  },
+  {
+   "name": "fixture_noise",
+   "n": 300,
+   "variety": 0.984779417514801,
+   "one_nna": 0.9016667008399963,
+   "tpkl": 4.823338031768799,
+   "feature_gap": 1505.769651554673,
+   "copy_rate": 0.0,
+   "nn_iou_median": 0.0251064021140337,
+   "nn_iou_p95": 0.027529541030526163
+  }
+ ],
+ "run_id": "20261122-230259",
+ "git": "uncommitted",
+ "wall_s": 119.04493522644043,
+ "torch": "2.5.1+cu121",
+ "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU"
+}

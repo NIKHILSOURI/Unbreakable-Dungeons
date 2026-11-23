@@ -1,0 +1,86 @@
+{
+ "N1_plain": {
+  "tokens": {
+   "median_ms": 174.3,
+   "p95_ms": 179.3
+  },
+  "decode_pick": {
+   "median_ms": 2.2,
+   "p95_ms": 2.9
+  },
+  "guarantee_check": {
+   "median_ms": 5.3,
+   "p95_ms": 19.4
+  },
+  "total": {
+   "median_ms": 184.7,
+   "p95_ms": 197.5
+  },
+  "levels": 60,
+  "checker_ok": 1.0
+ },
+ "N1_connect": {
+  "tokens": {
+   "median_ms": 175.3,
+   "p95_ms": 178.3
+  },
+  "decode_pick": {
+   "median_ms": 2.1,
+   "p95_ms": 2.6
+  },
+  "guarantee_check": {
+   "median_ms": 8.3,
+   "p95_ms": 45.7
+  },
+  "total": {
+   "median_ms": 187.1,
+   "p95_ms": 224.4
+  },
+  "levels": 60,
+  "checker_ok": 1.0
+ },
+ "N16_plain": {
+  "tokens": {
+   "median_ms": 297.7,
+   "p95_ms": 303.4
+  },
+  "decode_pick": {
+   "median_ms": 2.4,
+   "p95_ms": 2.7
+  },
+  "guarantee_check": {
+   "median_ms": 6.7,
+   "p95_ms": 38.7
+  },
+  "total": {
+   "median_ms": 309.4,
+   "p95_ms": 338.6
+  },
+  "levels": 60,
+  "checker_ok": 1.0
+ },
+ "N16_connect": {
+  "tokens": {
+   "median_ms": 299.1,
+   "p95_ms": 303.8
+  },
+  "decode_pick": {
+   "median_ms": 2.4,
+   "p95_ms": 2.9
+  },
+  "guarantee_check": {
+   "median_ms": 11.2,
+   "p95_ms": 74.6
+  },
+  "total": {
+   "median_ms": 315.4,
+   "p95_ms": 374.8
+  },
+  "levels": 60,
+  "checker_ok": 1.0
+ },
+ "batch500": {
+  "tokens_ms_per_level": 35.62,
+  "decode_ms_per_level": 0.021
+ }
+}

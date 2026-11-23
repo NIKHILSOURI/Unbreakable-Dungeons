@@ -1,0 +1,64 @@
+[      2s] data 2000 300 10000
+[      3s] basis 15.994944 M numbers, columns 1024
+[      4s] routes kept 9983 of 10000
+[      6s] real quality {'air_frac': 0.03117523193359375, 'walk_frac': 0.0111700439453125, 'air_components': 1.0, 'air_specks': 0.0, 'floating_solid': 2.9630592264414428e-05, 'reach_frac': 0.9940045063925712, 'junctions': 0.727125943523752, 'dead_ends': 0.0022326870536477188}
+[      6s] seed 0: 0.83M params, seq 192 tokens
+[     34s]   step 1000 loss 1.816 (23s)
+[     56s]   step 2000 loss 1.761 (45s)
+[     78s]   step 3000 loss 1.689 (68s)
+[    381s] seed 0 val 1.732
+[    381s] {"model_N1": 0.0683, "model_N4": 0.049, "model_N16": 0.039, "null_N1": 0.096, "null_N4": 0.0801, "null_N16": 0.0683}
+[    381s] quality {"N1": {"air_frac": 0.0276666259765625, "walk_frac": 0.01028717041015625, "air_components": 13.23, "air_specks": 0.02261998789144171, "floating_solid": 1.88649028896707e-05, "reach_frac": 0.6124306471034006, "junctions": 0.6349387884629123, "dead_ends": 0.08053587619994695, "feature_gap": 1531577503.9576647}, "N16": {"air_frac": 0.02925201416015625, "walk_frac": 0.0107525634765625, "air_components": 11.56, "air_specks": 0.017814449911782642, "floating_solid": 2.26447040799047e-05, "reach_frac": 0.6760385103943463, "junctions": 0.6675789765434886, "dead_ends": 0.0753129808705521, "feature_gap": 1322226811.118353}}
+[    413s] seed 1: 0.83M params, seq 192 tokens
+[    435s]   step 1000 loss 1.820 (22s)
+[    457s]   step 2000 loss 1.741 (44s)
+[    479s]   step 3000 loss 1.675 (66s)
+[    760s] seed 1 val 1.733
+[    760s] {"model_N1": 0.0668, "model_N4": 0.0484, "model_N16": 0.0371, "null_N1": 0.0974, "null_N4": 0.0791, "null_N16": 0.065}
+[    760s] quality {"N1": {"air_frac": 0.026121826171875, "walk_frac": 0.00970489501953125, "air_components": 12.05, "air_specks": 0.021446424173986026, "floating_solid": 1.914341448154768e-05, "reach_frac": 0.6637575019000889, "junctions": 0.6331482136835083, "dead_ends": 0.08465329377216381, "feature_gap": 1383930808.6134117}, "N16": {"air_frac": 0.02778961181640625, "walk_frac": 0.0102325439453125, "air_components": 11.06, "air_specks": 0.019966138699683972, "floating_solid": 2.8560854508041096e-05, "reach_frac": 0.7291457979616321, "junctions": 0.677305713039781, "dead_ends": 0.07239837347359696, "feature_gap": 1259995771.9559755}}
+[    787s] seed 2: 0.83M params, seq 192 tokens
+[    809s]   step 1000 loss 1.813 (22s)
+[    831s]   step 2000 loss 1.745 (44s)
+[    853s]   step 3000 loss 1.675 (65s)
+[   1088s] seed 2 val 1.733
+[   1088s] {"model_N1": 0.0691, "model_N4": 0.0484, "model_N16": 0.0365, "null_N1": 0.101, "null_N4": 0.0842, "null_N16": 0.0701}
+[   1088s] quality {"N1": {"air_frac": 0.0269940185546875, "walk_frac": 0.01003509521484375, "air_components": 11.98, "air_specks": 0.02041328230457672, "floating_solid": 2.2918649210292153e-05, "reach_frac": 0.690573073694381, "junctions": 0.6487184545471492, "dead_ends": 0.07795752361652283, "feature_gap": 1375051665.3818443}, "N16": {"air_frac": 0.02963653564453125, "walk_frac": 0.010946044921875, "air_components": 10.48, "air_specks": 0.016862789878954995, "floating_solid": 2.391743330862978e-05, "reach_frac": 0.7392693187654852, "junctions": 0.6826586356617347, "dead_ends": 0.07112696895070882, "feature_gap": 1187107853.183501}}
+[   1116s] SUMMARY {
+"model_N1": {
+"share_mean": 0.06808367344713562,
+"share_sd": 0.000965058789783161,
+"repair": 0.07666666666666667,
+"final_playable": 1.0
+},
+"model_N4": {
+"share_mean": 0.04857099472852112,
+"share_sd": 0.00027365408861733647,
+"repair": 0.07166666666666667,
+"final_playable": 1.0
+},
+"model_N16": {
+"share_mean": 0.03754090204408365,
+"share_sd": 0.0010762744885707,
+"repair": 0.06833333333333334,
+"final_playable": 1.0
+},
+"null_N1": {
+"share_mean": 0.09811770519961638,
+"share_sd": 0.0021080011220734212,
+"repair": 0.10333333333333335,
+"final_playable": 1.0
+},
+"null_N4": {
+"share_mean": 0.08110648046128625,
+"share_sd": 0.002204446011381563,
+"repair": 0.08333333333333333,
+"final_playable": 1.0
+},
+"null_N16": {
+"share_mean": 0.06783681615722083,
+"share_sd": 0.0020979625618231905,
+"repair": 0.07333333333333335,
+"final_playable": 1.0
+}
+}
+[   1116s] done D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e0_pilot\20261121-163828

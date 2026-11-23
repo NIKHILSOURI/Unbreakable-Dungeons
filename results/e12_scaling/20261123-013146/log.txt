@@ -1,0 +1,33 @@
+[      3s] D=16: generated 2000 + 100 levels in 3s, open fraction 0.0899
+[      4s] {"D": 16, "kind": "TT", "R": 64, "M": 128, "numbers": 94272, "fit_s": 0.2267, "peak_mb": 300.27, "fits": true, "iou": 0.6677, "lock_share": 0.0837}
+[      4s] {"D": 16, "kind": "TT", "R": 256, "M": 256, "numbers": 856128, "fit_s": 0.4344, "peak_mb": 332.5317, "fits": true, "iou": 0.9331, "lock_share": 0.0331}
+[      6s] {"D": 16, "kind": "TT", "R": 512, "M": 512, "numbers": 3149888, "fit_s": 2.1128, "peak_mb": 649.4741, "fits": true, "iou": 0.9798, "lock_share": 0.0169}
+[      7s] {"D": 16, "kind": "PCA", "R": 0, "M": 16, "numbers": 196608, "fit_s": 0.3851, "peak_mb": 303.6582, "fits": true, "iou": 0.381, "lock_share": 0.1701}
+[      7s] {"D": 16, "kind": "PCA", "R": 0, "M": 64, "numbers": 786432, "fit_s": 0.3312, "peak_mb": 305.9082, "fits": true, "iou": 0.6996, "lock_share": 0.0784}
+[      7s] {"D": 16, "kind": "PCA", "R": 0, "M": 128, "numbers": 1572864, "fit_s": 0.3323, "peak_mb": 308.9082, "fits": true, "iou": 0.8404, "lock_share": 0.0544}
+[      8s] {"D": 16, "kind": "PCA", "R": 0, "M": 256, "numbers": 3145728, "fit_s": 0.3341, "peak_mb": 314.9082, "fits": true, "iou": 0.9406, "lock_share": 0.031}
+[     13s] D=32: generated 2000 + 100 levels in 5s, open fraction 0.0240
+[     14s] {"D": 32, "kind": "TT", "R": 64, "M": 128, "numbers": 127040, "fit_s": 0.5307, "peak_mb": 474.895, "fits": true, "iou": 0.2512, "lock_share": 0.3804}
+[     15s] {"D": 32, "kind": "TT", "R": 256, "M": 256, "numbers": 1380416, "fit_s": 1.2495, "peak_mb": 537.1567, "fits": true, "iou": 0.6034, "lock_share": 0.1548}
+[     20s] {"D": 32, "kind": "TT", "R": 512, "M": 512, "numbers": 5247040, "fit_s": 5.0231, "peak_mb": 785.5015, "fits": true, "iou": 0.7889, "lock_share": 0.0935}
+[     21s] {"D": 32, "kind": "PCA", "R": 0, "M": 16, "numbers": 1572864, "fit_s": 0.6525, "peak_mb": 345.1978, "fits": true, "iou": 0.0688, "lock_share": 0.7203}
+[     22s] {"D": 32, "kind": "PCA", "R": 0, "M": 64, "numbers": 6291456, "fit_s": 0.6576, "peak_mb": 345.1978, "fits": true, "iou": 0.3063, "lock_share": 0.315}
+[     23s] {"D": 32, "kind": "PCA", "R": 0, "M": 128, "numbers": 12582912, "fit_s": 0.6681, "peak_mb": 348.731, "fits": true, "iou": 0.4799, "lock_share": 0.2041}
+[     23s] {"D": 32, "kind": "PCA", "R": 0, "M": 256, "numbers": 25165824, "fit_s": 0.6822, "peak_mb": 397.731, "fits": true, "iou": 0.6431, "lock_share": 0.1443}
+[     37s] D=64: generated 2000 + 100 levels in 13s, open fraction 0.0079
+[     41s] {"D": 64, "kind": "TT", "R": 64, "M": 128, "numbers": 159808, "fit_s": 3.8217, "peak_mb": 475.02, "fits": true, "iou": 0.126, "lock_share": 0.5857}
+[     47s] {"D": 64, "kind": "TT", "R": 256, "M": 256, "numbers": 1904704, "fit_s": 5.7414, "peak_mb": 539.1567, "fits": true, "iou": 0.406, "lock_share": 0.2521}
+[     61s] {"D": 64, "kind": "TT", "R": 512, "M": 512, "numbers": 7344192, "fit_s": 13.9977, "peak_mb": 793.5015, "fits": true, "iou": 0.5851, "lock_share": 0.1588}
+[     75s] {"D": 64, "kind": "PCA", "R": 0, "M": 16, "numbers": 12582912, "fit_s": 14.078, "peak_mb": 348.4307, "fits": true, "iou": 0.0241, "lock_share": 0.8749}
+[     90s] {"D": 64, "kind": "PCA", "R": 0, "M": 64, "numbers": 50331648, "fit_s": 14.3662, "peak_mb": 528.187, "fits": true, "iou": 0.1423, "lock_share": 0.5617}
+[    105s] {"D": 64, "kind": "PCA", "R": 0, "M": 128, "numbers": 100663296, "fit_s": 14.6454, "peak_mb": 912.1929, "fits": true, "iou": 0.3119, "lock_share": 0.3233}
+[    120s] {"D": 64, "kind": "PCA", "R": 0, "M": 256, "numbers": 201326592, "fit_s": 15.1177, "peak_mb": 1680.2051, "fits": true, "iou": 0.4557, "lock_share": 0.2247}
+[    163s] D=128: generated 2000 + 100 levels in 37s, open fraction 0.0030
+[    196s] {"D": 128, "kind": "TT", "R": 64, "M": 128, "numbers": 192576, "fit_s": 31.632, "peak_mb": 456.645, "fits": true, "iou": 0.1162, "lock_share": 0.5709}
+[    243s] {"D": 128, "kind": "TT", "R": 256, "M": 256, "numbers": 2428992, "fit_s": 44.8549, "peak_mb": 522.6567, "fits": true, "iou": 0.3827, "lock_share": 0.2367}
+[    326s] {"D": 128, "kind": "TT", "R": 512, "M": 512, "numbers": 9441344, "fit_s": 80.9083, "peak_mb": 801.5015, "fits": true, "iou": 0.5144, "lock_share": 0.1774}
+[   1742s] {"D": 128, "kind": "PCA", "R": 0, "M": 16, "numbers": 100663296, "fit_s": 1415.097, "peak_mb": 909.1768, "fits": true, "iou": 0.0276, "lock_share": 0.8731}
+[   3171s] {"D": 128, "kind": "PCA", "R": 0, "M": 64, "numbers": 402653184, "fit_s": 1425.8878, "peak_mb": 3213.1772, "fits": true, "iou": 0.1318, "lock_share": 0.5573}
+[   4703s] {"D": 128, "kind": "PCA", "R": 0, "M": 128, "numbers": 805306368, "fit_s": 1529.3847, "peak_mb": 6285.1777, "fits": true, "iou": 0.2774, "lock_share": 0.3312}
+[   6828s] {"D": 128, "kind": "PCA", "R": 0, "M": 256, "numbers": 1610612736, "fit_s": 2105.7422, "peak_mb": 12429.1792, "fits": true, "iou": 0.4227, "lock_share": 0.2178}
+[   6829s] done D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e12_scaling\20261123-013146

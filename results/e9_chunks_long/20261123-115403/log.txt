@@ -1,0 +1,11 @@
+[    115s] chunk data ready in 115s
+[    133s] sequences: chunks 19679 train / 984 test, standalone 18806 train / 990 val
+[    137s] before: val loss chunks 3.067, standalone 2.327
+[    242s]   step 1000 loss 1.842 (103s)
+[    355s]   step 2000 loss 1.685 (215s)
+[    475s]   step 3000 loss 1.711 (336s)
+[    606s]   step 4000 loss 1.763 (467s)
+[    730s]   step 5000 loss 1.758 (591s)
+[    840s]   step 6000 loss 1.712 (701s)
+[    845s] after: val loss chunks 1.743, standalone 1.754
+[    845s] done D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e9_chunks_long\20261123-115403

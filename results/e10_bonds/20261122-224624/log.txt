@@ -1,0 +1,17 @@
+[      8s] dungeons entropy per site [0.27, 0.4, 0.48, 0.52, 0.43, 0.41] rank for 99% [6, 31, 139, 343, 132, 130]
+[     13s] noise entropy per site [0.3, 0.46, 0.58, 0.68, 0.25, 0.25] rank for 99% [7, 53, 406, 1682, 214, 213]
+[     17s] smooth entropy per site [0.3, 0.45, 0.57, 0.62, 0.44, 0.44] rank for 99% [7, 46, 296, 756, 229, 228]
+[     17s] full basis {"layout": 0.0056, "tpkl": 0.4144, "stair_f1": 0.0}
+[     18s] {"bond": 0, "rank": 4, "full_rank": 8, "layout": 0.0152, "tpkl": 0.5101, "stair_f1": 0.0}
+[     18s] {"bond": 1, "rank": 4, "full_rank": 64, "layout": 0.0255, "tpkl": 0.8309, "stair_f1": 0.0}
+[     18s] {"bond": 1, "rank": 16, "full_rank": 64, "layout": 0.0164, "tpkl": 0.4002, "stair_f1": 0.0}
+[     18s] {"bond": 2, "rank": 4, "full_rank": 512, "layout": 0.0285, "tpkl": 3.9494, "stair_f1": 0.0}
+[     18s] {"bond": 2, "rank": 16, "full_rank": 512, "layout": 0.0217, "tpkl": 0.5601, "stair_f1": 0.0}
+[     19s] {"bond": 2, "rank": 64, "full_rank": 512, "layout": 0.0121, "tpkl": 0.4252, "stair_f1": 0.0}
+[     19s] {"bond": 3, "rank": 4, "full_rank": 512, "layout": 0.0286, "tpkl": 5.0318, "stair_f1": 0.0}
+[     19s] {"bond": 3, "rank": 16, "full_rank": 512, "layout": 0.0254, "tpkl": 1.1366, "stair_f1": 0.0}
+[     19s] {"bond": 3, "rank": 64, "full_rank": 512, "layout": 0.0164, "tpkl": 0.8288, "stair_f1": 0.0}
+[     19s] {"bond": 4, "rank": 4, "full_rank": 512, "layout": 0.0282, "tpkl": 1.9951, "stair_f1": 0.0}
+[     19s] {"bond": 4, "rank": 16, "full_rank": 512, "layout": 0.0241, "tpkl": 0.9102, "stair_f1": 0.0}
+[     19s] {"bond": 4, "rank": 64, "full_rank": 512, "layout": 0.0154, "tpkl": 0.5725, "stair_f1": 0.0}
+[     20s] done D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e10_bonds\20261122-224624

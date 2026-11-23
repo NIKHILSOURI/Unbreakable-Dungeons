@@ -1,0 +1,22 @@
+M: 128
+Mbasis: 1024
+Ns:
+- 1
+- 4
+- 16
+R: 1024
+T: 1.0
+batch: 32
+bf16: false
+clip: null
+cosine: false
+exp: e0_pilot
+lr: 0.001
+n_quality: 100
+n_routes: 200
+seeds:
+- 0
+- 1
+- 2
+size: S
+steps: 3274

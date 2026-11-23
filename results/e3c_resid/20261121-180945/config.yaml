@@ -1,0 +1,31 @@
+M: 256
+Mb: 256
+NW: 32
+Ns:
+- 1
+- 16
+R: 256
+T: 1.0
+batch: 64
+bf16: true
+clip: 1.0
+cosine: true
+evals:
+- name: plain
+- cleanup:
+    connect: true
+    debris: true
+    prune: true
+    specks: true
+  export: true
+  name: connect
+exp: e3c_resid
+lr: 0.0006
+n_export: 12
+n_quality: 60
+n_routes: 100
+residual: true
+seeds:
+- 0
+size: M
+steps: 8000

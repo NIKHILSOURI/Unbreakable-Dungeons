@@ -1,0 +1,55 @@
+M: 512
+Mb: 512
+NW: 32
+Ns:
+- 1
+- 16
+R: 512
+T: 1.0
+batch: 48
+bf16: true
+clip: 1.0
+cosine: true
+cpu_workers: 12
+eval_chunk: 25
+evals:
+- cleanup:
+    connect: true
+    debris: true
+    prune: true
+    specks: true
+  export: true
+  keep: 128
+  name: connect_k128
+  select: share
+- keep: 128
+  name: plain_k128
+  select: share
+- cleanup:
+    connect: true
+    debris: true
+    prune: true
+    specks: true
+  keep: 192
+  name: connect_k192
+  select: share
+- cleanup:
+    connect: true
+    debris: true
+    prune: true
+    specks: true
+  keep: 128
+  name: connect_k128_null128
+  null_keep: 128
+  select: share
+exp: e3k_keep_s1
+load_map:
+  1: D:/STUDY/RESEARCH WORKS/IEEE PAPERS/FDG 2027/unbreakable/results/e3i_share_s1/20261122-161252/model_seed1_selftrain.pt
+lr: 0.0006
+n_export: 12
+n_quality: 60
+n_routes: 100
+seeds:
+- 1
+size: M
+steps: 8000

@@ -1,0 +1,6 @@
+N: 16
+chunk_model: true
+keep: 128
+model: ../results/e9_chunks/20261123-103937/model_chunk.pt
+n_chains: 20
+n_chunks: 100

@@ -1,0 +1,5 @@
+N: 16
+data: chunklong
+keep: 128
+model: ../results/e9_chunks_long/20261123-115403/model_chunk.pt
+n_per_bin: 100

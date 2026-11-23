@@ -1,0 +1,167 @@
+{
+ "rows": [
+  {
+   "name": "real_test_heldout",
+   "n": 300,
+   "variety": 0.945494532585144,
+   "one_nna": 0.48500001430511475,
+   "tpkl": 0.0009445671457797289,
+   "feature_gap": 0.06519156478071508,
+   "copy_rate": 0.0,
+   "nn_iou_median": 0.29879191517829895,
+   "nn_iou_p95": 0.36855815052986146
+  },
+  {
+   "name": "fixture_all_rock",
+   "n": 300,
+   "variety": 0.0,
+   "one_nna": 1.0,
+   "tpkl": Infinity,
+   "feature_gap": 6.014453655273126
+  },
+  {
+   "name": "fixture_noise",
+   "n": 300,
+   "variety": 0.984779417514801,
+   "one_nna": 0.9016667008399963,
+   "tpkl": 4.823338031768799,
+   "feature_gap": 1505.769651554673,
+   "copy_rate": 0.0,
+   "nn_iou_median": 0.0251064021140337,
+   "nn_iou_p95": 0.027529541030526163
+  },
+  {
+   "name": "fixture_smooth",
+   "n": 300,
+   "variety": 0.9740057587623596,
+   "one_nna": 0.9566667079925537,
+   "tpkl": 1.0707111358642578,
+   "feature_gap": 52.620603381087825,
+   "copy_rate": 0.0,
+   "nn_iou_median": 0.08797667920589447,
+   "nn_iou_p95": 0.13157017752528194
+  },
+  {
+   "name": "before_model_N1",
+   "n": 300,
+   "variety": 0.9531596899032593,
+   "one_nna": 0.628333330154419,
+   "tpkl": 0.39722323417663574,
+   "feature_gap": 3.8473912807909496,
+   "unique_routes": 1.0,
+   "copy_rate": 0.0,
+   "nn_iou_median": 0.2893374115228653,
+   "nn_iou_p95": 0.37836711853742605
+  },
+  {
+   "name": "before_model_N4",
+   "n": 300,
+   "variety": 0.9371861219406128,
+   "one_nna": 0.6200000047683716,
+   "tpkl": 0.3969453275203705,
+   "feature_gap": 3.1134688798903634,
+   "unique_routes": 1.0,
+   "copy_rate": 0.0,
+   "nn_iou_median": 0.3060712218284607,
+   "nn_iou_p95": 0.39946536272764205
+  },
+  {
+   "name": "before_model_N16",
+   "n": 300,
+   "variety": 0.9262394905090332,
+   "one_nna": 0.6333333253860474,
+   "tpkl": 0.3977871239185333,
+   "feature_gap": 3.057130975600137,
+   "unique_routes": 1.0,
+   "copy_rate": 0.0,
+   "nn_iou_median": 0.3184080272912979,
+   "nn_iou_p95": 0.4044425740838051
+  },
+  {
+   "name": "before_model_N64",
+   "n": 300,
+   "variety": 0.9173222780227661,
+   "one_nna": 0.59333336353302,
+   "tpkl": 0.4119662642478943,
+   "feature_gap": 3.044533120619781,
+   "unique_routes": 1.0,
+   "copy_rate": 0.0,
+   "nn_iou_median": 0.32423245906829834,
+   "nn_iou_p95": 0.40601919591426855
+  },
+  {
+   "name": "before_null_N16",
+   "n": 300,
+   "variety": 0.9176499843597412,
+   "one_nna": 0.6150000095367432,
+   "tpkl": 0.25061309337615967,
+   "feature_gap": 3.466329364146854
+  },
+  {
+   "name": "after_model_N1",
+   "n": 300,
+   "variety": 0.9398525953292847,
+   "one_nna": 0.59333336353302,
+   "tpkl": 0.3987768888473511,
+   "feature_gap": 3.8101349769011232,
+   "unique_routes": 1.0,
+   "copy_rate": 0.0,
+   "nn_iou_median": 0.30916231870651245,
+   "nn_iou_p95": 0.3948567494750023
+  },
+  {
+   "name": "after_model_N4",
+   "n": 300,
+   "variety": 0.9227254390716553,
+   "one_nna": 0.6016666889190674,
+   "tpkl": 0.4070131182670593,
+   "feature_gap": 3.5657654918378094,
+   "unique_routes": 1.0,
+   "copy_rate": 0.0,
+   "nn_iou_median": 0.326048344373703,
+   "nn_iou_p95": 0.403397873044014
+  },
+  {
+   "name": "after_model_N16",
+   "n": 300,
+   "variety": 0.914273738861084,
+   "one_nna": 0.6316666603088379,
+   "tpkl": 0.4207274615764618,
+   "feature_gap": 3.380522456105176,
+   "unique_routes": 1.0,
+   "copy_rate": 0.0,
+   "nn_iou_median": 0.3326403796672821,
+   "nn_iou_p95": 0.42039730548858645
+  },
+  {
+   "name": "after_model_N64",
+   "n": 300,
+   "variety": 0.9060388803482056,
+   "one_nna": 0.6183333396911621,
+   "tpkl": 0.4335145652294159,
+   "feature_gap": 3.225357593966409,
+   "unique_routes": 1.0,
+   "copy_rate": 0.0,
+   "nn_iou_median": 0.3353448957204819,
+   "nn_iou_p95": 0.41000872999429705
+  },
+  {
+   "name": "after_null_N16",
+   "n": 300,
+   "variety": 0.9187899827957153,
+   "one_nna": 0.6366666555404663,
+   "tpkl": 0.25140485167503357,
+   "feature_gap": 3.813797687448224
+  }
+ ],
+ "sanity_all_rock_worst": {
+  "one_nna": true,
+  "tpkl": true,
+  "feature_gap": false
+ },
+ "run_id": "20261122-230532",
+ "git": "uncommitted",
+ "wall_s": 3457.113291978836,
+ "torch": "2.5.1+cu121",
+ "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU"
+}

@@ -1,0 +1,65 @@
+M: 512
+Mb: 512
+NW: 32
+Ns:
+- 1
+- 16
+R: 512
+T: 1.0
+batch: 48
+bf16: true
+clip: 1.0
+cosine: true
+cpu_workers: 12
+eval_chunk: 25
+evals:
+- cleanup:
+    connect: true
+    debris: true
+    prune: true
+    specks: true
+  detail_T: 1.0
+  export: false
+  name: connect_share_T1p0
+  select: share
+- cleanup:
+    connect: true
+    debris: true
+    prune: true
+    specks: true
+  detail_T: 1.25
+  export: false
+  name: connect_share_T1p25
+  select: share
+- cleanup:
+    connect: true
+    debris: true
+    prune: true
+    specks: true
+  detail_T: 1.5
+  export: true
+  name: connect_share_T1p5
+  select: share
+- cleanup:
+    connect: true
+    debris: true
+    prune: true
+    specks: true
+  detail_T: 1.8
+  export: false
+  name: connect_share_T1p8
+  select: share
+- detail_T: 1.5
+  name: plain_share_T1p5
+  select: share
+exp: e3j_temp_s0
+load_map:
+  0: D:/STUDY/RESEARCH WORKS/IEEE PAPERS/FDG 2027/unbreakable/results/e3i_share_s0/20261122-160046/model_seed0_selftrain.pt
+lr: 0.0006
+n_export: 12
+n_quality: 60
+n_routes: 100
+seeds:
+- 0
+size: M
+steps: 8000

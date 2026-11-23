@@ -1,0 +1,32 @@
+[      4s] v2 data 20000 1000
+[      4s] basis numbers 5.24704 M
+[     22s] sequences: 19796 of 20000 (NW=32), length 660
+[     26s] seed 1: 2.82M params
+[    174s]   step 1000 loss 1.996 (144s)
+[    319s]   step 2000 loss 1.884 (289s)
+[    464s]   step 3000 loss 1.782 (434s)
+[    610s]   step 4000 loss 1.763 (579s)
+[    755s]   step 5000 loss 1.803 (724s)
+[    899s]   step 6000 loss 1.702 (869s)
+[   1043s]   step 7000 loss 1.744 (1013s)
+[   1187s]   step 8000 loss 1.708 (1157s)
+[   1189s] model ready in 1162s, val loss 1.767
+[   1834s] seed1_plain {"model_N1": [0.1145, 1.0, 1.0], "model_N16": [0.0854, 1.0, 1.0], "null_N1": [0.1262, 1.0, 1.0], "null_N16": [0.0973, 1.0, 1.0]}
+[   1834s] seed1_plain quality {"air_frac": 0.0311, "walk_frac": 0.0111, "air_components": 20.05, "air_specks": 0.0339, "floating_solid": 0.0, "reach_frac": 0.5832, "junctions": 0.5639, "dead_ends": 0.1063, "feature_gap": 57.2827}
+[   2561s] seed1_connect {"model_N1": [0.2425, 1.0, 1.0], "model_N16": [0.1919, 1.0, 1.0], "null_N1": [0.3181, 1.0, 1.0], "null_N16": [0.17, 1.0, 1.0]}
+[   2561s] seed1_connect quality {"air_frac": 0.0308, "walk_frac": 0.0112, "air_components": 2.6167, "air_specks": 0.0011, "floating_solid": 0.0, "reach_frac": 0.7718, "junctions": 0.5814, "dead_ends": 0.0696, "feature_gap": 7.6499}
+[   2581s] seed 2: 2.82M params
+[   2725s]   step 1000 loss 2.004 (144s)
+[   2870s]   step 2000 loss 1.892 (289s)
+[   3015s]   step 3000 loss 1.806 (434s)
+[   3161s]   step 4000 loss 1.836 (579s)
+[   3305s]   step 5000 loss 1.708 (724s)
+[   3449s]   step 6000 loss 1.751 (868s)
+[   3593s]   step 7000 loss 1.695 (1012s)
+[   3738s]   step 8000 loss 1.678 (1156s)
+[   3740s] model ready in 1157s, val loss 1.770
+[   4252s] seed2_plain {"model_N1": [0.1227, 1.0, 1.0], "model_N16": [0.0915, 1.0, 1.0], "null_N1": [0.1277, 1.0, 1.0], "null_N16": [0.1018, 1.0, 1.0]}
+[   4252s] seed2_plain quality {"air_frac": 0.0294, "walk_frac": 0.0105, "air_components": 16.8, "air_specks": 0.0282, "floating_solid": 0.0, "reach_frac": 0.6336, "junctions": 0.5858, "dead_ends": 0.0993, "feature_gap": 47.9749}
+[   4861s] seed2_connect {"model_N1": [0.239, 1.0, 1.0], "model_N16": [0.194, 1.0, 1.0], "null_N1": [0.3211, 1.0, 1.0], "null_N16": [0.1826, 1.0, 1.0]}
+[   4861s] seed2_connect quality {"air_frac": 0.0293, "walk_frac": 0.0106, "air_components": 2.1833, "air_specks": 0.0008, "floating_solid": 0.0, "reach_frac": 0.8038, "junctions": 0.5966, "dead_ends": 0.0688, "feature_gap": 6.363}
+[   4875s] done D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e3d_m512\20261121-201315

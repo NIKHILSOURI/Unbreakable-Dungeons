@@ -1,0 +1,6 @@
+[      2s] v2 data 20000 1000
+[      2s] basis numbers 5.24704 M
+[     14s] sequences: 19796 of 20000 (NW=32), length 660
+[     16s] seed 0: 2.82M params
+[     16s] loaded D:/STUDY/RESEARCH WORKS/IEEE PAPERS/FDG 2027/unbreakable/results/e3e_selftrain/20261121-190352/model_seed0_selftrain.pt
+[    128s] model ready in 0s, val loss 2.254

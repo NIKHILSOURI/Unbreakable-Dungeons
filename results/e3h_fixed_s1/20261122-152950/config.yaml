@@ -1,0 +1,40 @@
+M: 512
+Mb: 512
+NW: 32
+Ns:
+- 1
+- 16
+R: 512
+T: 1.0
+batch: 48
+bf16: true
+clip: 1.0
+cosine: true
+eval_before: true
+eval_chunk: 25
+evals:
+- name: plain
+- cleanup:
+    connect: true
+    debris: true
+    prune: true
+    specks: true
+  export: true
+  name: connect
+exp: e3h_fixed_s1
+load: D:/STUDY/RESEARCH WORKS/IEEE PAPERS/FDG 2027/unbreakable/results/e3d_m512/20261121-201315/model_seed{seed}.pt
+lr: 0.0006
+n_export: 12
+n_quality: 60
+n_routes: 100
+seeds:
+- 1
+selftrain:
+  N: 16
+  batch_routes: 32
+  keep_quantile: 0.5
+  lr: 0.0003
+  routes: 1600
+  steps: 2000
+size: M
+steps: 8000

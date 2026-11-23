@@ -1,0 +1,45 @@
+[      2s] v2 data 20000 1000
+[      2s] basis numbers 5.24704 M
+[     10s] sequences: 19796 of 20000 (NW=32), length 660
+[     11s] seed 1: 2.82M params
+[     37s] checkpoint step 250: val loss 2.114
+[     57s] seed1_step250_connect_k128 paired {"N1": {"mean_diff": 0.04721, "model_better": 0.24, "null_better": 0.76, "p_wilcoxon": 2e-05}, "N16": {"mean_diff": 0.05006, "model_better": 0.03, "null_better": 0.97, "p_wilcoxon": 0.0}}
+[     57s] seed1_step250_connect_k128 {"model_N1": [0.2648, 1.0, 1.0], "model_N16": [0.1362, 1.0, 1.0], "null_N1": [0.2176, 1.0, 1.0], "null_N16": [0.0862, 1.0, 1.0]}
+[     57s] seed1_step250_connect_k128 quality {"air_frac": 0.0273, "walk_frac": 0.0103, "air_components": 5.5833, "air_specks": 0.0013, "floating_solid": 0.0, "reach_frac": 0.4166, "junctions": 0.6742, "dead_ends": 0.0312, "feature_gap": 14.2895}
+[     88s] checkpoint step 500: val loss 2.036
+[    104s] seed1_step500_connect_k128 paired {"N1": {"mean_diff": 0.0514, "model_better": 0.3, "null_better": 0.7, "p_wilcoxon": 0.00059}, "N16": {"mean_diff": 0.06116, "model_better": 0.02, "null_better": 0.98, "p_wilcoxon": 0.0}}
+[    105s] seed1_step500_connect_k128 {"model_N1": [0.3083, 1.0, 1.0], "model_N16": [0.1406, 1.0, 1.0], "null_N1": [0.2569, 1.0, 1.0], "null_N16": [0.0794, 1.0, 1.0]}
+[    105s] seed1_step500_connect_k128 quality {"air_frac": 0.0256, "walk_frac": 0.0097, "air_components": 4.0667, "air_specks": 0.0006, "floating_solid": 0.0, "reach_frac": 0.4793, "junctions": 0.6672, "dead_ends": 0.0285, "feature_gap": 10.1557}
+[    156s]   step 1000 loss 1.996 (143s)
+[    158s] checkpoint step 1000: val loss 2.007
+[    172s] seed1_step1000_connect_k128 paired {"N1": {"mean_diff": 0.02329, "model_better": 0.37, "null_better": 0.63, "p_wilcoxon": 0.03447}, "N16": {"mean_diff": 0.04869, "model_better": 0.05, "null_better": 0.95, "p_wilcoxon": 0.0}}
+[    173s] seed1_step1000_connect_k128 {"model_N1": [0.3145, 1.0, 1.0], "model_N16": [0.1317, 1.0, 1.0], "null_N1": [0.2912, 1.0, 1.0], "null_N16": [0.083, 1.0, 1.0]}
+[    173s] seed1_step1000_connect_k128 quality {"air_frac": 0.0264, "walk_frac": 0.0099, "air_components": 4.0, "air_specks": 0.0004, "floating_solid": 0.0, "reach_frac": 0.4243, "junctions": 0.6866, "dead_ends": 0.0261, "feature_gap": 9.9992}
+[    272s]   step 2000 loss 1.884 (259s)
+[    274s] checkpoint step 2000: val loss 1.907
+[    292s] seed1_step2000_connect_k128 paired {"N1": {"mean_diff": 0.02928, "model_better": 0.31, "null_better": 0.69, "p_wilcoxon": 0.00371}, "N16": {"mean_diff": 0.03214, "model_better": 0.16, "null_better": 0.84, "p_wilcoxon": 0.0}}
+[    292s] seed1_step2000_connect_k128 {"model_N1": [0.2968, 1.0, 1.0], "model_N16": [0.1318, 1.0, 1.0], "null_N1": [0.2675, 1.0, 1.0], "null_N16": [0.0997, 1.0, 1.0]}
+[    292s] seed1_step2000_connect_k128 quality {"air_frac": 0.0295, "walk_frac": 0.0109, "air_components": 2.6333, "air_specks": 0.0, "floating_solid": 0.0, "reach_frac": 0.653, "junctions": 0.6956, "dead_ends": 0.0207, "feature_gap": 5.8211}
+[    392s]   step 3000 loss 1.781 (379s)
+[    394s] checkpoint step 3000: val loss 1.833
+[    411s] seed1_step3000_connect_k128 paired {"N1": {"mean_diff": -0.02319, "model_better": 0.47, "null_better": 0.53, "p_wilcoxon": 0.83119}, "N16": {"mean_diff": 0.02023, "model_better": 0.23, "null_better": 0.77, "p_wilcoxon": 0.0}}
+[    412s] seed1_step3000_connect_k128 {"model_N1": [0.2634, 1.0, 1.0], "model_N16": [0.1229, 1.0, 1.0], "null_N1": [0.2866, 1.0, 1.0], "null_N16": [0.1026, 1.0, 1.0]}
+[    412s] seed1_step3000_connect_k128 quality {"air_frac": 0.0305, "walk_frac": 0.0114, "air_components": 2.2667, "air_specks": 0.0002, "floating_solid": 0.0, "reach_frac": 0.7349, "junctions": 0.7076, "dead_ends": 0.019, "feature_gap": 4.6834}
+[    512s]   step 4000 loss 1.763 (499s)
+[    513s] checkpoint step 4000: val loss 1.803
+[    533s] seed1_step4000_connect_k128 paired {"N1": {"mean_diff": -0.03423, "model_better": 0.49, "null_better": 0.51, "p_wilcoxon": 0.99177}, "N16": {"mean_diff": 0.01478, "model_better": 0.28, "null_better": 0.72, "p_wilcoxon": 2e-05}}
+[    534s] seed1_step4000_connect_k128 {"model_N1": [0.2577, 1.0, 1.0], "model_N16": [0.1195, 1.0, 1.0], "null_N1": [0.2919, 1.0, 1.0], "null_N16": [0.1047, 1.0, 1.0]}
+[    534s] seed1_step4000_connect_k128 quality {"air_frac": 0.0295, "walk_frac": 0.0109, "air_components": 2.2667, "air_specks": 0.0004, "floating_solid": 0.0, "reach_frac": 0.7509, "junctions": 0.7105, "dead_ends": 0.0203, "feature_gap": 4.6812}
+[    634s]   step 5000 loss 1.802 (620s)
+[    728s]   step 6000 loss 1.702 (715s)
+[    730s] checkpoint step 6000: val loss 1.776
+[    751s] seed1_step6000_connect_k128 paired {"N1": {"mean_diff": -0.03559, "model_better": 0.47, "null_better": 0.53, "p_wilcoxon": 0.94244}, "N16": {"mean_diff": 0.01524, "model_better": 0.3, "null_better": 0.7, "p_wilcoxon": 0.0}}
+[    752s] seed1_step6000_connect_k128 {"model_N1": [0.2268, 1.0, 1.0], "model_N16": [0.1206, 1.0, 1.0], "null_N1": [0.2624, 1.0, 1.0], "null_N16": [0.1053, 1.0, 1.0]}
+[    752s] seed1_step6000_connect_k128 quality {"air_frac": 0.032, "walk_frac": 0.0118, "air_components": 2.1833, "air_specks": 0.0, "floating_solid": 0.0, "reach_frac": 0.8105, "junctions": 0.7222, "dead_ends": 0.0187, "feature_gap": 4.298}
+[    852s]   step 7000 loss 1.744 (839s)
+[    947s]   step 8000 loss 1.707 (934s)
+[    948s] model ready in 936s, val loss 1.768
+[    969s] seed1_connect_k128 paired {"N1": {"mean_diff": -0.05805, "model_better": 0.45, "null_better": 0.55, "p_wilcoxon": 0.38813}, "N16": {"mean_diff": 0.01021, "model_better": 0.39, "null_better": 0.61, "p_wilcoxon": 0.01002}}
+[    970s] seed1_connect_k128 {"model_N1": [0.2418, 1.0, 1.0], "model_N16": [0.1172, 1.0, 1.0], "null_N1": [0.2999, 1.0, 1.0], "null_N16": [0.107, 1.0, 1.0]}
+[    970s] seed1_connect_k128 quality {"air_frac": 0.0289, "walk_frac": 0.0106, "air_components": 1.8667, "air_specks": 0.0002, "floating_solid": 0.0, "reach_frac": 0.8592, "junctions": 0.7202, "dead_ends": 0.0192, "feature_gap": 3.3424}
+[    977s] done D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e4_steps_s1\20261123-004524

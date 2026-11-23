@@ -1,0 +1,15 @@
+[      3s] v2 data 20000 1000
+[      4s] basis numbers 1.380416 M
+[     21s] sequences: 19796 of 20000 (NW=32), length 404
+[     24s] seed 0: 2.78M params
+[     24s] loaded D:/STUDY/RESEARCH WORKS/IEEE PAPERS/FDG 2027/unbreakable/results/e3_v2/20261121-165707/model_seed0.pt
+[     25s] model ready in 0s, val loss 1.501
+[    440s] seed0_connect {"model_N1": [0.2572, 1.0, 1.0], "model_N16": [0.1863, 1.0, 1.0], "null_N1": [0.3217, 1.0, 1.0], "null_N16": [0.1916, 1.0, 1.0]}
+[    440s] seed0_connect quality {"air_frac": 0.0269, "walk_frac": 0.0095, "air_components": 2.35, "air_specks": 0.0005, "floating_solid": 0.0, "reach_frac": 0.773, "junctions": 0.608, "dead_ends": 0.0645, "feature_gap": 6.6265}
+[    893s] seed0_plain_dT08 {"model_N1": [0.168, 1.0, 1.0], "model_N16": [0.1142, 1.0, 1.0], "null_N1": [0.1445, 1.0, 1.0], "null_N16": [0.1153, 1.0, 1.0]}
+[    893s] seed0_plain_dT08 quality {"air_frac": 0.0257, "walk_frac": 0.0089, "air_components": 12.1167, "air_specks": 0.0223, "floating_solid": 0.0, "reach_frac": 0.6849, "junctions": 0.6056, "dead_ends": 0.0812, "feature_gap": 34.6753}
+[   1253s] seed0_connect_dT08 {"model_N1": [0.2785, 1.0, 1.0], "model_N16": [0.1955, 1.0, 1.0], "null_N1": [0.3217, 1.0, 1.0], "null_N16": [0.1916, 1.0, 1.0]}
+[   1253s] seed0_connect_dT08 quality {"air_frac": 0.0255, "walk_frac": 0.009, "air_components": 2.5, "air_specks": 0.0009, "floating_solid": 0.0, "reach_frac": 0.7765, "junctions": 0.6072, "dead_ends": 0.0635, "feature_gap": 7.0137}
+[   1593s] seed0_connect_dT08_sel {"model_N1": [0.2785, 1.0, 1.0], "model_N16": [0.2002, 1.0, 1.0], "null_N1": [0.3217, 1.0, 1.0], "null_N16": [0.1854, 1.0, 1.0]}
+[   1593s] seed0_connect_dT08_sel quality {"air_frac": 0.0228, "walk_frac": 0.008, "air_components": 2.3, "air_specks": 0.0002, "floating_solid": 0.0, "reach_frac": 0.7669, "junctions": 0.6005, "dead_ends": 0.0585, "feature_gap": 6.3416}
+[   1605s] done D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e3b_quality\20261121-173132

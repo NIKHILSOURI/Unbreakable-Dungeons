@@ -1,0 +1,40 @@
+[      3s] v2 data 20000 1000
+[      4s] basis numbers 5.24704 M
+[     18s] sequences: 19796 of 20000 (NW=32), length 660
+[     20s] seed 1: 2.82M params
+[     21s] loaded D:/STUDY/RESEARCH WORKS/IEEE PAPERS/FDG 2027/unbreakable/results/e3d_m512/20261121-201315/model_seed1.pt
+[     23s] model ready in 0s, val loss 1.767
+[     45s]   self-train sampling 16 routes (22s)
+[    483s]   self-train sampling 336 routes (460s)
+[    980s]   self-train sampling 656 routes (957s)
+[   1481s]   self-train sampling 976 routes (1458s)
+[   1983s]   self-train sampling 1296 routes (1960s)
+[   2450s] self-train: kept 800 of 1600 (tube violation rate <= 0.493; mean kept 0.447)
+[   2528s]   step 500 loss 1.787 (73s)
+[   2601s]   step 1000 loss 1.675 (145s)
+[   2673s]   step 1500 loss 1.597 (218s)
+[   2745s]   step 2000 loss 1.591 (290s)
+[   2748s] self-training done in 45.4 min, val loss 2.183
+[   3396s] seed1_plain {"model_N1": [0.0937, 1.0, 1.0], "model_N16": [0.0744, 1.0, 1.0], "null_N1": [0.1299, 1.0, 1.0], "null_N16": [0.0927, 1.0, 1.0]}
+[   3396s] seed1_plain quality {"air_frac": 0.0351, "walk_frac": 0.0125, "air_components": 19.5833, "air_specks": 0.0273, "floating_solid": 0.0, "reach_frac": 0.5671, "junctions": 0.594, "dead_ends": 0.1005, "feature_gap": 55.1529}
+[   4144s] seed1_connect {"model_N1": [0.1977, 1.0, 1.0], "model_N16": [0.1665, 1.0, 1.0], "null_N1": [0.2912, 1.0, 1.0], "null_N16": [0.1753, 1.0, 1.0]}
+[   4144s] seed1_connect quality {"air_frac": 0.0349, "walk_frac": 0.0126, "air_components": 3.2167, "air_specks": 0.0013, "floating_solid": 0.0, "reach_frac": 0.7158, "junctions": 0.6067, "dead_ends": 0.0721, "feature_gap": 9.4803}
+[   4165s] seed 2: 2.82M params
+[   4165s] loaded D:/STUDY/RESEARCH WORKS/IEEE PAPERS/FDG 2027/unbreakable/results/e3d_m512/20261121-201315/model_seed2.pt
+[   4168s] model ready in 0s, val loss 1.770
+[   4191s]   self-train sampling 16 routes (24s)
+[   4651s]   self-train sampling 336 routes (484s)
+[   5129s]   self-train sampling 656 routes (961s)
+[   5611s]   self-train sampling 976 routes (1443s)
+[   6091s]   self-train sampling 1296 routes (1923s)
+[   6527s] self-train: kept 800 of 1600 (tube violation rate <= 0.488; mean kept 0.443)
+[   6599s]   step 500 loss 1.736 (73s)
+[   6672s]   step 1000 loss 1.689 (145s)
+[   6744s]   step 1500 loss 1.639 (218s)
+[   6817s]   step 2000 loss 1.594 (290s)
+[   6819s] self-training done in 44.2 min, val loss 2.157
+[   7315s] seed2_plain {"model_N1": [0.0875, 1.0, 1.0], "model_N16": [0.0714, 1.0, 1.0], "null_N1": [0.1176, 1.0, 1.0], "null_N16": [0.0931, 1.0, 1.0]}
+[   7315s] seed2_plain quality {"air_frac": 0.0356, "walk_frac": 0.0126, "air_components": 18.7167, "air_specks": 0.027, "floating_solid": 0.0, "reach_frac": 0.5761, "junctions": 0.6218, "dead_ends": 0.0919, "feature_gap": 52.5653}
+[   7834s] seed2_connect {"model_N1": [0.1728, 1.0, 1.0], "model_N16": [0.154, 1.0, 1.0], "null_N1": [0.2669, 1.0, 1.0], "null_N16": [0.1587, 1.0, 1.0]}
+[   7834s] seed2_connect quality {"air_frac": 0.0353, "walk_frac": 0.0127, "air_components": 3.3667, "air_specks": 0.0011, "floating_solid": 0.0, "reach_frac": 0.6951, "junctions": 0.6324, "dead_ends": 0.0658, "feature_gap": 9.5898}
+[   7850s] done D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e3e_selftrain\20261121-213441

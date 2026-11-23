@@ -1,0 +1,17 @@
+[     20s] bin 0: 100 chunks, 20s
+[     35s] bin 1: 100 chunks, 35s
+[     52s] bin 2: 100 chunks, 52s
+[     70s] bin 3: 100 chunks, 70s
+[     74s] model walk            rho +0.009 p 8.5e-01 null|rho| 0.039 by bin [47.92, 50.87, 49.2, 52.26]
+[     74s] model zchanges        rho +0.415 p 4.4e-18 null|rho| 0.039 by bin [6.28, 11.12, 12.9, 14.64]
+[     74s] model hazards         rho +0.479 p 2.3e-24 null|rho| 0.040 by bin [0.57, 0.97, 1.61, 2.23]
+[     74s] model hazards_tokens  rho +0.479 p 2.3e-24 null|rho| 0.040 by bin [0.57, 0.97, 1.61, 2.23]
+[     74s] model pairs           rho +0.396 p 1.9e-16 null|rho| 0.040 by bin [0.28, 0.46, 0.92, 1.0]
+[     74s] model pairs_tokens    rho +0.437 p 4.6e-20 null|rho| 0.040 by bin [0.28, 0.47, 0.96, 1.09]
+[     74s] model share           rho -0.246 p 6.5e-07 null|rho| 0.040 by bin [0.16, 0.13, 0.12, 0.12]
+[     74s] data  walk            rho +0.532 p 5.2e-74 null|rho| 0.025 by bin [57.55, 73.75, 87.98, 103.86]
+[     74s] data  zchanges        rho +0.506 p 3.4e-66 null|rho| 0.026 by bin [5.86, 12.36, 14.19, 17.61]
+[     74s] data  hazards         rho +0.370 p 7.5e-34 null|rho| 0.025 by bin [0.45, 0.96, 1.47, 1.82]
+[     74s] data  pairs           rho +0.449 p 1.1e-50 null|rho| 0.024 by bin [0.21, 0.4, 0.81, 1.21]
+[     74s] checker ok 1.0 own exit 0.9325
+[     75s] done D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e9_depth\20261123-120814

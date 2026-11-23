@@ -1,0 +1,19 @@
+[      3s] v2 data 20000 1000
+[     25s] basis fit on 20000 levels in 22s
+[     25s] basis numbers 5.24704 M
+[     39s] sequences: 19796 of 20000 (NW=32), length 660
+[     41s] seed 0: 2.82M params
+[    189s]   step 1000 loss 2.005 (144s)
+[    333s]   step 2000 loss 1.908 (288s)
+[    477s]   step 3000 loss 1.815 (433s)
+[    622s]   step 4000 loss 1.748 (577s)
+[    766s]   step 5000 loss 1.759 (721s)
+[    910s]   step 6000 loss 1.759 (865s)
+[   1054s]   step 7000 loss 1.773 (1009s)
+[   1199s]   step 8000 loss 1.779 (1154s)
+[   1201s] model ready in 1158s, val loss 1.772
+[   1699s] seed0_plain {"model_N1": [0.1319, 1.0, 1.0], "model_N16": [0.0927, 1.0, 1.0], "null_N1": [0.127, 1.0, 1.0], "null_N16": [0.0971, 1.0, 1.0]}
+[   1699s] seed0_plain quality {"air_frac": 0.0319, "walk_frac": 0.0113, "air_components": 18.7833, "air_specks": 0.0308, "floating_solid": 0.0, "reach_frac": 0.5605, "junctions": 0.5716, "dead_ends": 0.1036, "feature_gap": 53.6918}
+[   2223s] seed0_connect {"model_N1": [0.2544, 1.0, 1.0], "model_N16": [0.1998, 1.0, 1.0], "null_N1": [0.291, 1.0, 1.0], "null_N16": [0.1721, 1.0, 1.0]}
+[   2223s] seed0_connect quality {"air_frac": 0.032, "walk_frac": 0.0116, "air_components": 2.6667, "air_specks": 0.0008, "floating_solid": 0.0, "reach_frac": 0.7278, "junctions": 0.5795, "dead_ends": 0.0713, "feature_gap": 7.9429}
+[   2238s] done D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e3d_m512\20261121-182303

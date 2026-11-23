@@ -1,0 +1,41 @@
+M: 512
+Mb: 512
+NW: 32
+Ns:
+- 1
+- 16
+R: 512
+T: 1.0
+batch: 48
+bf16: true
+checkpoints:
+- 250
+- 500
+- 1000
+- 2000
+- 3000
+- 4000
+- 6000
+- 8000
+clip: 1.0
+cosine: true
+cpu_workers: 12
+eval_chunk: 25
+evals:
+- cleanup:
+    connect: true
+    debris: true
+    prune: true
+    specks: true
+  keep: 128
+  name: connect_k128
+  select: share
+exp: e4_steps_s1
+lr: 0.0006
+n_export: 12
+n_quality: 60
+n_routes: 100
+seeds:
+- 1
+size: M
+steps: 8000

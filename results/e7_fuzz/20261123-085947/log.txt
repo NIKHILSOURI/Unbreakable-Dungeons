@@ -1,0 +1,3 @@
+[     24s] 5000 cases, failures 0, 24s
+[     39s] 10000 cases, failures 0, 39s
+[     53s] 15000 cases, failures 0, 53s

@@ -1,0 +1,9 @@
+[      1s] real cut seams: 767 seams, 7 groups of 99: TPKL 0.0350 (sd 0.0055)
+[      1s] fake seams (chunks of different dungeons): TPKL 0.0438 (sd 0.0040)
+[      1s] chain run 20261122-225751 e3l_keep_selftrain_s0/20261122-213321 ours: seam TPKL 0.1286
+[      1s] chain run 20261122-225751 e3l_keep_selftrain_s0/20261122-213321 B5_no_entrance: seam TPKL 0.136
+[      1s] chain run 20261123-011821 e3l_keep_selftrain_s0/20261122-213321 ours: seam TPKL 0.0856
+[      1s] chain run 20261123-011821 e3l_keep_selftrain_s0/20261122-213321 B5_no_entrance: seam TPKL 0.0822
+[      1s] chain run 20261123-110505 e9_chunks/20261123-103937 ours: seam TPKL 0.0747
+[      1s] chain run 20261123-110505 e9_chunks/20261123-103937 B5_no_entrance: seam TPKL 0.0726
+[      1s] done D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e9_seams\20261123-115639

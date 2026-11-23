@@ -1,0 +1,162 @@
+[     11s] 100 test routes; TT basis 5.25M numbers
+[     16s] B2_real_pair seed 0 {'N1': 0.1689} checker ok 1.000
+[     24s] B1_random_detail seed 0 {'N1': 0.3152, 'N16': 0.1283} checker ok 1.000
+[     38s] ours_base seed 0 {'N1': 0.2692, 'N16': 0.135} checker ok 1.000
+[     51s] ours_selftrained seed 0 {'N1': 0.2088, 'N16': 0.1129} checker ok 1.000
+[    136s]   step 2000 loss 0.969 (80s)
+[    234s]   step 4000 loss 0.866 (179s)
+[    341s]   step 6000 loss 0.870 (286s)
+[    443s]   step 8000 loss 0.882 (388s)
+[    549s] B3_noroute seed 0: trained in 391s, val loss 0.885
+[    575s] B3_no_route seed 0 {'N1': 0.426, 'N16': 0.1467} checker ok 1.000
+[   3739s]   step 2000 loss 1.327 (3105s)
+[   3810s]   step 4000 loss 1.174 (3176s)
+[   3882s]   step 6000 loss 1.169 (3247s)
+[   3954s]   step 8000 loss 1.178 (3320s)
+[   3955s] B4_pca seed 0: trained in 3320s, val loss 1.221
+[   3966s] B4_pca_tokenizer seed 0 {'N1': 0.2528, 'N16': 0.1343} checker ok 1.000
+[   3966s] B2_real_pair seed 1 {'N1': 0.1689} checker ok 1.000
+[   3970s] B1_random_detail seed 1 {'N1': 0.3047, 'N16': 0.1265} checker ok 1.000
+[   3981s] ours_base seed 1 {'N1': 0.2764, 'N16': 0.1304} checker ok 1.000
+[   3993s] ours_selftrained seed 1 {'N1': 0.1968, 'N16': 0.1084} checker ok 1.000
+[   4065s]   step 2000 loss 0.954 (72s)
+[   4138s]   step 4000 loss 0.888 (145s)
+[   4211s]   step 6000 loss 0.840 (218s)
+[   4284s]   step 8000 loss 0.843 (291s)
+[   4285s] B3_noroute seed 1: trained in 291s, val loss 0.888
+[   4296s] B3_no_route seed 1 {'N1': 0.4412, 'N16': 0.1509} checker ok 1.000
+[   4370s]   step 2000 loss 1.293 (73s)
+[   4443s]   step 4000 loss 1.192 (146s)
+[   4516s]   step 6000 loss 1.106 (219s)
+[   4589s]   step 8000 loss 1.118 (292s)
+[   4589s] B4_pca seed 1: trained in 292s, val loss 1.231
+[   4600s] B4_pca_tokenizer seed 1 {'N1': 0.255, 'N16': 0.1312} checker ok 1.000
+[   4601s] B2_real_pair seed 2 {'N1': 0.1689} checker ok 1.000
+[   4605s] B1_random_detail seed 2 {'N1': 0.2957, 'N16': 0.1245} checker ok 1.000
+[   4616s] ours_base seed 2 {'N1': 0.2623, 'N16': 0.1311} checker ok 1.000
+[   4628s] ours_selftrained seed 2 {'N1': 0.2269, 'N16': 0.1115} checker ok 1.000
+[   4700s]   step 2000 loss 0.953 (72s)
+[   4773s]   step 4000 loss 0.939 (145s)
+[   4846s]   step 6000 loss 0.874 (218s)
+[   4919s]   step 8000 loss 0.828 (291s)
+[   4920s] B3_noroute seed 2: trained in 291s, val loss 0.891
+[   4931s] B3_no_route seed 2 {'N1': 0.4137, 'N16': 0.1491} checker ok 1.000
+[   5005s]   step 2000 loss 1.291 (73s)
+[   5078s]   step 4000 loss 1.245 (146s)
+[   5151s]   step 6000 loss 1.139 (219s)
+[   5225s]   step 8000 loss 1.070 (292s)
+[   5225s] B4_pca seed 2: trained in 292s, val loss 1.221
+[   5236s] B4_pca_tokenizer seed 2 {'N1': 0.2739, 'N16': 0.1389} checker ok 1.000
+[   5236s] {
+"B2_real_pair_N1": {
+"mean": 0.16889569955416625,
+"seed_means": [
+0.16889569955416628,
+0.16889569955416628,
+0.16889569955416628
+],
+"p_vs_ours": 1.2591642461476326e-05,
+"ours_better": 0.43
+},
+"B1_random_detail_N1": {
+"mean": 0.30518416592365616,
+"seed_means": [
+0.31518993704082726,
+0.3046573415958729,
+0.2957052191342683
+],
+"p_vs_ours": 1.66579136322765e-10,
+"ours_better": 0.62
+},
+"B1_random_detail_N16": {
+"mean": 0.12644439266604157,
+"seed_means": [
+0.12830627519789922,
+0.1265092407874453,
+0.12451766201278021
+],
+"p_vs_ours": 2.651239077569919e-14,
+"ours_better": 0.7
+},
+"ours_base_N1": {
+"mean": 0.26929315491635664,
+"seed_means": [
+0.2692160141538895,
+0.27635875149010425,
+0.2623046991050761
+],
+"p_vs_ours": 1.2955493505390632e-16,
+"ours_better": 0.7133333333333334
+},
+"ours_base_N16": {
+"mean": 0.13219114613970462,
+"seed_means": [
+0.13502616513325105,
+0.13040511420874584,
+0.13114215907711688
+],
+"p_vs_ours": 3.786926295542071e-26,
+"ours_better": 0.7733333333333333
+},
+"ours_selftrained_N1": {
+"mean": 0.2108154044641098,
+"seed_means": [
+0.20878917245814815,
+0.19679664582075304,
+0.22686039511342806
+],
+"p_vs_ours": 1.0,
+"ours_better": 0.0
+},
+"ours_selftrained_N16": {
+"mean": 0.11093343023210757,
+"seed_means": [
+0.11287958445072872,
+0.10841910091923354,
+0.11150160532636053
+],
+"p_vs_ours": 1.0,
+"ours_better": 0.0
+},
+"B3_no_route_N1": {
+"mean": 0.4270018263224309,
+"seed_means": [
+0.42602745348692694,
+0.4412314787832925,
+0.41374654669707334
+],
+"p_vs_ours": 9.074770505589847e-30,
+"ours_better": 0.8166666666666667
+},
+"B3_no_route_N16": {
+"mean": 0.14890406993232186,
+"seed_means": [
+0.14672508563836886,
+0.15087336305338409,
+0.1491137611052126
+],
+"p_vs_ours": 3.5823158522682647e-28,
+"ours_better": 0.8166666666666667
+},
+"B4_pca_tokenizer_N1": {
+"mean": 0.2605553704834973,
+"seed_means": [
+0.2528128517706354,
+0.2549848962282144,
+0.27386836345164206
+],
+"p_vs_ours": 5.418246764117188e-10,
+"ours_better": 0.6833333333333333
+},
+"B4_pca_tokenizer_N16": {
+"mean": 0.13479131951972917,
+"seed_means": [
+0.13429361272445964,
+0.13119561508152466,
+0.13888473075320323
+],
+"p_vs_ours": 1.2791238167450128e-28,
+"ours_better": 0.8033333333333333
+}
+}
+[   5236s] done D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e5_ladder\20261122-230124

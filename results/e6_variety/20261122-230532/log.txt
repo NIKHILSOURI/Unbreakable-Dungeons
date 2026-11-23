@@ -1,0 +1,16 @@
+[     79s] {"name": "real_test_heldout", "n": 300, "variety": 0.9455, "one_nna": 0.485, "tpkl": 0.0009, "feature_gap": 0.0652, "copy_rate": 0.0, "nn_iou_median": 0.2988, "nn_iou_p95": 0.3686}
+[     80s] {"name": "fixture_all_rock", "n": 300, "variety": 0.0, "one_nna": 1.0, "tpkl": Infinity, "feature_gap": 6.0145}
+[    134s] {"name": "fixture_noise", "n": 300, "variety": 0.9848, "one_nna": 0.9017, "tpkl": 4.8233, "feature_gap": 1505.7697, "copy_rate": 0.0, "nn_iou_median": 0.0251, "nn_iou_p95": 0.0275}
+[    188s] {"name": "fixture_smooth", "n": 300, "variety": 0.974, "one_nna": 0.9567, "tpkl": 1.0707, "feature_gap": 52.6206, "copy_rate": 0.0, "nn_iou_median": 0.088, "nn_iou_p95": 0.1316}
+[    365s] {"name": "before_model_N1", "n": 300, "variety": 0.9532, "one_nna": 0.6283, "tpkl": 0.3972, "feature_gap": 3.8474, "unique_routes": 1.0, "copy_rate": 0.0, "nn_iou_median": 0.2893, "nn_iou_p95": 0.3784}
+[    766s] {"name": "before_model_N4", "n": 300, "variety": 0.9372, "one_nna": 0.62, "tpkl": 0.3969, "feature_gap": 3.1135, "unique_routes": 1.0, "copy_rate": 0.0, "nn_iou_median": 0.3061, "nn_iou_p95": 0.3995}
+[   1247s] {"name": "before_model_N16", "n": 300, "variety": 0.9262, "one_nna": 0.6333, "tpkl": 0.3978, "feature_gap": 3.0571, "unique_routes": 1.0, "copy_rate": 0.0, "nn_iou_median": 0.3184, "nn_iou_p95": 0.4044}
+[   1635s] {"name": "before_model_N64", "n": 300, "variety": 0.9173, "one_nna": 0.5933, "tpkl": 0.412, "feature_gap": 3.0445, "unique_routes": 1.0, "copy_rate": 0.0, "nn_iou_median": 0.3242, "nn_iou_p95": 0.406}
+[   1686s] {"name": "before_null_N16", "n": 300, "variety": 0.9176, "one_nna": 0.615, "tpkl": 0.2506, "feature_gap": 3.4663}
+[   2117s] {"name": "after_model_N1", "n": 300, "variety": 0.9399, "one_nna": 0.5933, "tpkl": 0.3988, "feature_gap": 3.8101, "unique_routes": 1.0, "copy_rate": 0.0, "nn_iou_median": 0.3092, "nn_iou_p95": 0.3949}
+[   2474s] {"name": "after_model_N4", "n": 300, "variety": 0.9227, "one_nna": 0.6017, "tpkl": 0.407, "feature_gap": 3.5658, "unique_routes": 1.0, "copy_rate": 0.0, "nn_iou_median": 0.326, "nn_iou_p95": 0.4034}
+[   2968s] {"name": "after_model_N16", "n": 300, "variety": 0.9143, "one_nna": 0.6317, "tpkl": 0.4207, "feature_gap": 3.3805, "unique_routes": 1.0, "copy_rate": 0.0, "nn_iou_median": 0.3326, "nn_iou_p95": 0.4204}
+[   3406s] {"name": "after_model_N64", "n": 300, "variety": 0.906, "one_nna": 0.6183, "tpkl": 0.4335, "feature_gap": 3.2254, "unique_routes": 1.0, "copy_rate": 0.0, "nn_iou_median": 0.3353, "nn_iou_p95": 0.41}
+[   3457s] {"name": "after_null_N16", "n": 300, "variety": 0.9188, "one_nna": 0.6367, "tpkl": 0.2514, "feature_gap": 3.8138}
+[   3457s] sanity (all-rock worst): {'one_nna': True, 'tpkl': True, 'feature_gap': False}
+[   3457s] done D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e6_variety\20261122-230532

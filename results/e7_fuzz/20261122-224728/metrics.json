@@ -1,0 +1,44 @@
+{
+ "n": 300,
+ "failures": 0,
+ "by_kind": {
+  "noise": {
+   "n": 60,
+   "fail": 0,
+   "repaired": 0.5333333333333333,
+   "share": 1.3048171648030487
+  },
+  "all_rock": {
+   "n": 78,
+   "fail": 0,
+   "repaired": 0.4230769230769231,
+   "share": 1.0
+  },
+  "all_air": {
+   "n": 50,
+   "fail": 0,
+   "repaired": 0.5,
+   "share": 0.0016539880193817188
+  },
+  "smooth": {
+   "n": 50,
+   "fail": 0,
+   "repaired": 0.58,
+   "share": 0.10023397731594855
+  },
+  "real": {
+   "n": 62,
+   "fail": 0,
+   "repaired": 0.5806451612903226,
+   "share": 0.13344694761737536
+  }
+ },
+ "fail_examples": [],
+ "ms_median": 7.32649999554269,
+ "ms_p95": 65.17678000382148,
+ "run_id": "20261122-224728",
+ "git": "uncommitted",
+ "wall_s": 8.3849937915802,
+ "torch": "2.5.1+cu121",
+ "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU"
+}

@@ -1,0 +1,69 @@
+{
+ "keep": 512,
+ "sequence_tokens": 660,
+ "N1_connect_tube": {
+  "tokens": {
+   "median_ms": 283.4,
+   "p95_ms": 309.8
+  },
+  "decode": {
+   "median_ms": 2.1,
+   "p95_ms": 2.7
+  },
+  "guarantee_check": {
+   "median_ms": 15.0,
+   "p95_ms": 72.0
+  },
+  "total": {
+   "median_ms": 307.5,
+   "p95_ms": 346.5
+  },
+  "levels": 60,
+  "checker_ok": 1.0
+ },
+ "N16_connect_tube": {
+  "tokens": {
+   "median_ms": 419.2,
+   "p95_ms": 491.6
+  },
+  "decode": {
+   "median_ms": 2.6,
+   "p95_ms": 3.1
+  },
+  "guarantee_check": {
+   "median_ms": 18.9,
+   "p95_ms": 194.3
+  },
+  "total": {
+   "median_ms": 450.4,
+   "p95_ms": 589.1
+  },
+  "levels": 60,
+  "checker_ok": 1.0
+ },
+ "N16_connect_share": {
+  "tokens": {
+   "median_ms": 450.6,
+   "p95_ms": 505.2
+  },
+  "decode": {
+   "median_ms": 2.1,
+   "p95_ms": 2.6
+  },
+  "guarantee_check": {
+   "median_ms": 43.5,
+   "p95_ms": 189.5
+  },
+  "total": {
+   "median_ms": 505.5,
+   "p95_ms": 654.0
+  },
+  "levels": 60,
+  "checker_ok": 1.0
+ },
+ "batch": {
+  "batch": 250,
+  "tokens_ms_per_level": 8.89,
+  "levels_per_s": 112.5
+ }
+}

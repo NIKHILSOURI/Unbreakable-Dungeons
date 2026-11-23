@@ -1,0 +1,16 @@
+{
+ "N1": {
+  "tokens_median_ms": 702.82109999971,
+  "total_median_ms": 729.6300499874633,
+  "total_p95_ms": 890.3926799990587,
+  "levels": 20
+ },
+ "N16": {
+  "tokens_median_ms": 1200.8916500053601,
+  "total_median_ms": 1273.9770500047598,
+  "total_p95_ms": 1333.484879983007,
+  "levels": 20
+ },
+ "cpu": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+ "torch": "2.5.1+cu121"
+}

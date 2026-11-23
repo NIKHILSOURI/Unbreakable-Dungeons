@@ -1,0 +1,22 @@
+[     47s] 5000 cases, failures 0, 47s
+[     94s] 10000 cases, failures 0, 94s
+[    129s] 15000 cases, failures 0, 129s
+[    159s] 20000 cases, failures 0, 159s
+[    198s] 25000 cases, failures 0, 198s
+[    231s] 30000 cases, failures 0, 231s
+[    264s] 35000 cases, failures 0, 264s
+[    292s] 40000 cases, failures 0, 292s
+[    322s] 45000 cases, failures 0, 322s
+[    362s] 50000 cases, failures 0, 362s
+[    420s] 55000 cases, failures 0, 420s
+[    459s] 60000 cases, failures 0, 459s
+[    491s] 65000 cases, failures 0, 491s
+[    538s] 70000 cases, failures 0, 538s
+[    576s] 75000 cases, failures 0, 576s
+[    615s] 80000 cases, failures 0, 615s
+[    651s] 85000 cases, failures 0, 651s
+[    680s] 90000 cases, failures 0, 680s
+[    705s] 95000 cases, failures 0, 705s
+[    747s] 100000 cases, failures 0, 747s
+[    747s] done: 100000 cases, 0 failures {"noise": {"n": 19950, "fail": 0, "repaired": 0.528170426065163, "share": 2.323373988432228}, "all_rock": {"n": 20263, "fail": 0, "repaired": 0.5239599269604698, "share": 1.0}, "all_air": {"n": 19958, "fail": 0, "repaired": 0.52440124260948, "share": 0.0014296747641946732}, "smooth": {"n": 20008, "fail": 0, "repaired": 0.5348860455817673, "share": 0.20350850874832868}, "real": {"n": 19821, "fail": 0, "repaired": 0.5247969325462893, "share": 0.3905599548269929}}
+[    747s] done D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e7_fuzz\20261122-224745

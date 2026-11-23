@@ -1,0 +1,286 @@
+{
+ "real_quality": {
+  "air_frac": 0.03117523193359375,
+  "walk_frac": 0.0111700439453125,
+  "air_components": 1.0,
+  "air_specks": 0.0,
+  "floating_solid": 2.9630592264414428e-05,
+  "reach_frac": 0.9940045063925712,
+  "junctions": 0.727125943523752,
+  "dead_ends": 0.0022326870536477188
+ },
+ "seed0": {
+  "val_loss": 1.7318230794270832,
+  "cascade": {
+   "model_N1": {
+    "guarantee_share": 0.06834814993864123,
+    "playable_before": 0.0,
+    "playable_final": 1.0,
+    "repaired": 0.11,
+    "tube_violations": 68.445,
+    "route_copied": 0.0
+   },
+   "model_N4": {
+    "guarantee_share": 0.048957505901067296,
+    "playable_before": 0.005,
+    "playable_final": 1.0,
+    "repaired": 0.11,
+    "tube_violations": 52.46,
+    "route_copied": 0.0
+   },
+   "model_N16": {
+    "guarantee_share": 0.03902861793701629,
+    "playable_before": 0.015,
+    "playable_final": 1.0,
+    "repaired": 0.105,
+    "tube_violations": 41.275,
+    "route_copied": 0.0
+   },
+   "null_N1": {
+    "guarantee_share": 0.09598463315442672,
+    "playable_before": 0.01,
+    "playable_final": 1.0,
+    "repaired": 0.11,
+    "tube_violations": 112.595,
+    "route_copied": 0.0
+   },
+   "null_N4": {
+    "guarantee_share": 0.0800657346523481,
+    "playable_before": 0.01,
+    "playable_final": 1.0,
+    "repaired": 0.095,
+    "tube_violations": 95.06,
+    "route_copied": 0.0
+   },
+   "null_N16": {
+    "guarantee_share": 0.06834876584890327,
+    "playable_before": 0.01,
+    "playable_final": 1.0,
+    "repaired": 0.085,
+    "tube_violations": 77.175,
+    "route_copied": 0.0
+   }
+  },
+  "quality": {
+   "N1": {
+    "air_frac": 0.0276666259765625,
+    "walk_frac": 0.01028717041015625,
+    "air_components": 13.23,
+    "air_specks": 0.02261998789144171,
+    "floating_solid": 1.88649028896707e-05,
+    "reach_frac": 0.6124306471034006,
+    "junctions": 0.6349387884629123,
+    "dead_ends": 0.08053587619994695,
+    "feature_gap": 1531577503.9576647
+   },
+   "N16": {
+    "air_frac": 0.02925201416015625,
+    "walk_frac": 0.0107525634765625,
+    "air_components": 11.56,
+    "air_specks": 0.017814449911782642,
+    "floating_solid": 2.26447040799047e-05,
+    "reach_frac": 0.6760385103943463,
+    "junctions": 0.6675789765434886,
+    "dead_ends": 0.0753129808705521,
+    "feature_gap": 1322226811.118353
+   }
+  }
+ },
+ "seed1": {
+  "val_loss": 1.732967529296875,
+  "cascade": {
+   "model_N1": {
+    "guarantee_share": 0.06679188923821995,
+    "playable_before": 0.0,
+    "playable_final": 1.0,
+    "repaired": 0.05,
+    "tube_violations": 62.345,
+    "route_copied": 0.0
+   },
+   "model_N4": {
+    "guarantee_share": 0.048360807649454704,
+    "playable_before": 0.01,
+    "playable_final": 1.0,
+    "repaired": 0.055,
+    "tube_violations": 45.535,
+    "route_copied": 0.0
+   },
+   "model_N16": {
+    "guarantee_share": 0.03707556919264271,
+    "playable_before": 0.045,
+    "playable_final": 1.0,
+    "repaired": 0.055,
+    "tube_violations": 35.48,
+    "route_copied": 0.0
+   },
+   "null_N1": {
+    "guarantee_share": 0.09738063210892836,
+    "playable_before": 0.005,
+    "playable_final": 1.0,
+    "repaired": 0.1,
+    "tube_violations": 111.2,
+    "route_copied": 0.0
+   },
+   "null_N4": {
+    "guarantee_share": 0.07908185642144923,
+    "playable_before": 0.02,
+    "playable_final": 1.0,
+    "repaired": 0.065,
+    "tube_violations": 91.75,
+    "route_copied": 0.0
+   },
+   "null_N16": {
+    "guarantee_share": 0.06504991243029519,
+    "playable_before": 0.03,
+    "playable_final": 1.0,
+    "repaired": 0.065,
+    "tube_violations": 73.815,
+    "route_copied": 0.0
+   }
+  },
+  "quality": {
+   "N1": {
+    "air_frac": 0.026121826171875,
+    "walk_frac": 0.00970489501953125,
+    "air_components": 12.05,
+    "air_specks": 0.021446424173986026,
+    "floating_solid": 1.914341448154768e-05,
+    "reach_frac": 0.6637575019000889,
+    "junctions": 0.6331482136835083,
+    "dead_ends": 0.08465329377216381,
+    "feature_gap": 1383930808.6134117
+   },
+   "N16": {
+    "air_frac": 0.02778961181640625,
+    "walk_frac": 0.0102325439453125,
+    "air_components": 11.06,
+    "air_specks": 0.019966138699683972,
+    "floating_solid": 2.8560854508041096e-05,
+    "reach_frac": 0.7291457979616321,
+    "junctions": 0.677305713039781,
+    "dead_ends": 0.07239837347359696,
+    "feature_gap": 1259995771.9559755
+   }
+  }
+ },
+ "seed2": {
+  "val_loss": 1.7325401204427084,
+  "cascade": {
+   "model_N1": {
+    "guarantee_share": 0.06911098116454566,
+    "playable_before": 0.01,
+    "playable_final": 1.0,
+    "repaired": 0.07,
+    "tube_violations": 67.305,
+    "route_copied": 0.0
+   },
+   "model_N4": {
+    "guarantee_share": 0.04839467063504135,
+    "playable_before": 0.015,
+    "playable_final": 1.0,
+    "repaired": 0.05,
+    "tube_violations": 51.395,
+    "route_copied": 0.0
+   },
+   "model_N16": {
+    "guarantee_share": 0.03651851900259194,
+    "playable_before": 0.04,
+    "playable_final": 1.0,
+    "repaired": 0.045,
+    "tube_violations": 40.02,
+    "route_copied": 0.0
+   },
+   "null_N1": {
+    "guarantee_share": 0.10098785033549408,
+    "playable_before": 0.02,
+    "playable_final": 1.0,
+    "repaired": 0.1,
+    "tube_violations": 116.98,
+    "route_copied": 0.0
+   },
+   "null_N4": {
+    "guarantee_share": 0.08417185031006143,
+    "playable_before": 0.015,
+    "playable_final": 1.0,
+    "repaired": 0.09,
+    "tube_violations": 99.92,
+    "route_copied": 0.0
+   },
+   "null_N16": {
+    "guarantee_share": 0.07011177019246405,
+    "playable_before": 0.02,
+    "playable_final": 1.0,
+    "repaired": 0.07,
+    "tube_violations": 80.82,
+    "route_copied": 0.0
+   }
+  },
+  "quality": {
+   "N1": {
+    "air_frac": 0.0269940185546875,
+    "walk_frac": 0.01003509521484375,
+    "air_components": 11.98,
+    "air_specks": 0.02041328230457672,
+    "floating_solid": 2.2918649210292153e-05,
+    "reach_frac": 0.690573073694381,
+    "junctions": 0.6487184545471492,
+    "dead_ends": 0.07795752361652283,
+    "feature_gap": 1375051665.3818443
+   },
+   "N16": {
+    "air_frac": 0.02963653564453125,
+    "walk_frac": 0.010946044921875,
+    "air_components": 10.48,
+    "air_specks": 0.016862789878954995,
+    "floating_solid": 2.391743330862978e-05,
+    "reach_frac": 0.7392693187654852,
+    "junctions": 0.6826586356617347,
+    "dead_ends": 0.07112696895070882,
+    "feature_gap": 1187107853.183501
+   }
+  }
+ },
+ "summary": {
+  "model_N1": {
+   "share_mean": 0.06808367344713562,
+   "share_sd": 0.000965058789783161,
+   "repair": 0.07666666666666667,
+   "final_playable": 1.0
+  },
+  "model_N4": {
+   "share_mean": 0.04857099472852112,
+   "share_sd": 0.00027365408861733647,
+   "repair": 0.07166666666666667,
+   "final_playable": 1.0
+  },
+  "model_N16": {
+   "share_mean": 0.03754090204408365,
+   "share_sd": 0.0010762744885707,
+   "repair": 0.06833333333333334,
+   "final_playable": 1.0
+  },
+  "null_N1": {
+   "share_mean": 0.09811770519961638,
+   "share_sd": 0.0021080011220734212,
+   "repair": 0.10333333333333335,
+   "final_playable": 1.0
+  },
+  "null_N4": {
+   "share_mean": 0.08110648046128625,
+   "share_sd": 0.002204446011381563,
+   "repair": 0.08333333333333333,
+   "final_playable": 1.0
+  },
+  "null_N16": {
+   "share_mean": 0.06783681615722083,
+   "share_sd": 0.0020979625618231905,
+   "repair": 0.07333333333333335,
+   "final_playable": 1.0
+  }
+ },
+ "run_id": "20261121-163828",
+ "git": "uncommitted",
+ "wall_s": 1115.989449262619,
+ "torch": "2.5.1+cu121",
+ "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU"
+}

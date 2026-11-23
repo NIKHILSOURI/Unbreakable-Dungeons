@@ -1,0 +1,46 @@
+M: 512
+Mb: 512
+NW: 32
+Ns:
+- 1
+- 16
+R: 512
+T: 1.0
+batch: 48
+bf16: true
+clip: 1.0
+cosine: true
+evals:
+- name: plain
+- cleanup:
+    connect: true
+    debris: true
+    prune: true
+    specks: true
+  export: true
+  name: connect
+exp: e3f_selftrain_r2
+load_map:
+  0: D:/STUDY/RESEARCH WORKS/IEEE PAPERS/FDG 2027/unbreakable/results/e3e_selftrain/20261121-190352/model_seed0_selftrain.pt
+  1: D:/STUDY/RESEARCH WORKS/IEEE PAPERS/FDG 2027/unbreakable/results/e3e_selftrain/20261121-213441/model_seed1_selftrain.pt
+  2: D:/STUDY/RESEARCH WORKS/IEEE PAPERS/FDG 2027/unbreakable/results/e3e_selftrain/20261121-213441/model_seed2_selftrain.pt
+lr: 0.0006
+n_export: 12
+n_quality: 60
+n_routes: 100
+round: 2
+seeds:
+- 0
+- 1
+- 2
+selftrain:
+  N: 16
+  batch_routes: 32
+  keep_quantile: 0.5
+  lr: 0.0003
+  pocket_min: 8
+  pocket_weight: 0.02
+  routes: 1600
+  steps: 2000
+size: M
+steps: 8000

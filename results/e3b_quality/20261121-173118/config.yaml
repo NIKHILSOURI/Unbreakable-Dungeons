@@ -1,0 +1,47 @@
+M: 256
+Mb: 256
+NW: 32
+Ns:
+- 1
+- 16
+R: 256
+T: 1.0
+batch: 64
+bf16: true
+clip: 1.0
+cosine: true
+evals:
+- cleanup:
+    connect: true
+    debris: true
+    prune: true
+    specks: true
+  name: connect
+- detail_T: 0.8
+  name: plain_dT08
+- cleanup:
+    connect: true
+    debris: true
+    prune: true
+    specks: true
+  detail_T: 0.8
+  name: connect_dT08
+- cleanup:
+    connect: true
+    debris: true
+    prune: true
+    specks: true
+  detail_T: 0.8
+  export: true
+  name: connect_dT08_sel
+  select: clean
+exp: e3b_quality
+load: D:/STUDY/RESEARCH WORKS/IEEE PAPERS/FDG 2027/unbreakable/results/e3_v2/20261121-165707/model_seed{seed}.pt
+lr: 0.0006
+n_export: 12
+n_quality: 60
+n_routes: 100
+seeds:
+- 0
+size: M
+steps: 8000

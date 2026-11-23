@@ -1,0 +1,3 @@
+[     62s] {"name": "real_test", "n": 300, "variety": 0.9466, "one_nna": 0.0, "tpkl": 0.0, "feature_gap": 0.0, "copy_rate": 0.0, "nn_iou_median": 0.3048, "nn_iou_p95": 0.3756}
+[     63s] {"name": "fixture_all_rock", "n": 300, "variety": 0.0, "one_nna": 1.0, "tpkl": NaN, "feature_gap": 6.0145}
+[    119s] {"name": "fixture_noise", "n": 300, "variety": 0.9848, "one_nna": 0.9017, "tpkl": 4.8233, "feature_gap": 1505.7697, "copy_rate": 0.0, "nn_iou_median": 0.0251, "nn_iou_p95": 0.0275}

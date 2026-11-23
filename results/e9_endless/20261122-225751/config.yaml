@@ -1,0 +1,5 @@
+N: 16
+keep: 128
+model: ../results/e3l_keep_selftrain_s0/20261122-213321/model_seed0_selftrain.pt
+n_chains: 2
+n_chunks: 12

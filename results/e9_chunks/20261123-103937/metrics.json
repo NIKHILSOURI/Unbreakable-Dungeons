@@ -1,0 +1,10 @@
+{
+ "val_chunks": 1.7072736441644933,
+ "val_standalone": 1.7548968616085094,
+ "minutes": 24.0818866054217,
+ "run_id": "20261123-103937",
+ "git": "uncommitted",
+ "wall_s": 1444.9577231407166,
+ "torch": "2.5.1+cu121",
+ "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU"
+}

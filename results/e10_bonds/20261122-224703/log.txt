@@ -1,0 +1,17 @@
+[     18s] dungeons entropy per site [0.27, 0.4, 0.49, 0.54, 0.43, 0.37] rank for 99% [6, 32, 146, 450, 194, 130]
+[     24s] noise entropy per site [0.3, 0.46, 0.58, 0.7, 0.16, 0.06] rank for 99% [7, 53, 418, 2907, 232, 1]
+[     30s] smooth entropy per site [0.3, 0.45, 0.57, 0.65, 0.37, 0.33] rank for 99% [7, 47, 311, 1509, 251, 204]
+[     31s] full basis {"layout": 0.0033, "tpkl": 0.2867, "stair_f1": 0.0, "surface_f1": 0.8817}
+[     31s] {"bond": 0, "rank": 4, "full_rank": 8, "layout": 0.0137, "tpkl": 0.3731, "stair_f1": 0.0, "surface_f1": 0.621}
+[     32s] {"bond": 1, "rank": 4, "full_rank": 64, "layout": 0.0245, "tpkl": 0.9051, "stair_f1": 0.0, "surface_f1": 0.1493}
+[     32s] {"bond": 1, "rank": 16, "full_rank": 64, "layout": 0.0155, "tpkl": 0.3016, "stair_f1": 0.0, "surface_f1": 0.5683}
+[     33s] {"bond": 2, "rank": 4, "full_rank": 512, "layout": 0.0271, "tpkl": 1.8611, "stair_f1": 0.0, "surface_f1": 0.0028}
+[     33s] {"bond": 2, "rank": 16, "full_rank": 512, "layout": 0.0211, "tpkl": 0.5055, "stair_f1": 0.0, "surface_f1": 0.3178}
+[     34s] {"bond": 2, "rank": 64, "full_rank": 512, "layout": 0.0109, "tpkl": 0.3431, "stair_f1": 0.0, "surface_f1": 0.6686}
+[     34s] {"bond": 3, "rank": 4, "full_rank": 512, "layout": 0.0271, "tpkl": 5.0138, "stair_f1": 0.0, "surface_f1": 0.0015}
+[     35s] {"bond": 3, "rank": 16, "full_rank": 512, "layout": 0.0238, "tpkl": 1.0693, "stair_f1": 0.0, "surface_f1": 0.174}
+[     35s] {"bond": 3, "rank": 64, "full_rank": 512, "layout": 0.0148, "tpkl": 0.826, "stair_f1": 0.0, "surface_f1": 0.501}
+[     35s] {"bond": 4, "rank": 4, "full_rank": 512, "layout": 0.0268, "tpkl": 1.5825, "stair_f1": 0.0, "surface_f1": 0.0182}
+[     36s] {"bond": 4, "rank": 16, "full_rank": 512, "layout": 0.0229, "tpkl": 0.8118, "stair_f1": 0.0, "surface_f1": 0.1915}
+[     36s] {"bond": 4, "rank": 64, "full_rank": 512, "layout": 0.0129, "tpkl": 0.5208, "stair_f1": 0.0, "surface_f1": 0.5061}
+[     36s] done D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e10_bonds\20261122-224703

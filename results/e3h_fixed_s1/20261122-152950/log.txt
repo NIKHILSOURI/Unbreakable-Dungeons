@@ -1,0 +1,28 @@
+[      2s] v2 data 20000 1000
+[      2s] basis numbers 5.24704 M
+[     10s] sequences: 19796 of 20000 (NW=32), length 660
+[     11s] seed 1: 2.82M params
+[     11s] loaded D:/STUDY/RESEARCH WORKS/IEEE PAPERS/FDG 2027/unbreakable/results/e3d_m512/20261121-201315/model_seed1.pt
+[     12s] model ready in 0s, val loss 1.767
+[     46s] seed1_base_plain paired {"N1": {"mean_diff": 0.01397, "model_better": 0.45, "null_better": 0.55, "p_wilcoxon": 0.11531}, "N16": {"mean_diff": -0.00751, "model_better": 0.63, "null_better": 0.37, "p_wilcoxon": 0.01128}}
+[     46s] seed1_base_plain {"model_N1": [0.154, 1.0, 1.0], "model_N16": [0.0933, 1.0, 1.0], "null_N1": [0.14, 1.0, 1.0], "null_N16": [0.1009, 1.0, 1.0]}
+[     46s] seed1_base_plain quality {"air_frac": 0.0302, "walk_frac": 0.0108, "air_components": 18.3, "air_specks": 0.0326, "floating_solid": 0.0, "reach_frac": 0.685, "junctions": 0.5815, "dead_ends": 0.0987, "feature_gap": 52.1473}
+[     79s] seed1_base_connect paired {"N1": {"mean_diff": 0.0011, "model_better": 0.36, "null_better": 0.64, "p_wilcoxon": 0.09816}, "N16": {"mean_diff": 0.01252, "model_better": 0.26, "null_better": 0.74, "p_wilcoxon": 0.00073}}
+[     80s] seed1_base_connect {"model_N1": [0.2938, 1.0, 1.0], "model_N16": [0.194, 1.0, 1.0], "null_N1": [0.2927, 1.0, 1.0], "null_N16": [0.1815, 1.0, 1.0]}
+[     80s] seed1_base_connect quality {"air_frac": 0.0297, "walk_frac": 0.0108, "air_components": 2.15, "air_specks": 0.0007, "floating_solid": 0.0, "reach_frac": 0.8259, "junctions": 0.5987, "dead_ends": 0.0682, "feature_gap": 6.1954}
+[    111s]   self-train sampling 32 routes (24s)
+[    772s]   self-train sampling 672 routes (684s)
+[    872s]   self-train sampling 1312 routes (785s)
+[    918s] self-train: kept 800 of 1600 (score <= 0.470; kept: violation rate 0.426, extra pockets 0.00; all picked: 0.472, 0.00)
+[    970s]   step 500 loss 1.675 (49s)
+[   1019s]   step 1000 loss 1.659 (98s)
+[   1068s]   step 1500 loss 1.450 (147s)
+[   1116s]   step 2000 loss 1.509 (195s)
+[   1118s] self-training done in 17.2 min, val loss 2.234
+[   1151s] seed1_plain paired {"N1": {"mean_diff": -0.01299, "model_better": 0.59, "null_better": 0.41, "p_wilcoxon": 0.03814}, "N16": {"mean_diff": -0.01715, "model_better": 0.69, "null_better": 0.31, "p_wilcoxon": 0.0}}
+[   1152s] seed1_plain {"model_N1": [0.1115, 1.0, 1.0], "model_N16": [0.0793, 1.0, 1.0], "null_N1": [0.1245, 1.0, 1.0], "null_N16": [0.0964, 1.0, 1.0]}
+[   1152s] seed1_plain quality {"air_frac": 0.0323, "walk_frac": 0.0114, "air_components": 17.6167, "air_specks": 0.0286, "floating_solid": 0.0, "reach_frac": 0.6421, "junctions": 0.6056, "dead_ends": 0.0941, "feature_gap": 49.868}
+[   1184s] seed1_connect paired {"N1": {"mean_diff": -0.09411, "model_better": 0.56, "null_better": 0.44, "p_wilcoxon": 0.00502}, "N16": {"mean_diff": 0.00229, "model_better": 0.36, "null_better": 0.64, "p_wilcoxon": 0.01751}}
+[   1185s] seed1_connect {"model_N1": [0.2128, 1.0, 1.0], "model_N16": [0.1652, 1.0, 1.0], "null_N1": [0.3069, 1.0, 1.0], "null_N16": [0.1629, 1.0, 1.0]}
+[   1185s] seed1_connect quality {"air_frac": 0.032, "walk_frac": 0.0115, "air_components": 2.7333, "air_specks": 0.0013, "floating_solid": 0.0, "reach_frac": 0.7597, "junctions": 0.6201, "dead_ends": 0.0655, "feature_gap": 7.7877}
+[   1192s] done D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e3h_fixed_s1\20261122-152950

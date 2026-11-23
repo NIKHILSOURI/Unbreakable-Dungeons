@@ -1,0 +1,7 @@
+[      0s] D=16: generated 200 + 10 levels in 0s, open fraction 0.0909
+[      1s] {"D": 16, "kind": "TT", "R": 64, "M": 128, "numbers": 94272, "fit_s": 0.2611, "peak_mb": 39.6763, "fits": true, "iou": 0.6165, "lock_share": 0.1156}
+[      1s] {"D": 16, "kind": "TT", "R": 256, "M": 256, "numbers": 856128, "fit_s": 0.3904, "peak_mb": 168.8101, "fits": true, "iou": 0.8043, "lock_share": 0.0622}
+[      3s] {"D": 16, "kind": "TT", "R": 512, "M": 512, "numbers": 3149888, "fit_s": 2.0346, "peak_mb": 649.4741, "fits": true, "iou": 0.8293, "lock_share": 0.0514}
+[      3s] {"D": 16, "kind": "PCA", "R": 0, "M": 16, "numbers": 196608, "fit_s": 0.037, "peak_mb": 38.6987, "fits": true, "iou": 0.3181, "lock_share": 0.2414}
+[      3s] {"D": 16, "kind": "PCA", "R": 0, "M": 64, "numbers": 786432, "fit_s": 0.0105, "peak_mb": 40.9487, "fits": true, "iou": 0.5903, "lock_share": 0.1113}
+[      3s] {"D": 16, "kind": "PCA", "R": 0, "M": 128, "numbers": 1572864, "fit_s": 0.011, "peak_mb": 43.9487, "fits": true, "iou": 0.7239, "lock_share": 0.0813}

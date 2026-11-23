@@ -1,0 +1,7 @@
+[     28s] ours chain 0 {"ok": true, "ms_median": 187.7259, "ms_p95": 6192.8988, "share": 0.1007, "stitch_changed": 0.0087, "seam_tpkl": 0.1025, "variety": 0.8977}
+[     30s] ours chain 1 {"ok": true, "ms_median": 182.9444, "ms_p95": 416.1217, "share": 0.1167, "stitch_changed": 0.0122, "seam_tpkl": 0.1547, "variety": 0.92}
+[     30s] ours {"chains": 2, "chains_ok": 2, "ms_median": 185.335149999446, "ms_p95": 3304.510247494907, "share": 0.1087330761382242, "stitch_changed": 0.010431463068181818, "seam_tpkl": 0.128629740943393, "variety": 0.90886390209198}
+[     33s] B5_no_entrance chain 0 {"ok": true, "ms_median": 188.6599, "ms_p95": 302.1064, "share": 0.0883, "stitch_changed": 0.0105, "seam_tpkl": 0.1283, "variety": 0.923}
+[     35s] B5_no_entrance chain 1 {"ok": true, "ms_median": 175.8784, "ms_p95": 287.3275, "share": 0.0681, "stitch_changed": 0.0107, "seam_tpkl": 0.1438, "variety": 0.915}
+[     35s] B5_no_entrance {"chains": 2, "chains_ok": 2, "ms_median": 182.26917500214768, "ms_p95": 294.7169275001215, "share": 0.07818148056019071, "stitch_changed": 0.010609019886363636, "seam_tpkl": 0.13604701603147723, "variety": 0.9190163910388947}
+[     35s] done D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e9_endless\20261122-225751

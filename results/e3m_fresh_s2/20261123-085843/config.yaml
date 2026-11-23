@@ -1,0 +1,35 @@
+M: 512
+Mb: 512
+NW: 32
+Ns:
+- 1
+- 16
+R: 512
+T: 1.0
+batch: 48
+bf16: true
+clip: 1.0
+cosine: true
+cpu_workers: 12
+eval_chunk: 5
+evals:
+- cleanup:
+    connect: true
+    debris: true
+    prune: true
+    specks: true
+  keep: 128
+  name: connect_k128
+  select: share
+exp: e3m_fresh_s2
+load_map:
+  2: D:/STUDY/RESEARCH WORKS/IEEE PAPERS/FDG 2027/unbreakable/results/e3l_keep_selftrain_s2/20261122-220037/model_seed2_selftrain.pt
+lr: 0.0006
+n_export: 12
+n_quality: 60
+n_routes: 100
+route_offset: 50000
+seeds:
+- 2
+size: M
+steps: 8000
