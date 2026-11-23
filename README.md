@@ -44,6 +44,37 @@ python -u make_figures.py                # redraw F3-F10 from the logged results
 
 Open `demo/dungeon_viewer.html` in a browser for a 3D viewer of generated dungeons.
 
+## Data and access
+
+The repository is private: ask Nikhil for a collaborator invite, then clone it. The clone (about 140 MB) already holds
+the data and the final models; every file is under GitHub's 100 MB limit, so Git LFS is not needed.
+
+```bash
+git clone https://github.com/NIKHILSOURI/Unbreakable-Dungeons.git
+```
+
+| In the clone | Files |
+|---|---|
+| Standalone levels (train 20,000 / val 1,000 / test 1,000) | `data/v2_train.npz`, `data/v2_val.npz`, `data/v2_test.npz` |
+| Endless chunks cut from long dungeons (train 20,000 / test 1,000) | `data/chunklong_train.npz`, `data/chunklong_test.npz` |
+| Pilot (v1) sets for E0 | `data/v1_*.npz` |
+| TT basis and training quantiser (needed to decode any level) | `data/basis_v2_R512_M512.pt`, `data/quantizer_v2_M512.npz` |
+| Basis for the 3D viewer export and `show_one.py` | `data/viewer_basis_fit_on_train.pt` |
+| Final models | see "Final models" below |
+| Run logs, metrics, figures | `results/` |
+
+Each `.npz` holds `G` (levels, int8, 0 air / 1 solid / 2 stair), `S` and `T` (start and goal cells), `OBJ` (object
+table: KEY1, DOOR1, KEY2, DOOR2, 3 chests, 4 hazards; columns present, z, y, x, size, type) `WALK` (witness walks) and `FLOORS` (floor count);
+chunk sets add `FACE`, `EXIT`, `DEPTH` and, for cut chunks, `LID`, `IDX`, `ROT` (source dungeon, position, rotation).
+Load with `d = dict(np.load(path, allow_pickle=True))` (indexing a lazy `.npz` inside a loop is very slow).
+
+| Not in the clone | How to get it back |
+|---|---|
+| Pilot basis `basis_v1_R1024_M1024.pt` (62 MB, E0) and PCA basis `basis_v2_pca128_fit4000.pt` (49 MB, E5) | Rebuilt automatically, with fixed seeds, by `scripts/e0_pilot.py` and `scripts/e5_ladder.py` when missing |
+| Level dumps, galleries, non-final models (E4, E5 baselines, smoke runs) | Rerun the experiment; commands in [`docs/STATUS.md`](docs/STATUS.md) |
+| Any dataset above, if lost | Fixed seeds: `python -u make_v2_data.py train 20000` (also `val 1000`, `test 1000`); `python -u e9_chunks.py 6000 long` rebuilds the cut chunks (it then also fine-tunes the endless model) |
+| Dream-Cubed (real human-built data) | Not downloaded yet. From Hugging Face `dream-cubed/DreamCubedHuman`, only `human_map_chunks/` (about 1.7 GB); licence CC BY-NC 4.0. Steps in [`docs/STATUS.md`](docs/STATUS.md) |
+
 ## Layout
 
 | Folder | What is in it |
