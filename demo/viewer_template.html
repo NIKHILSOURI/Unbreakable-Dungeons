@@ -1,0 +1,288 @@
+<title>Unbreakable Dungeons Viewer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one stage (the 3D scene) framed by a slim control rail above and a stats strip below. Single dark "torchlit stone" world. */
+:root {
+  --bg: #1b1a24; --panel: #25232f; --line: #3a3747; --fg: #ece8f2; --muted: #a59fb3;
+  --accent: #e9a23b; --accent-ink: #1b1a24; --quantum: #7f8cff; --ok: #5bc27a;
+  --stage: #5d5f8c;
+  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", monospace;
+  color-scheme: dark;
+}
+html, body { height: 100%; }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); }
+.wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 18px 22px; max-width: 1280px; margin: 0 auto; display: grid; gap: 14px; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(22px, 3.2vw, 32px); letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
+.sub { color: var(--muted); font-size: 14px; max-width: 70ch; }
+.rail { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+.group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-right: 2px; }
+button.seg { font: 500 13px var(--body); color: var(--fg); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 7px 11px; cursor: pointer; }
+button.seg:hover { border-color: var(--muted); }
+button.seg[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+button.seg.q[aria-pressed="true"] { background: var(--quantum); border-color: var(--quantum); color: #12131f; }
+button.seg:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+select { font: 500 13px var(--body); color: var(--fg); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; max-width: 100%; }
+.toggle { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; color: var(--fg); cursor: pointer; }
+.stage { position: relative; height: clamp(380px, 68vh, 820px); border-radius: 10px; overflow: hidden; background: var(--stage); border: 1px solid var(--line); }
+#c { width: 100%; height: 100%; display: block; touch-action: none; }
+.caption { position: absolute; left: 12px; bottom: 12px; right: 12px; pointer-events: none; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.caption span { background: rgba(20,19,28,0.72); color: var(--fg); font-size: 12.5px; padding: 6px 10px; border-radius: 6px; max-width: 62ch; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+.stat { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; min-width: 0; }
+.stat b { display: block; font-family: var(--mono); font-weight: 500; font-size: 18px; font-variant-numeric: tabular-nums; }
+.stat small { color: var(--muted); font-size: 12px; }
+.stat.ok b { color: var(--ok); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--muted); }
+.sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.hint { color: var(--muted); font-size: 12px; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Unbreakable Dungeons</h1>
+    <div class="sub">One dungeon in three stages: tensor-train blobs from the first tokens, the exact voxel boxes, and the finished dungeon built from tile pieces. Drag to orbit, scroll or pinch to zoom.</div>
+  </header>
+  <div class="rail">
+    <div class="group"><span class="label">Level</span><select id="lvl" aria-label="Choose a dungeon"></select>
+      <button class="seg" id="next" type="button">Next level</button></div>
+    <div class="group" role="group" aria-label="Stage">
+      <span class="label">Stage</span>
+      <button class="seg q" data-stage="s8" type="button">Blobs, 8 tokens</button>
+      <button class="seg q" data-stage="s32" type="button">Blobs, 32 tokens</button>
+      <button class="seg q" data-stage="s128" type="button">Blobs, 128 tokens</button>
+      <button class="seg" data-stage="boxes" type="button">Boxes</button>
+      <button class="seg" data-stage="dungeon" type="button" aria-pressed="true">Dungeon</button>
+    </div>
+    <div class="group">
+      <label class="toggle"><input type="checkbox" id="route"> Winning route</label>
+      <label class="toggle"><input type="checkbox" id="spin" checked> Turn slowly</label>
+      <span class="label" style="margin-left:6px">Show floors</span>
+      <select id="cut" aria-label="Floors shown"></select>
+    </div>
+  </div>
+  <div class="stage">
+    <canvas id="c"></canvas>
+    <div class="caption"><span id="cap"></span><span id="src"></span></div>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="legend">
+    <span><i class="sw" style="background:#16A34A"></i>start</span><span><i class="sw" style="background:#DC2626"></i>goal</span>
+    <span><i class="sw" style="background:#EAB308"></i>key</span><span><i class="sw" style="background:#7C3AED"></i>door (needs its key)</span>
+    <span><i class="sw" style="background:#92400E"></i>chest</span><span><i class="sw" style="background:#EF4444"></i>fire</span>
+    <span><i class="sw" style="background:#22C55E"></i>poison</span><span><i class="sw" style="background:#e9a23b"></i>winning route</span>
+  </div>
+  <div class="hint">Torches, crates and barrels are placed by simple seeded rules on top of the generated layout; they add no generation time.</div>
+</div>
+
+<script id="data" type="application/json">/*DATA*/</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function () {
+  const SCENES = JSON.parse(document.getElementById("data").textContent);
+  const VS = 0.5, WH = 1.35, PH = 0.32;              // vertical scale per voxel, wall and parapet height
+  const HORIZ = [[1, 0], [-1, 0], [0, 1], [0, -1]];  // (dy, dx) as in the exporter
+  const canvas = document.getElementById("c");
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  const scene = new THREE.Scene(); scene.background = new THREE.Color("#5d5f8c");
+  const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 400);
+  const controls = new THREE.OrbitControls(camera, canvas); controls.enableDamping = true; controls.dampingFactor = 0.08;
+  scene.add(new THREE.HemisphereLight(0xc9c6ff, 0x2a2633, 0.75));
+  const sun = new THREE.DirectionalLight(0xfff1dc, 0.85); sun.position.set(-18, 40, 22); sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048); const sc = sun.shadow.camera; sc.left = sc.bottom = -28; sc.right = sc.top = 28; sc.near = 1; sc.far = 120; sun.shadow.bias = -0.0006;
+  scene.add(sun); scene.add(sun.target);
+
+  // ---------- procedural textures ----------
+  function tex(draw, size = 128) {
+    const cv = document.createElement("canvas"); cv.width = cv.height = size; const g = cv.getContext("2d"); draw(g, size);
+    const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.encoding = THREE.sRGBEncoding; t.anisotropy = 4; return t;
+  }
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const floorTex = tex((g, s) => {
+    g.fillStyle = "#8c8a92"; g.fillRect(0, 0, s, s);
+    for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) {
+      const v = 128 + Math.floor(rnd() * 28); g.fillStyle = `rgb(${v},${v - 2},${v + 6})`; g.fillRect(i * s / 2 + 2, j * s / 2 + 2, s / 2 - 4, s / 2 - 4);
+      g.strokeStyle = "rgba(40,38,48,0.35)"; g.beginPath(); g.moveTo(i * s / 2 + 6 + rnd() * 20, j * s / 2 + 8); g.lineTo(i * s / 2 + 30 + rnd() * 20, j * s / 2 + 30 + rnd() * 20); g.stroke();
+    }
+    g.strokeStyle = "#5b5862"; g.lineWidth = 3; g.strokeRect(1, 1, s - 2, s - 2); g.beginPath(); g.moveTo(s / 2, 0); g.lineTo(s / 2, s); g.moveTo(0, s / 2); g.lineTo(s, s / 2); g.stroke();
+  });
+  const brickTex = tex((g, s) => {
+    g.fillStyle = "#4e4b55"; g.fillRect(0, 0, s, s); const rows = 6, h = s / rows;
+    for (let r = 0; r < rows; r++) for (let c = -1; c < 4; c++) {
+      const w = s / 3, x = c * w + (r % 2 ? w / 2 : 0); const v = 92 + Math.floor(rnd() * 34);
+      g.fillStyle = `rgb(${v},${v - 3},${v + 4})`; g.fillRect(x + 2, r * h + 2, w - 4, h - 4);
+    }
+  });
+  const stepTex = tex((g, s) => { g.fillStyle = "#a3a1a8"; g.fillRect(0, 0, s, s); g.fillStyle = "#6f6c76"; g.fillRect(0, 0, s, 10); });
+  const woodTex = tex((g, s) => { g.fillStyle = "#8a5a2b"; g.fillRect(0, 0, s, s); g.strokeStyle = "#5e3b1a"; g.lineWidth = 4;
+    for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(0, i * s / 4 + 2); g.lineTo(s, i * s / 4 + 2); g.stroke(); } g.strokeRect(2, 2, s - 4, s - 4); });
+
+  const M = {
+    floor: new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.92 }),
+    step: new THREE.MeshStandardMaterial({ map: stepTex, roughness: 0.85 }),
+    wall: new THREE.MeshStandardMaterial({ map: brickTex, roughness: 0.95 }),
+    cap: new THREE.MeshStandardMaterial({ color: 0x6a6772, roughness: 0.9 }),
+    wood: new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.8 }),
+    barrel: new THREE.MeshStandardMaterial({ color: 0x6b4423, roughness: 0.75 }),
+    gold: new THREE.MeshStandardMaterial({ color: 0xeab308, metalness: 0.8, roughness: 0.25, emissive: 0x3a2a00 }),
+    door: new THREE.MeshStandardMaterial({ map: woodTex, color: 0xb9a6ff, roughness: 0.6, emissive: 0x2a1060 }),
+    chest: new THREE.MeshStandardMaterial({ color: 0x92400e, roughness: 0.6 }),
+    flame: new THREE.MeshBasicMaterial({ color: 0xffb347 }),
+    fire: new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0xb91c1c, emissiveIntensity: 0.9, transparent: true, opacity: 0.85 }),
+    poison: new THREE.MeshStandardMaterial({ color: 0x22c55e, emissive: 0x0f7a35, emissiveIntensity: 0.7, transparent: true, opacity: 0.6 }),
+    box: new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.9 }),
+    boxStair: new THREE.MeshStandardMaterial({ color: 0xf28c28, roughness: 0.8 }),
+  };
+
+  // ---------- gaussian splat points ----------
+  const splatMat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    uniforms: { uScale: { value: 300 } },
+    vertexShader: `attribute float a; attribute vec3 col; varying float va; varying vec3 vc;
+      uniform float uScale; void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0); va = a; vc = col;
+      gl_PointSize = uScale * (1.6 + 1.4*a) / -mv.z; gl_Position = projectionMatrix * mv; }`,
+    fragmentShader: `varying float va; varying vec3 vc; void main(){ vec2 d = gl_PointCoord - 0.5; float r2 = dot(d,d)*4.0;
+      float g = exp(-3.2*r2); if (g < 0.02) discard; gl_FragColor = vec4(vc * g, g * (0.10 + 0.32*va)); }`
+  });
+
+  let group = null, lights = [], anim = [], current = 0, stage = "dungeon", cutZ = 99;
+  const inst = (geo, mat, list, place) => {
+    const m = new THREE.InstancedMesh(geo, mat, Math.max(1, list.length)); m.count = list.length; const o = new THREE.Object3D();
+    list.forEach((it, i) => { place(o, it); o.updateMatrix(); m.setMatrixAt(i, o.matrix); });
+    m.castShadow = true; m.receiveShadow = true; group.add(m); return m;
+  };
+  const shown = (z) => z <= cutZ;
+
+  function build() {
+    if (group) { scene.remove(group); group.traverse(o => { if (o.geometry) o.geometry.dispose(); }); }
+    lights.forEach(l => scene.remove(l)); lights = []; anim = [];
+    group = new THREE.Group(); scene.add(group);
+    const S = SCENES[current]; const fl = S.floors.filter(f => shown(f[1]));
+    if (stage === "s8" || stage === "s32" || stage === "s128") {
+      const pts = (S.splats || {})[stage.slice(1)] || [];
+      const pos = new Float32Array(pts.length * 3), a = new Float32Array(pts.length), col = new Float32Array(pts.length * 3);
+      pts.forEach((p, i) => { pos.set([p[0] + 0.5, p[1] * VS, p[2] + 0.5], i * 3); a[i] = p[3] / 100;
+        const t = Math.min(1, p[1] / 24); col.set([0.35 + 0.35 * t, 0.42 + 0.25 * (1 - t), 1.0], i * 3); });
+      const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+      g.setAttribute("a", new THREE.BufferAttribute(a, 1)); g.setAttribute("col", new THREE.BufferAttribute(col, 3));
+      group.add(new THREE.Points(g, splatMat));
+    } else if (stage === "boxes") {
+      const cube = new THREE.BoxGeometry(0.96, VS * 0.96, 0.96);
+      inst(cube, M.box, fl.filter(f => !f[3]), (o, f) => o.position.set(f[0] + 0.5, (f[1] - 0.5) * VS, f[2] + 0.5));
+      inst(cube, M.boxStair, fl.filter(f => f[3]), (o, f) => o.position.set(f[0] + 0.5, (f[1] - 0.5) * VS, f[2] + 0.5));
+    } else {
+      const slab = new THREE.BoxGeometry(1, VS, 1);
+      inst(slab, M.floor, fl.filter(f => !f[3]), (o, f) => o.position.set(f[0] + 0.5, (f[1] - 0.5) * VS, f[2] + 0.5));
+      inst(slab, M.step, fl.filter(f => f[3]), (o, f) => o.position.set(f[0] + 0.5, (f[1] - 0.5) * VS, f[2] + 0.5));
+      const place = (h) => (o, w) => { const [dy, dx] = HORIZ[w[3]];
+        o.position.set(w[0] + 0.5 + dx * 0.5, w[1] * VS + h / 2, w[2] + 0.5 + dy * 0.5); o.rotation.set(0, dx ? Math.PI / 2 : 0, 0); };
+      const ws = S.walls.filter(w => shown(w[1]));
+      inst(new THREE.BoxGeometry(1.0, WH, 0.2), M.wall, ws.filter(w => w[4] === 1), place(WH));
+      inst(new THREE.BoxGeometry(1.0, PH, 0.22), M.cap, ws.filter(w => w[4] === 0), place(PH));
+      // torches
+      const tor = S.torches.filter(t => shown(t[1]));
+      const flameGeo = new THREE.SphereGeometry(0.09, 8, 6);
+      tor.forEach((t, i) => { const [dy, dx] = HORIZ[t[3]];
+        const x = t[0] + 0.5 + dx * 0.36, y = t[1] * VS + 0.95, z = t[2] + 0.5 + dy * 0.36;
+        const fm = new THREE.Mesh(flameGeo, M.flame); fm.position.set(x, y, z); group.add(fm); anim.push({ kind: "flame", m: fm, ph: i * 1.7 });
+        if (i < 10) { const L = new THREE.PointLight(0xffa64d, 0.9, 6, 2); L.position.set(x - dx * 0.2, y, z - dy * 0.2); scene.add(L); lights.push(L); anim.push({ kind: "light", m: L, ph: i * 2.3 }); } });
+      // props
+      const crate = new THREE.BoxGeometry(0.5, 0.5, 0.5), barrel = new THREE.CylinderGeometry(0.22, 0.22, 0.55, 14);
+      S.props.filter(p => shown(p[1])).forEach(p => { const y0 = p[1] * VS;
+        if (p[3] === 1) { const b = new THREE.Mesh(barrel, M.barrel); b.position.set(p[0] + 0.5, y0 + 0.28, p[2] + 0.5); b.castShadow = true; group.add(b); }
+        else { const c = new THREE.Mesh(crate, M.wood); c.position.set(p[0] + 0.5, y0 + 0.25, p[2] + 0.5); c.rotation.y = 0.3 * (p[0] % 3); c.castShadow = true; group.add(c);
+          if (p[3] === 2) { const c2 = c.clone(); c2.scale.setScalar(0.8); c2.position.y += 0.45; c2.rotation.y += 0.5; group.add(c2); } } });
+      const O = S.objects;
+      O.chests.filter(c => shown(c[1])).forEach(c => { const g = new THREE.Group(); const body = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.36, 0.42), M.chest);
+        body.position.y = 0.18; const lid = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.21, 0.62, 12, 1, false, 0, Math.PI), M.chest); lid.rotation.z = Math.PI / 2; lid.position.y = 0.36;
+        const band = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.5, 0.44), M.gold); band.position.y = 0.3; g.add(body, lid, band); g.position.set(c[0] + 0.5, c[1] * VS, c[2] + 0.5); g.traverse(o => o.castShadow = true); group.add(g); });
+      O.keys.filter(k => shown(k[1])).forEach((k, i) => { const g = new THREE.Group(); const ring = new THREE.Mesh(new THREE.TorusGeometry(0.12, 0.035, 8, 20), M.gold);
+        const stem = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.32, 0.05), M.gold); stem.position.y = -0.24; g.add(ring, stem); g.position.set(k[0] + 0.5, k[1] * VS + 0.7, k[2] + 0.5); group.add(g);
+        const L = new THREE.PointLight(0xffd75a, 0.7, 3, 2); L.position.copy(g.position); scene.add(L); lights.push(L); anim.push({ kind: "key", m: g, ph: i }); });
+      O.doors.filter(d => shown(d[1])).forEach(d => { const wi = S.walk.findIndex(c => c[0] === d[0] && c[1] === d[1] && c[2] === d[2]);
+        const prev = S.walk[Math.max(0, wi - 1)] || d; const alongX = Math.abs(prev[0] - d[0]) > 0;
+        const door = new THREE.Mesh(new THREE.BoxGeometry(0.95, 1.25, 0.12), M.door); door.position.set(d[0] + 0.5, d[1] * VS + 0.62, d[2] + 0.5);
+        door.rotation.y = alongX ? Math.PI / 2 : 0; door.castShadow = true; group.add(door); });
+      O.hazards.filter(h => shown(h[1])).forEach((h, i) => { const fire = h[4] === 0; const cells = new Set(S.floors.filter(f => f[1] === h[1]).map(f => f[0] + "," + f[2]));
+        for (let dy = 0; dy < h[3]; dy++) for (let dx = 0; dx < h[3]; dx++) { const x = h[0] + dx, z = h[2] + dy; if (!cells.has(x + "," + z)) continue;
+          const t = new THREE.Mesh(new THREE.BoxGeometry(0.98, 0.04, 0.98), fire ? M.fire : M.poison); t.position.set(x + 0.5, h[1] * VS + 0.02, z + 0.5); group.add(t);
+          if ((dx + dy) % 2 === 0) { const f = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.4, 7), fire ? M.flame : M.poison); f.position.set(x + 0.5, h[1] * VS + 0.22, z + 0.5); group.add(f); anim.push({ kind: fire ? "fire" : "bubble", m: f, ph: x * 0.7 + z }); } }
+        if (fire && i < 3) { const L = new THREE.PointLight(0xff5a2a, 0.8, 5, 2); L.position.set(h[0] + h[3] / 2, h[1] * VS + 0.8, h[2] + h[3] / 2); scene.add(L); lights.push(L); } });
+    }
+    // start and goal markers (every stage)
+    const mark = (p, color) => { const r = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.06, 10, 28), new THREE.MeshBasicMaterial({ color }));
+      r.rotation.x = Math.PI / 2; r.position.set(p[0] + 0.5, p[1] * VS + 0.06, p[2] + 0.5); group.add(r);
+      const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 2.2, 8), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.55 }));
+      beam.position.set(p[0] + 0.5, p[1] * VS + 1.1, p[2] + 0.5); group.add(beam); };
+    if (shown(S.start[1])) mark(S.start, 0x16a34a); if (shown(S.goal[1])) mark(S.goal, 0xdc2626);
+    if (document.getElementById("route").checked && S.walk.length) {
+      const pts = S.walk.filter(c => shown(c[1])).map(c => new THREE.Vector3(c[0] + 0.5, c[1] * VS + 0.18, c[2] + 0.5));
+      if (pts.length > 1) group.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, false, "catmullrom", 0.1), pts.length * 3, 0.07, 6, false),
+        new THREE.MeshBasicMaterial({ color: 0xe9a23b }))); }
+    caption(); stats();
+  }
+
+  function frame() {
+    const S = SCENES[current]; const xs = S.floors.map(f => f[0]), zs = S.floors.map(f => f[2]), ys = S.floors.map(f => f[1] * VS);
+    const c = new THREE.Vector3((Math.min(...xs) + Math.max(...xs)) / 2 + 0.5, (Math.min(...ys) + Math.max(...ys)) / 2, (Math.min(...zs) + Math.max(...zs)) / 2 + 0.5);
+    const span = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...zs) - Math.min(...zs), 10);
+    controls.target.copy(c); camera.position.set(c.x - span * 0.95, c.y + span * 1.05, c.z + span * 1.15); sun.target.position.copy(c); sun.position.set(c.x - 18, c.y + 40, c.z + 22);
+  }
+  const CAP = {
+    s8: "The first 8 tensor-train tokens: soft blobs of open space. This is the quantum-inspired coarse stage, like a few large splats.",
+    s32: "The first 32 tokens: the blobs split into floors and the larger rooms. Still soft, not yet playable.",
+    s128: "All 128 tokens: rooms, corridors and stairwells appear. Decoding picks the most likely block per cell, then the guarantee makes the route walkable.",
+    boxes: "Exact voxel layout after all tokens and the guarantee: floor blocks and stairs. This is what the model and guarantee produce.",
+    dungeon: "The same layout built from tile pieces: floor tiles, brick walls facing each room, parapets at drops, steps, torches and props.",
+  };
+  function caption() { const S = SCENES[current]; document.getElementById("cap").textContent = CAP[stage];
+    document.getElementById("src").textContent = S.title; }
+  function stats() {
+    const S = SCENES[current], st = S.stats; const el = document.getElementById("stats");
+    const items = [["Floors", st.floors], ["Keys and doors", st.keys], ["Chests", st.chests], ["Fire and poison zones", st.hazards], ["Winning route", st.walk + " steps"]];
+    el.innerHTML = items.map(([k, v]) => `<div class="stat"><b>${v}</b><small>${k}</small></div>`).join("") +
+      `<div class="stat ok"><b>Playable</b><small>${S.verified || "start to goal, keys in order (checked)"}</small></div>`;
+  }
+  function cutOptions() {
+    const S = SCENES[current]; const counts = {}; S.floors.forEach(f => { if (!f[3]) counts[f[1]] = (counts[f[1]] || 0) + 1; });
+    const lv = Object.keys(counts).map(Number).filter(z => counts[z] > 25).sort((a, b) => a - b);
+    const sel = document.getElementById("cut"); sel.innerHTML = `<option value="99">All</option>` + lv.slice(0, -1).map((z, i) => `<option value="${(lv[i] + lv[i + 1]) / 2}">Up to floor ${i + 1}</option>`).join("");
+    cutZ = 99;
+  }
+  const lvl = document.getElementById("lvl"); SCENES.forEach((s, i) => { const o = document.createElement("option"); o.value = i; o.textContent = s.title; lvl.appendChild(o); });
+  function load(i) { current = i; lvl.value = i; cutOptions(); frame(); build(); }
+  lvl.addEventListener("change", () => load(+lvl.value));
+  document.getElementById("next").addEventListener("click", () => load((current + 1) % SCENES.length));
+  document.querySelectorAll("[data-stage]").forEach(b => b.addEventListener("click", () => { stage = b.dataset.stage;
+    document.querySelectorAll("[data-stage]").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); build(); }));
+  document.getElementById("route").addEventListener("change", build);
+  document.getElementById("cut").addEventListener("change", e => { cutZ = +e.target.value; build(); });
+  const spin = document.getElementById("spin");
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) spin.checked = false;
+  controls.addEventListener("start", () => { spin.checked = false; });
+
+  function resize() { const r = canvas.parentElement.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; camera.updateProjectionMatrix();
+    splatMat.uniforms.uScale.value = r.height * 0.9; }
+  new ResizeObserver(resize).observe(canvas.parentElement);
+  const clock = new THREE.Clock();
+  (function loop() { requestAnimationFrame(loop); const t = clock.getElapsedTime();
+    if (spin.checked) { const o = camera.position.clone().sub(controls.target); o.applyAxisAngle(new THREE.Vector3(0, 1, 0), 0.0016); camera.position.copy(controls.target).add(o); }
+    anim.forEach(a => { if (a.kind === "flame") a.m.scale.setScalar(0.85 + 0.25 * Math.sin(t * 9 + a.ph) * Math.sin(t * 5.3 + a.ph));
+      else if (a.kind === "light") a.m.intensity = 0.8 + 0.25 * Math.sin(t * 7 + a.ph);
+      else if (a.kind === "key") { a.m.rotation.y = t * 1.6 + a.ph; }
+      else if (a.kind === "fire") a.m.scale.y = 0.8 + 0.4 * Math.abs(Math.sin(t * 6 + a.ph));
+      else if (a.kind === "bubble") a.m.position.y += Math.sin(t * 2 + a.ph) * 0.002; });
+    controls.update(); renderer.render(scene, camera); })();
+  load(0);
+})();
+</script>
