@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Large or regenerable run outputs (rerun the script or config to get them back)
+results/**/*.npz
+results/**/*.pkl
+results/**/*.pt
+results/**/gallery_*.png
+results/smoke*/
+results/*_stdout.txt
+results/run_*.out
+results/PAUSED_0830
+results/*.bak
+
+# Final models are kept (about 11 MB each)
+!results/e3d_m512/**/model_seed*.pt
+!results/e3i_share_s*/**/model_seed*_selftrain.pt
+!results/e3l_keep_selftrain_s*/**/model_seed*_selftrain.pt
+!results/e9_chunks_long/**/model_chunk.pt
+
+# Bases and data that are superseded or rebuilt by scripts
+data/basis_v1_R1024_M1024.pt
+data/basis_v2_pca128_fit4000.pt
+data/basis_v2_R256_M256.pt
+data/viewer_basis_fit_on_*.pt
+data/chunk_train.npz
+
+# Demo scratch files and older scene exports
+demo/_local_test.html
+demo/scenes_*.json
+!demo/scenes_final.json
+
+# Secrets never go in the repo (the IBM token is read from the environment)
+.env
+*.token

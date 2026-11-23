@@ -1,0 +1,15 @@
+# Python 3.11. Tested versions on Windows 11 with an RTX 3060 Laptop GPU (6 GB).
+# torch with CUDA 12.1: pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cu121
+torch==2.5.1
+numpy==2.4.2
+scipy==1.17.0
+networkx==3.6.1
+matplotlib==3.10.8
+pyyaml==6.0.3
+pytest
+# pilot_code only
+scikit-learn==1.8.0
+# quantum/ (E13) only
+qiskit==2.5.2
+qiskit-aer
+qiskit-ibm-runtime
