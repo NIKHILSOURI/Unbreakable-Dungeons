@@ -48,3 +48,19 @@ def test_real_levels_need_little():
         assert rec["playable_final"] and rec["checker_ok"] and rec["keys_in_order"], rec
         shares.append(rec["guarantee_share"])
     assert np.mean(shares) < 0.02, np.mean(shares)
+
+
+def test_no_unreachable_floor():
+    """Every walkable cell of a guaranteed level is reachable from the start (chests and hazards stand on reachable
+    floor, so they are ignored here), on sparse noise grids that start with many sealed-off pockets."""
+    from ugen.cleanup import _walk_mask
+    from ugen.objects import reachable
+    rng = np.random.default_rng(3); bad = []
+    for it in range(30):
+        wps = [rand_cell(rng) for _ in range(rng.integers(2, 5))]
+        o = Objects(keys=[rand_cell(rng)], doors=[rand_cell(rng)]) if rng.random() < 0.5 else Objects()
+        g, ob, rec, walk = guarantee_v2(noise(rng, p=0.15), wps, objects_to_table(o))
+        R = reachable(g, Objects(keys=ob.keys, doors=ob.doors), rec["start"]); W = _walk_mask(g)
+        lost = int(W.sum()) - sum(1 for c in R if W[c])
+        if lost or not rec["checker_ok"]: bad.append((it, lost, rec["checker_msg"]))
+    assert not bad, bad[:5]

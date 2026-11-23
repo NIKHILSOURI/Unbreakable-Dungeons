@@ -6,7 +6,7 @@ import math, time
 import numpy as np
 import networkx as nx
 from .voxels import AIR, SOLID, HORIZ
-from .route import rebuild, separate, lock, repair
+from .route import rebuild, separate, lock, repair, tube
 from .objects import Objects, World, shortest_path, reachable, door_necessary, keys_in_order
 from . import checker
 
@@ -83,6 +83,95 @@ def seal_door(g, o, s, t, i, route_cells, cap_near=1, cap_far=5, radius=6):
     return g2, cut
 
 
+def _territory(g, R):
+    """Air cells a reachable walk uses: each reachable floor cell and the two cells above it (room height 3)."""
+    T = np.zeros(g.shape, bool); D = g.shape[0]
+    for z, y, x in R:
+        for dz in (0, 1, 2):
+            if z + dz < D and g[z + dz, y, x] == AIR: T[z + dz, y, x] = True
+    return T
+
+
+def fix_dead_space(g, o, s, t, path, min_join=6, rounds=64, join_budget=0.15):
+    """No unreachable floor: every walkable cell must be reachable from the start (any key state; chests and hazards
+    stand on reachable floor, so they are ignored for this test).
+    - Tiny regions (fewer than `min_join` floor cells) are filled: each floor cell's air column up to the rock.
+    - Larger regions, largest first: carve a walkable passage (the route lock, with stairs where needed) between the
+      nearest region cell and reachable cell, if that keeps the level playable, keeps every necessary door necessary
+      and loses no reachable cell (at most 2 tries per region, `join_budget` seconds in all); otherwise fill the
+      region's air columns.
+    - Last, air bubbles that hold no usable floor are filled.
+    Filling touches only air no reachable walk uses (the territory: reachable floor cells and the two cells above), so
+    it cannot cut a walk; every change is still validated. Route tube and object cells never change.
+    Returns (grid, regions joined, regions filled)."""
+    from scipy import ndimage
+    from .cleanup import _walk_mask
+    S6 = ndimage.generate_binary_structure(3, 1); S26 = np.ones((3, 3, 3), bool); D = g.shape[0]
+    keep = set(tube(path)) | set(map(tuple, o.keys)) | set(map(tuple, o.doors)) | {(z + 1, y, x) for z, y, x in o.doors}
+    keep |= set(map(tuple, o.chests)) | o.hazard_cells() | {tuple(s), tuple(t)}
+    nec = [door_necessary(g, o, s, t, i) for i in range(len(o.doors))]
+    of = Objects(keys=list(o.keys), doors=list(o.doors))
+    t_join = time.perf_counter() + join_budget
+
+    def valid(g2, R):
+        R2 = reachable(g2, of, s)
+        return (R <= R2 and shortest_path(g2, o, s, t) is not None
+                and all(door_necessary(g2, o, s, t, i) for i in range(len(o.doors)) if nec[i])), R2
+
+    def colfill(g, cells, R):
+        Tm = _territory(g, R); F = np.zeros(g.shape, bool)
+        for z, y, x in cells:
+            z, y, x = int(z), int(y), int(x)
+            while z < D and g[z, y, x] == AIR and not Tm[z, y, x] and (z, y, x) not in keep: F[z, y, x] = True; z += 1
+        if not F.any(): return None
+        g2 = g.copy(); g2[F] = SOLID
+        return g2 if valid(g2, R)[0] else None
+
+    joined = filled = 0; stuck = np.zeros(g.shape, bool)
+    for _ in range(rounds):
+        R = reachable(g, of, s); W = _walk_mask(g) & ~stuck
+        if R:
+            idx = np.array(list(R)); W[idx[:, 0], idx[:, 1], idx[:, 2]] = False
+        if not W.any(): break
+        lab, k = ndimage.label(W, S26); sizes = np.bincount(lab.ravel()); sizes[0] = 0
+        small = np.nonzero((sizes > 0) & (sizes < min_join))[0]
+        if len(small):
+            m = np.isin(lab, small); g2 = colfill(g, np.argwhere(m), R)
+            if g2 is not None: g = g2; filled += len(small)
+            else: stuck |= m
+            continue
+        cells = np.argwhere(lab == int(sizes.argmax())); done = False
+        if R and time.perf_counter() < t_join:
+            Ra = np.array(list(R))
+            dd = (np.abs(cells[:, None, 1:] - Ra[None, :, 1:]).sum(-1) + 2 * np.abs(cells[:, None, 0] - Ra[None, :, 0]))
+            seen = set(); tries = 0                    # only attempts that pass the cheap route check count as tries
+            for f in np.argsort(dd, axis=None)[:400]:
+                i, j = np.unravel_index(f, dd.shape)
+                if i in seen: continue
+                if tries >= 4 or time.perf_counter() >= t_join: break
+                seen.add(i); a = tuple(int(v) for v in cells[i]); b = tuple(int(v) for v in Ra[j])
+                ends = {(e[0] + dz, e[1], e[2]) for e in (a, b) for dz in (-1, 0, 1, 2)}
+                for wps in ([a, b], [b, a]):
+                    p2, _ = rebuild(wps, D); req = tube(p2)
+                    if any(not (0 <= c[0] < D) for c in req) or any(c in keep for c in req if c not in ends): continue
+                    tries += 1; g2 = lock(g, p2); ok, R2 = valid(g2, R)
+                    if ok and a in R2: g = g2; joined += 1; done = True; break
+                if done: break
+        if not done:
+            g2 = colfill(g, cells, R)
+            if g2 is not None: g = g2; filled += 1
+            else: stuck[cells[:, 0], cells[:, 1], cells[:, 2]] = True
+    R = reachable(g, of, s); air_lab, n = ndimage.label(g == AIR, S6)
+    if n > 1:                                          # air bubbles with no usable floor -> rock
+        used = set(np.unique(air_lab[_territory(g, R)]).tolist())
+        used |= {int(air_lab[c]) for c in keep if 0 <= c[0] < D and 0 <= c[1] < D and 0 <= c[2] < D}
+        F = (air_lab > 0) & ~np.isin(air_lab, list(used))
+        if F.any():
+            g2 = g.copy(); g2[F] = SOLID
+            if valid(g2, R)[0]: g = g2; filled += 1
+    return g, joined, filled
+
+
 def guarantee_v2(raw, wps, T_obj, D=32, cleanup_fn=None):
     t0 = time.perf_counter(); rec = {}
     o_in = table_to_objects(T_obj)
@@ -135,6 +224,11 @@ def guarantee_v2(raw, wps, T_obj, D=32, cleanup_fn=None):
                     o.chests.append(q); R4 = reachable(g, o, s)
                     if all(nb(x, R4) for x in o.chests) and t in R4: break
                     o.chests.pop()
+        g, dead_joined, dead_filled = fix_dead_space(g, o, s, t, path)
+        o_nh = o.copy(); o_nh.hazards = []; Rf = reachable(g, o_nh, s); W_ = World(g)   # hazards with no reachable floor are decoration
+        keep_h = [h for h in o.hazards if any(W_.walkable((h[0], h[1] + dy, h[2] + dx), 0) and (h[0], h[1] + dy, h[2] + dx) in Rf
+                                              for dy in range(h[3]) for dx in range(h[3]) if h[1] + dy < D and h[2] + dx < D)]
+        hazards_dropped = len(o.hazards) - len(keep_h); o.hazards = keep_h
         walk = shortest_path(g, o, s, t)
         if walk is not None: break
         g2, rp = repair(base, s, t, D)                          # fall back to a staircase route, then redo objects
@@ -146,7 +240,7 @@ def guarantee_v2(raw, wps, T_obj, D=32, cleanup_fn=None):
     rec.update(repaired=repaired, playable_final=walk is not None, checker_ok=ok, checker_msg=why, start=tuple(map(int, s)),
                goal=tuple(map(int, t)), open_cells=nopen, guarantee_share=float((g != raw).sum() / nopen),
                cleanup_share=rec["cleanup_changed"] / nopen, seal_cells=sealed, seal_share=sealed / nopen,
-               danger_moved=danger_moved, keys_moved=moved, doors_dropped=doors_dropped, chest_moved=chest_moved,
+               danger_moved=danger_moved, keys_moved=moved, doors_dropped=doors_dropped, dead_joined=dead_joined, dead_filled=dead_filled, hazards_dropped=hazards_dropped, chest_moved=chest_moved,
                door_necessary_before=nec_before, door_necessary_after=nec_after,
                keys_in_order=bool(walk is not None and keys_in_order(walk, o)), n_pairs=len(o.doors),
                witness_len=len(walk) if walk else 0, ms=1000 * (time.perf_counter() - t0))
