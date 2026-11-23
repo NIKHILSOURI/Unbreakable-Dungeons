@@ -15,3 +15,4 @@ ours_self:
   0: "results/e3l_keep_selftrain_s0/20261122-213321/model_seed0_selftrain.pt"
   1: "results/e3l_keep_selftrain_s1/20261122-214727/model_seed1_selftrain.pt"
   2: "results/e3l_keep_selftrain_s2/20261122-220037/model_seed2_selftrain.pt"
+reuse_from: results/e5_ladder/20261122-230124

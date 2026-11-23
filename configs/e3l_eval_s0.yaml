@@ -1,0 +1,25 @@
+# Final model (E3l) evaluated with the dead-space guarantee: plain and connect at 128 tokens, export for F3 and the viewer.
+exp: e3l_eval_s0
+seeds: [0]
+Ns: [1, 16]
+eval_chunk: 5
+R: 512
+Mb: 512
+M: 512
+NW: 32
+size: M
+steps: 8000
+lr: 0.0006
+batch: 48
+cosine: true
+clip: 1.0
+bf16: true
+T: 1.0
+n_routes: 100
+n_quality: 60
+n_export: 12
+cpu_workers: 12
+load_map: {0: "results/e3l_keep_selftrain_s0/20261122-213321/model_seed0_selftrain.pt"}
+evals:
+  - {name: plain_k128, select: share, keep: 128}
+  - {name: connect_k128, select: share, keep: 128, cleanup: {specks: true, debris: true, prune: true, connect: true}, export: true}

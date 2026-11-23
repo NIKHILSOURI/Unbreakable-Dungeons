@@ -35,3 +35,4 @@ demo/scenes_*.json
 # Secrets never go in the repo (the IBM token is read from the environment)
 .env
 *.token
+results/*.out

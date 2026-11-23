@@ -110,6 +110,10 @@ if __name__ == "__main__":
     def train_model(rows, fmt, seed, tag):
         f = run.path(f"model_{tag}_seed{seed}.pt"); torch.manual_seed(seed)
         m = LevelTransformer(fmt.V, fmt.L, **SIZES["M"]).to(dev)
+        if cfg.get("reuse_from"):                    # reuse a baseline model trained by an earlier E5 run (same recipe)
+            old = os.path.join(ROOT, cfg["reuse_from"], f"model_{tag}_seed{seed}.pt")
+            if os.path.exists(old):
+                m.load_state_dict(torch.load(old)); run.log(f"{tag} seed {seed}: reused {old}"); return m.eval()
         data = torch.tensor(np.array(rows), device=dev); data = torch.cat([torch.full((len(data), 1), fmt.BOS, device=dev), data], 1)
         ntr = int(0.95 * len(data)); t0 = time.time()
         train(m, data[:ntr], cfg["steps"], lr=6e-4, batch=48, cosine=True, clip=1.0, bf16=True, seed=seed, log=run.log, log_every=2000)
@@ -127,6 +131,7 @@ if __name__ == "__main__":
         # ours: base (E3d) and self-trained (E3l), real route + objects forced
         pre512 = np.array([fmt512.build(w, Ote[i], np.zeros(MB, int))[:fmt512.det_start] for i, w in tests])
         for name, path in (("ours_base", cfg["ours_base"][seed]), ("ours_selftrained", cfg["ours_self"][seed])):
+            path = path if os.path.isabs(path) else os.path.join(ROOT, path)       # config paths are relative to the repo root
             m = LevelTransformer(fmt512.V, fmt512.L, **SIZES["M"]).to(dev); m.load_state_dict(torch.load(path)); m.eval()
             Q = sample_detail(m, fmt512, pre512, keep, seed); del m
             grids = [decode(qtt, tt, Q[r], keep) for r in range(len(tests))]

@@ -137,7 +137,7 @@ def f9_f10_bonds():
 def f3_f8_renders():
     from ugen import render
     from export_viewer import obj_from_table
-    files = sorted(glob.glob(os.path.join(ROOT, "results", "e3l_keep_selftrain_s*", "*", "generated_*connect_k128.npz")))
+    files = sorted(glob.glob(os.path.join(ROOT, "results", "e3l_eval_s*", "*", "generated_*connect_k128.npz")))
     lv = []
     for f in files:
         d = np.load(f, allow_pickle=True)
