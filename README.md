@@ -14,7 +14,7 @@ level in an independent checker. Best of 16 picks the version the guarantee had 
 
 | Status | Item |
 |---|---|
-| Done | E2, E4 to E12 (all experiments in the spec except E13/E14), chest and door fixes, fresh-route check, endless mode with chunks cut from long dungeons, figures F3 to F10 |
+| Done | E2, E4 to E12 (all experiments in the spec except E13/E14), chest, door and dead-space fixes with every guarantee experiment rerun, fresh-route check, endless mode with chunks cut from long dungeons, figures F3 to F10 |
 | Remaining | Dream-Cubed (real human-built data), E13 IBM quantum hardware run, E14 Godot demo (Tarun), writing the paper |
 | Dropped | Human study (stated as a limitation), exit-face masking (not needed) |
 
@@ -26,11 +26,11 @@ sections replace earlier ones where they disagree.
 
 | Claim | Evidence |
 |---|---|
-| Every level is playable | 100,000 + 20,000 fuzz cases, 0 failures (E7); 300/300 levels with all keys in order, every door necessary, every chest reachable (E8) |
-| One sample from our model is worth about 3 random real samples | Repair share 17.2% vs 27.6% at N=1, 9.2% vs 9.9% at N=16 (E6, 300 routes); confirmed on fresh routes: 18.3% vs 28.2%, p = 1.5e-12 (E3m) |
+| Every level is playable, with no sealed-off rooms | 100,000 fuzz cases, 0 failures (E7); every floor cell reachable from the start (real levels: 99%); 300/300 levels with keys in order, every door necessary, every chest reachable (E8) |
+| One sample from our model is worth about 3 random real samples | Repair share 20.0% vs 32.3% at N=1, 10.4% vs 10.9% at N=16 (E6, 300 routes); on fresh routes 21.3% vs 31.3% (p = 4e-10) and 10.3% vs 11.2% (p = 2e-6) (E3n) |
 | TT tokens are far cheaper than PCA | 5 to 18 times fewer stored numbers at equal quality (E2); at 128³ a 9.4M-number TT basis beats a 1.6-billion-number PCA basis that does not fit the 6 GB GPU (E12) |
-| Fast | 82 ms per dungeon, 136 ms for best of 16, 511 dungeons per second batched, RTX 3060 Laptop (E11) |
-| Endless mode | 20/20 chains of 100 chunks replay; seams close to real cut seams (0.048 vs 0.035); a depth token steers height changes, hazards and key-door pairs (E9) |
+| Fast | 110 ms per dungeon, 237 ms for best of 16, 473 dungeons per second batched, RTX 3060 Laptop (E11) |
+| Endless mode | 20/20 chains of 100 chunks replay; seams close to real cut seams (0.042 vs 0.035); the entrance prefix lowers repair (14.9% vs 19.1%); a depth token steers height changes, hazards and key-door pairs (E9) |
 
 ## Quick start
 
@@ -95,7 +95,7 @@ Load with `d = dict(np.load(path, allow_pickle=True))` (indexing a lazy `.npz` i
 
 | Model | Path |
 |---|---|
-| Final standalone model, 3 seeds (E3l: 128 detail tokens, self-trained) | `results/e3l_keep_selftrain_s{0,1,2}/*/model_seed*_selftrain.pt` |
+| Final standalone model, 3 seeds (E3l: 128 detail tokens, self-trained; evaluated in `results/e3l_eval_s*`) | `results/e3l_keep_selftrain_s{0,1,2}/*/model_seed*_selftrain.pt` |
 | Plain-mode model at 512 tokens, 3 seeds (E3i) | `results/e3i_share_s{0,1,2}/*/model_seed*_selftrain.pt` |
 | Base models before self-training (E3d) | `results/e3d_m512/*/model_seed*.pt` |
 | Endless model (chunks cut from long dungeons) | `results/e9_chunks_long/20261123-115403/model_chunk.pt` |

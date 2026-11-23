@@ -11,7 +11,8 @@ chests, 4 hazards), a separator, then detail tokens. Detail tokens are quantised
 tensor-train (TT) basis (R=512, M=512), ordered coarse to fine; the final pipeline samples and decodes only the first 128.
 `ugen/guarantee_v2.py` makes every level playable: cleanup ("connect": remove specks and debris, prune, dig corridors to
 the route), lock the route, snap keys and doors to it, place chests, seal door bypasses by min cut, drop doors that cannot
-be made necessary, re-check chests, repair, and replay in `ugen/checker.py`. The quality measure is the **guarantee
+be made necessary, re-check chests, join or fill every sealed-off floor region (`fix_dead_space`: every walkable cell must
+be reachable from the start), drop hazard zones with no reachable floor, repair, and replay in `ugen/checker.py`. The quality measure is the **guarantee
 share**: cells the guarantee changed divided by open cells (lower is better). Best of N samples N detail versions for one
 route and keeps the one with the lowest real guarantee share; the **null** baseline is random real detail (training
 levels' codes) under the same rule.
@@ -50,11 +51,16 @@ Config paths are relative to the repo root. When several timestamps exist for on
 - **Feature gap fails its sanity check** (scores noise worse than all-rock). Use 1-NNA and TPKL for realism.
 - **GPU temperature changes timings by up to 2x.** Time on a cool GPU, one GPU job at a time.
 - **Statistics**: paired Wilcoxon per route, pooled over 3 seeds x 100 routes (300 pairs) unless stated.
+- **Silent crashes when the GPU is hot** (about 87 C): a run can stop right after loading its model with no error; its
+  pool workers then fail with `PermissionError: [WinError 5]`. Check every log for "done" and rerun the step.
+- **Any change to the guarantee changes every share**: rerun all experiments that use it (list in `docs/STATUS.md`),
+  then `python -u collect_results.py` and update `docs/RESULTS.md` from `results/final_tables.md`.
 
 ## Decisions already made (and why)
-- Headline pipeline is **connect cleanup + 128 detail tokens + best of 16 by real share** (model E3l). At 128 tokens the
-  model beats the null in connect mode (also on fresh routes, E3m) but not in plain mode; plain-mode wins exist only at
-  512 tokens (E3i) and are a secondary result.
+- Headline pipeline is **connect cleanup + 128 detail tokens + best of N by real share** (model E3l). With the final
+  guarantee the model beats the null in connect mode (clearly at N <= 4; at N=16 pooled, and per seed on fresh routes,
+  E3n) but **not in plain mode** at 128 or 512 tokens. Paper numbers come from the `e3l_eval_s*`, `e3n_*`, `e6_*`,
+  `e5_ladder`, `e8_*`, `e9_*` runs made after the dead-space fix (23 Nov evening); see `results/final_tables.md`.
 - Claim TT tokens are **cheaper and scale** (E2, E12), not that they generate better than PCA tokens (tie, E5).
 - Endless mode uses the model trained on **chunks cut from long dungeons** (better seams than directly built chunks);
   claim depth control for height changes, hazards and key-door pairs, not for route length.

@@ -35,7 +35,7 @@ The biggest gap a reviewer will see: every result so far is on procedural data.
 - Citations checked so far: `paper/refs_missing.bib`.
 - Style: `docs/paper-style-guide.md`. No em-dashes; never "GPT" (small transformer, not a language model).
 - Limitations to state: no human study (the A* bot walk stands in, spec 11.7); procedural data only until Dream-Cubed;
-  TT tokens tie PCA tokens at equal columns; plain mode needs 512 tokens.
+  TT tokens tie PCA tokens at equal columns; plain mode (no cleanup) does not beat the null.
 - The Li FDG'26 regime-map paper (5 pages, PCG Workshop archive, no human study) is a weak precedent for skipping a
   human study at the main track.
 
@@ -45,11 +45,13 @@ The biggest gap a reviewer will see: every result so far is on procedural data.
 | Human study | Needs participants and likely ethics approval; stated as a limitation |
 | Exit-face masking during sampling (spec 6.3) | The model writes an allowed exit itself in 93-95% of chunks; the rest get an exit cell appended |
 | Directly built endless chunks | Replaced by chunks cut from long dungeons (better seams) |
-| Plain mode at 128 tokens as a headline | It loses to the null; plain mode is reported at 512 tokens |
+| Plain mode as a claim | With the final guarantee it loses to the null at both 128 and 512 tokens |
 | Feature gap as a realism metric | Fails the all-rock sanity check |
 
 ## Known loose ends
-- E11 speed was measured before the chest and door fixes (a few extra checks per level; not re-timed).
+- Every experiment that uses the guarantee was rerun after the dead-space fix (23 Nov evening): E2, E3l/E3i evals, E3n,
+  E5, E4, E6 and variety, E7 (100,000 cases), E8, E9, E11. E10 and E12 do not use the guarantee.
+- Two runs stopped silently on a hot GPU and were rerun (E3i seed 1, E9 chains); see CLAUDE.md.
 - `results/summary.md` keeps superseded numbers in time order; `docs/RESULTS.md` is the clean list.
 - E5 baselines B3 (no route) and B4 (PCA) were not self-trained; compare them with "ours before self-training".
 - The seam metric separates real from glued seams only weakly (0.035 vs 0.044).
@@ -59,7 +61,9 @@ The biggest gap a reviewer will see: every result so far is on procedural data.
 |---|---|---|
 | Data | `python -u make_v2_data.py train 20000` (also `val 1000`, `test 1000`) | minutes |
 | Base model + self-training + eval (E3d/E3l) | `python -u e3_v2.py ../configs/e3l_keep_selftrain_s0.yaml` (s1, s2) | about 15 min per seed from the E3d base |
-| Fresh routes (E3m) | `python -u e3_v2.py ../configs/e3m_fresh_s0.yaml` (s1, s2) | 1 min per seed |
+| Evaluate the final model (paper numbers, F3, viewer) | `python -u e3_v2.py ../configs/e3l_eval_s0.yaml` (s1, s2); plain at 512: `e3i_eval_s*.yaml` | 2 min per seed |
+| Fresh routes (E3n) | `python -u e3_v2.py ../configs/e3n_fresh_deadspace_s0.yaml` (s1, s2) | 1 min per seed |
+| Everything that uses the guarantee, in one go | `bash run_rerun_deadspace.sh` (progress in `results/rerun_progress.txt`), then `python -u collect_results.py` and `python -u build_final_scenes.py` | about 3 h |
 | E2 rate-distortion | `python -u e2_rd.py ../configs/e2_rd.yaml` | minutes to an hour (3 fit sets) |
 | E4 steps | `python -u e3_v2.py ../configs/e4_steps_s0.yaml` (s1, s2) | about 16 min per seed |
 | E5 ladder | `python -u e5_ladder.py ../configs/e5_ladder.yaml` | about 90 min |
