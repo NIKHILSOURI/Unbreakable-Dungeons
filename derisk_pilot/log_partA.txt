@@ -1,0 +1,40 @@
+C:\Users\Nikhil\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\cuda\__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+[     0s] data 2000 300
+[    35s] delta 0.04999340176582337
+[    70s] A 128 own {'feasible': 0.99, 'rows': 339.44, 'ms': 307.0022, 'raw_playable': 0.03, 'lock_share': 0.0311, 'proj_total_share': 0.2772, 'ripple': 0.4294, 'residual_share': 0.0, 'zero_carve': 1.0, 'token_shift': 0.1555, 'iou_lock': 0.7475, 'iou_proj': 0.6465, 'final_playable': 1.0}
+[   137s] A 128 random {'feasible': 0.98, 'rows': 339.44, 'ms': 638.0893, 'raw_playable': 0.02, 'lock_share': 0.0993, 'proj_total_share': 0.4344, 'ripple': 0.5176, 'residual_share': 0.0, 'zero_carve': 1.0, 'token_shift': 0.2059, 'iou_lock': 0.1799, 'iou_proj': 0.207, 'final_playable': 1.0}
+Polishing not needed - no active set detected at optimal point
+Polishing not needed - no active set detected at optimal point
+[   202s] A 256 own {'feasible': 1.0, 'rows': 339.44, 'ms': 590.3441, 'raw_playable': 0.25, 'lock_share': 0.0093, 'proj_total_share': 0.1528, 'ripple': 0.2803, 'residual_share': 0.0, 'zero_carve': 1.0, 'token_shift': 0.1067, 'iou_lock': 0.878, 'iou_proj': 0.7956, 'final_playable': 1.0}
+[   361s] A 256 random {'feasible': 1.0, 'rows': 339.44, 'ms': 1548.6605, 'raw_playable': 0.02, 'lock_share': 0.0855, 'proj_total_share': 0.2564, 'ripple': 0.2724, 'residual_share': 0.0, 'zero_carve': 1.0, 'token_shift': 0.1515, 'iou_lock': 0.1709, 'iou_proj': 0.178, 'final_playable': 1.0}
+Polishing not needed - no active set detected at optimal point
+Polishing not needed - no active set detected at optimal point
+Polishing not needed - no active set detected at optimal point
+Polishing not needed - no active set detected at optimal point
+Polishing not needed - no active set detected at optimal point
+Polishing not needed - no active set detected at optimal point
+Polishing not needed - no active set detected at optimal point
+Polishing not needed - no active set detected at optimal point
+Polishing not needed - no active set detected at optimal point
+Polishing not needed - no active set detected at optimal point
+Polishing not needed - no active set detected at optimal point
+Polishing not needed - no active set detected at optimal point
+Polishing not needed - no active set detected at optimal point
+Polishing not needed - no active set detected at optimal point
+Polishing not needed - no active set detected at optimal point
+Polishing not needed - no active set detected at optimal point
+Polishing not needed - no active set detected at optimal point
+Polishing not needed - no active set detected at optimal point
+Polishing not needed - no active set detected at optimal point
+Polishing not needed - no active set detected at optimal point
+Polishing not needed - no active set detected at optimal point
+Polishing not needed - no active set detected at optimal point
+Polishing not needed - no active set detected at optimal point
+Polishing not needed - no active set detected at optimal point
+Polishing not needed - no active set detected at optimal point
+Polishing not needed - no active set detected at optimal point
+[   473s] A 1024 own {'feasible': 1.0, 'rows': 339.44, 'ms': 1003.1988, 'raw_playable': 0.8, 'lock_share': 0.0007, 'proj_total_share': 0.0358, 'ripple': 0.0293, 'residual_share': 0.0, 'zero_carve': 1.0, 'token_shift': 0.033, 'iou_lock': 0.9951, 'iou_proj': 0.9754, 'final_playable': 1.0}
+[  1089s] A 1024 random {'feasible': 1.0, 'rows': 339.44, 'ms': 6070.2062, 'raw_playable': 0.08, 'lock_share': 0.0861, 'proj_total_share': 0.1313, 'ripple': 0.0282, 'residual_share': 0.0, 'zero_carve': 1.0, 'token_shift': 0.0713, 'iou_lock': 0.1641, 'iou_proj': 0.1641, 'final_playable': 1.0}
+[  1195s] 10k levels sampled
+[  1255s] skeletons + codes ready

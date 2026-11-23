@@ -1,0 +1,22 @@
+C:\Users\Nikhil\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\cuda\__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+[     0s] data 2000 300
+[    36s] delta 0.04999340176582337
+[    36s] skeletons + codes ready
+[    70s]   step 1000 loss 1.761
+[    99s]   step 2000 loss 1.710
+[   127s]   step 3000 loss 1.634
+[   136s] trained to 3274 steps in 95s total
+[   393s] C steps3274 {"model_N1": {"share": 0.06624580567045332, "raw_playable": 0.01, "repair": 0.09, "final_playable": 1.0, "tube_violations": 61.54}, "model_N4": {"share": 0.05126457900943907, "raw_playable": 0.015, "repair": 0.08, "final_playable": 1.0, "tube_violations": 48.59}, "model_N16": {"share": 0.03869292206748372, "raw_playable": 0.045, "repair": 0.085, "final_playable": 1.0, "tube_violations": 38.9}, "model_N64": {"share": 0.029602908093021782, "raw_playable": 0.065, "repair": 0.085, "final_playable": 1.0, "tube_violations": 30.825}, "random_N1": {"share": 0.0940122854779411, "raw_playable": 0.005, "repair": 0.12, "final_playable": 1.0, "tube_violations": 111.395}, "random_N4": {"share": 0.07882247662527198, "raw_playable": 0.0, "repair": 0.095, "final_playable": 1.0, "tube_violations": 93.58}, "random_N16": {"share": 0.06598496048399982, "raw_playable": 0.02, "repair": 0.08, "final_playable": 1.0, "tube_violations": 74.35}, "random_N64": {"share": 0.05102189632438987, "raw_playable": 0.005, "repair": 0.065, "final_playable": 1.0, "tube_violations": 54.505}}
+[   414s]   step 4000 loss 1.596
+[   442s]   step 5000 loss 1.585
+[   471s]   step 6000 loss 1.541
+[   499s]   step 7000 loss 1.508
+[   528s]   step 8000 loss 1.492
+[   557s]   step 9000 loss 1.458
+[   586s]   step 10000 loss 1.382
+[   586s] trained to 10000 steps in 545s total
+[   848s] C steps10000 {"model_N1": {"share": 0.06775011232347776, "raw_playable": 0.01, "repair": 0.055, "final_playable": 1.0, "tube_violations": 64.305}, "model_N4": {"share": 0.050144536779820684, "raw_playable": 0.015, "repair": 0.045, "final_playable": 1.0, "tube_violations": 49.44}, "model_N16": {"share": 0.03608818475552153, "raw_playable": 0.02, "repair": 0.035, "final_playable": 1.0, "tube_violations": 38.475}, "model_N64": {"share": 0.029012303666905454, "raw_playable": 0.055, "repair": 0.04, "final_playable": 1.0, "tube_violations": 31.245}, "random_N1": {"share": 0.10163897530995225, "raw_playable": 0.005, "repair": 0.075, "final_playable": 1.0, "tube_violations": 117.945}, "random_N4": {"share": 0.08603182565161017, "raw_playable": 0.0, "repair": 0.06, "final_playable": 1.0, "tube_violations": 100.335}, "random_N16": {"share": 0.07110400586263882, "raw_playable": 0.015, "repair": 0.055, "final_playable": 1.0, "tube_violations": 81.355}, "random_N64": {"share": 0.05694869517034082, "raw_playable": 0.01, "repair": 0.04, "final_playable": 1.0, "tube_violations": 61.555}}
+[   876s] timing {'tokens_ms_per_level_batch500': 4.5840744972229, 'decode_ms_per_level_batch500': 0.03791522979736328, 'tokens_ms_single_level_median': 1279.030680656433, 'gpu': 'NVIDIA GeForce RTX 3060 Laptop GPU'}
+[   876s] ALL DONE
+exit 0

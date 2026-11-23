@@ -1,0 +1,32 @@
+C:\Users\Nikhil\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\cuda\__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+[    19s] data 2000 300
+[    24s] B {'name': 'TT R=32', 'storage_M': 0.0359, 'cols': 96, 'raw_playable': np.float64(0.0), 'open_iou': np.float64(0.3603), 'lock_share': np.float64(0.1529), 'locked_iou': np.float64(0.4345)}
+[    24s] B {'name': 'TT R=64', 'storage_M': 0.127, 'cols': 128, 'raw_playable': np.float64(0.0), 'open_iou': np.float64(0.5293), 'lock_share': np.float64(0.0808), 'locked_iou': np.float64(0.5786)}
+[    25s] B {'name': 'TT R=128', 'storage_M': 0.381, 'cols': 128, 'raw_playable': np.float64(0.01), 'open_iou': np.float64(0.6848), 'lock_share': np.float64(0.0435), 'locked_iou': np.float64(0.7158)}
+[    27s] B {'name': 'TT R=256', 'storage_M': 1.2821, 'cols': 128, 'raw_playable': np.float64(0.015), 'open_iou': np.float64(0.721), 'lock_share': np.float64(0.0347), 'locked_iou': np.float64(0.7474)}
+[    35s] B {'name': 'TT R=512', 'storage_M': 4.6572, 'cols': 128, 'raw_playable': np.float64(0.03), 'open_iou': np.float64(0.7293), 'lock_share': np.float64(0.031), 'locked_iou': np.float64(0.7539)}
+[    64s] B {'name': 'TT R=1024', 'storage_M': 13.2424, 'cols': 128, 'raw_playable': np.float64(0.045), 'open_iou': np.float64(0.7289), 'lock_share': np.float64(0.0301), 'locked_iou': np.float64(0.753)}
+[    65s] B {'name': 'PCA m=1', 'storage_M': 0.0983, 'cols': 1, 'raw_playable': np.float64(0.0), 'open_iou': np.float64(0.0), 'lock_share': np.float64(1.0), 'locked_iou': np.float64(0.1172)}
+[    66s] B {'name': 'PCA m=2', 'storage_M': 0.1966, 'cols': 2, 'raw_playable': np.float64(0.0), 'open_iou': np.float64(0.0666), 'lock_share': np.float64(0.5654), 'locked_iou': np.float64(0.1665)}
+[    67s] B {'name': 'PCA m=4', 'storage_M': 0.3932, 'cols': 4, 'raw_playable': np.float64(0.0), 'open_iou': np.float64(0.1309), 'lock_share': np.float64(0.3384), 'locked_iou': np.float64(0.2189)}
+[    68s] B {'name': 'PCA m=8', 'storage_M': 0.7864, 'cols': 8, 'raw_playable': np.float64(0.0), 'open_iou': np.float64(0.1797), 'lock_share': np.float64(0.2543), 'locked_iou': np.float64(0.262)}
+[    69s] B {'name': 'PCA m=16', 'storage_M': 1.5729, 'cols': 16, 'raw_playable': np.float64(0.0), 'open_iou': np.float64(0.2791), 'lock_share': np.float64(0.1696), 'locked_iou': np.float64(0.3522)}
+[    70s] B {'name': 'PCA m=32', 'storage_M': 3.1457, 'cols': 32, 'raw_playable': np.float64(0.0), 'open_iou': np.float64(0.4337), 'lock_share': np.float64(0.1095), 'locked_iou': np.float64(0.4963)}
+[    72s] B {'name': 'PCA m=64', 'storage_M': 6.2915, 'cols': 64, 'raw_playable': np.float64(0.0), 'open_iou': np.float64(0.6033), 'lock_share': np.float64(0.0581), 'locked_iou': np.float64(0.644)}
+[    73s] B {'name': 'PCA m=128', 'storage_M': 12.5829, 'cols': 128, 'raw_playable': np.float64(0.05), 'open_iou': np.float64(0.7292), 'lock_share': np.float64(0.0299), 'locked_iou': np.float64(0.7531)}
+[   103s] delta 0.04999340176582337
+Traceback (most recent call last):
+  File "C:\Users\Nikhil\AppData\Local\Temp\claude\c317a64e00753a98\cb8b012e-63ae-45b7-a3e2-deef31424cc7\scratchpad\derisk\derisk.py", line 111, in <module>
+    raw = decode_np(L_M, c0[None].astype(np.float32))[0]
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Nikhil\AppData\Local\Temp\claude\c317a64e00753a98\cb8b012e-63ae-45b7-a3e2-deef31424cc7\scratchpad\derisk\derisk.py", line 44, in decode_np
+    return np.concatenate([decode_t(L, C[i:i+bs]).cpu().numpy() for i in range(0, len(C), bs)])
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Nikhil\AppData\Local\Temp\claude\c317a64e00753a98\cb8b012e-63ae-45b7-a3e2-deef31424cc7\scratchpad\derisk\derisk.py", line 44, in <listcomp>
+    return np.concatenate([decode_t(L, C[i:i+bs]).cpu().numpy() for i in range(0, len(C), bs)])
+                           ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Nikhil\AppData\Local\Temp\claude\c317a64e00753a98\cb8b012e-63ae-45b7-a3e2-deef31424cc7\scratchpad\derisk\derisk.py", line 41, in decode_t
+    lg = (C @ L.T).reshape(len(C), *[2] * (3 * B), K).permute(*INVP).reshape(len(C), D, D, D, K)
+          ~~^~~~~
+TypeError: unsupported operand type(s) for @: 'numpy.ndarray' and 'Tensor'

@@ -1,0 +1,346 @@
+{
+ "B": [
+  {
+   "name": "TT R=32",
+   "storage_M": 0.035904,
+   "cols": 96,
+   "raw_playable": 0.0,
+   "open_iou": 0.3603484728469053,
+   "lock_share": 0.15293735414258275,
+   "locked_iou": 0.4344797506014653
+  },
+  {
+   "name": "TT R=64",
+   "storage_M": 0.12704,
+   "cols": 128,
+   "raw_playable": 0.0,
+   "open_iou": 0.5293351227992873,
+   "lock_share": 0.08080740310474155,
+   "locked_iou": 0.5786434745600131
+  },
+  {
+   "name": "TT R=128",
+   "storage_M": 0.380992,
+   "cols": 128,
+   "raw_playable": 0.01,
+   "open_iou": 0.6848240806052123,
+   "lock_share": 0.04345915589738812,
+   "locked_iou": 0.7158037083213438
+  },
+  {
+   "name": "TT R=256",
+   "storage_M": 1.282112,
+   "cols": 128,
+   "raw_playable": 0.015,
+   "open_iou": 0.7209908182465639,
+   "lock_share": 0.03468656800096025,
+   "locked_iou": 0.7474051816762131
+  },
+  {
+   "name": "TT R=512",
+   "storage_M": 4.657216,
+   "cols": 128,
+   "raw_playable": 0.03,
+   "open_iou": 0.7293342084464676,
+   "lock_share": 0.031038606733798525,
+   "locked_iou": 0.753939976905567
+  },
+  {
+   "name": "TT R=1024",
+   "storage_M": 13.242432,
+   "cols": 128,
+   "raw_playable": 0.045,
+   "open_iou": 0.7288761306397573,
+   "lock_share": 0.03014843943481598,
+   "locked_iou": 0.7530080133865508
+  },
+  {
+   "name": "PCA m=1",
+   "storage_M": 0.098304,
+   "cols": 1,
+   "raw_playable": 0.0,
+   "open_iou": 0.0,
+   "lock_share": 1.0,
+   "locked_iou": 0.11719329067393723
+  },
+  {
+   "name": "PCA m=2",
+   "storage_M": 0.196608,
+   "cols": 2,
+   "raw_playable": 0.0,
+   "open_iou": 0.06662990270579772,
+   "lock_share": 0.5653576483084083,
+   "locked_iou": 0.16652733468056982
+  },
+  {
+   "name": "PCA m=4",
+   "storage_M": 0.393216,
+   "cols": 4,
+   "raw_playable": 0.0,
+   "open_iou": 0.13092000782046823,
+   "lock_share": 0.3383527303260194,
+   "locked_iou": 0.21886724468506202
+  },
+  {
+   "name": "PCA m=8",
+   "storage_M": 0.786432,
+   "cols": 8,
+   "raw_playable": 0.0,
+   "open_iou": 0.17968245378246647,
+   "lock_share": 0.2543456497126692,
+   "locked_iou": 0.261951625082913
+  },
+  {
+   "name": "PCA m=16",
+   "storage_M": 1.572864,
+   "cols": 16,
+   "raw_playable": 0.0,
+   "open_iou": 0.27911522392666965,
+   "lock_share": 0.1695899264964942,
+   "locked_iou": 0.35218457738749076
+  },
+  {
+   "name": "PCA m=32",
+   "storage_M": 3.145728,
+   "cols": 32,
+   "raw_playable": 0.0,
+   "open_iou": 0.43373755663832375,
+   "lock_share": 0.10945987618373984,
+   "locked_iou": 0.49626081977840336
+  },
+  {
+   "name": "PCA m=64",
+   "storage_M": 6.291456,
+   "cols": 64,
+   "raw_playable": 0.0,
+   "open_iou": 0.6033337963036567,
+   "lock_share": 0.05814009930452607,
+   "locked_iou": 0.6439529171920886
+  },
+  {
+   "name": "PCA m=128",
+   "storage_M": 12.582912,
+   "cols": 128,
+   "raw_playable": 0.05,
+   "open_iou": 0.7291565175657508,
+   "lock_share": 0.02990294112255242,
+   "locked_iou": 0.7531255843086782
+  }
+ ],
+ "A": {
+  "M128_own": {
+   "feasible": 0.99,
+   "rows": 339.44,
+   "ms": 307.0022130012512,
+   "raw_playable": 0.03,
+   "lock_share": 0.031093616502700195,
+   "proj_total_share": 0.27719578426538893,
+   "ripple": 0.4294028818738868,
+   "residual_share": 0.0,
+   "zero_carve": 1.0,
+   "token_shift": 0.15546683207593154,
+   "iou_lock": 0.7475075243386193,
+   "iou_proj": 0.6464635292058856,
+   "final_playable": 1.0
+  },
+  "M128_random": {
+   "feasible": 0.98,
+   "rows": 339.44,
+   "ms": 638.089292049408,
+   "raw_playable": 0.02,
+   "lock_share": 0.09925066229114464,
+   "proj_total_share": 0.4344267549440047,
+   "ripple": 0.5176217676530601,
+   "residual_share": 0.0,
+   "zero_carve": 1.0,
+   "token_shift": 0.2059008879410125,
+   "iou_lock": 0.17993359612126128,
+   "iou_proj": 0.2069922979215876,
+   "final_playable": 1.0
+  },
+  "M256_own": {
+   "feasible": 1.0,
+   "rows": 339.44,
+   "ms": 590.3441381454468,
+   "raw_playable": 0.25,
+   "lock_share": 0.009343232205113162,
+   "proj_total_share": 0.15278444334632396,
+   "ripple": 0.28032153790610415,
+   "residual_share": 0.0,
+   "zero_carve": 1.0,
+   "token_shift": 0.1067091666190932,
+   "iou_lock": 0.8780346380672236,
+   "iou_proj": 0.795579200775265,
+   "final_playable": 1.0
+  },
+  "M256_random": {
+   "feasible": 1.0,
+   "rows": 339.44,
+   "ms": 1548.6605215072632,
+   "raw_playable": 0.02,
+   "lock_share": 0.08546689038638988,
+   "proj_total_share": 0.2564351397253562,
+   "ripple": 0.27241649024648384,
+   "residual_share": 0.0,
+   "zero_carve": 1.0,
+   "token_shift": 0.15150634958988207,
+   "iou_lock": 0.17091064123981262,
+   "iou_proj": 0.17800123830476505,
+   "final_playable": 1.0
+  },
+  "M1024_own": {
+   "feasible": 1.0,
+   "rows": 339.44,
+   "ms": 1003.1987738609314,
+   "raw_playable": 0.8,
+   "lock_share": 0.0006922441989911053,
+   "proj_total_share": 0.03577365554458649,
+   "ripple": 0.02925551712861674,
+   "residual_share": 0.0,
+   "zero_carve": 1.0,
+   "token_shift": 0.03302507283724374,
+   "iou_lock": 0.995093584691599,
+   "iou_proj": 0.9753975662609311,
+   "final_playable": 1.0
+  },
+  "M1024_random": {
+   "feasible": 1.0,
+   "rows": 339.44,
+   "ms": 6070.20622253418,
+   "raw_playable": 0.08,
+   "lock_share": 0.08607717962131753,
+   "proj_total_share": 0.13128837166827687,
+   "ripple": 0.028225265784320098,
+   "residual_share": 0.0,
+   "zero_carve": 1.0,
+   "token_shift": 0.0712965874123933,
+   "iou_lock": 0.1640534054643896,
+   "iou_proj": 0.16413604111491298,
+   "final_playable": 1.0
+  }
+ },
+ "C": {
+  "steps3274": {
+   "model_N1": {
+    "share": 0.06624580567045332,
+    "raw_playable": 0.01,
+    "repair": 0.09,
+    "final_playable": 1.0,
+    "tube_violations": 61.54
+   },
+   "model_N4": {
+    "share": 0.05126457900943907,
+    "raw_playable": 0.015,
+    "repair": 0.08,
+    "final_playable": 1.0,
+    "tube_violations": 48.59
+   },
+   "model_N16": {
+    "share": 0.03869292206748372,
+    "raw_playable": 0.045,
+    "repair": 0.085,
+    "final_playable": 1.0,
+    "tube_violations": 38.9
+   },
+   "model_N64": {
+    "share": 0.029602908093021782,
+    "raw_playable": 0.065,
+    "repair": 0.085,
+    "final_playable": 1.0,
+    "tube_violations": 30.825
+   },
+   "random_N1": {
+    "share": 0.0940122854779411,
+    "raw_playable": 0.005,
+    "repair": 0.12,
+    "final_playable": 1.0,
+    "tube_violations": 111.395
+   },
+   "random_N4": {
+    "share": 0.07882247662527198,
+    "raw_playable": 0.0,
+    "repair": 0.095,
+    "final_playable": 1.0,
+    "tube_violations": 93.58
+   },
+   "random_N16": {
+    "share": 0.06598496048399982,
+    "raw_playable": 0.02,
+    "repair": 0.08,
+    "final_playable": 1.0,
+    "tube_violations": 74.35
+   },
+   "random_N64": {
+    "share": 0.05102189632438987,
+    "raw_playable": 0.005,
+    "repair": 0.065,
+    "final_playable": 1.0,
+    "tube_violations": 54.505
+   }
+  },
+  "steps10000": {
+   "model_N1": {
+    "share": 0.06775011232347776,
+    "raw_playable": 0.01,
+    "repair": 0.055,
+    "final_playable": 1.0,
+    "tube_violations": 64.305
+   },
+   "model_N4": {
+    "share": 0.050144536779820684,
+    "raw_playable": 0.015,
+    "repair": 0.045,
+    "final_playable": 1.0,
+    "tube_violations": 49.44
+   },
+   "model_N16": {
+    "share": 0.03608818475552153,
+    "raw_playable": 0.02,
+    "repair": 0.035,
+    "final_playable": 1.0,
+    "tube_violations": 38.475
+   },
+   "model_N64": {
+    "share": 0.029012303666905454,
+    "raw_playable": 0.055,
+    "repair": 0.04,
+    "final_playable": 1.0,
+    "tube_violations": 31.245
+   },
+   "random_N1": {
+    "share": 0.10163897530995225,
+    "raw_playable": 0.005,
+    "repair": 0.075,
+    "final_playable": 1.0,
+    "tube_violations": 117.945
+   },
+   "random_N4": {
+    "share": 0.08603182565161017,
+    "raw_playable": 0.0,
+    "repair": 0.06,
+    "final_playable": 1.0,
+    "tube_violations": 100.335
+   },
+   "random_N16": {
+    "share": 0.07110400586263882,
+    "raw_playable": 0.015,
+    "repair": 0.055,
+    "final_playable": 1.0,
+    "tube_violations": 81.355
+   },
+   "random_N64": {
+    "share": 0.05694869517034082,
+    "raw_playable": 0.01,
+    "repair": 0.04,
+    "final_playable": 1.0,
+    "tube_violations": 61.555
+   }
+  }
+ },
+ "timing_gpu": {
+  "tokens_ms_per_level_batch500": 4.5840744972229,
+  "decode_ms_per_level_batch500": 0.03791522979736328,
+  "tokens_ms_single_level_median": 1279.030680656433,
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU"
+ }
+}
