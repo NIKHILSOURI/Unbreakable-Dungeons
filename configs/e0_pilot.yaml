@@ -1,0 +1,17 @@
+# E0: pilot reproduction on the GPU (v1 data, pilot basis R=1024, M=128, model S, fixed 3,274 steps, pilot optimiser)
+exp: e0_pilot
+R: 1024
+Mbasis: 1024
+M: 128
+size: S
+steps: 3274
+lr: 0.001
+batch: 32
+cosine: false
+clip: null
+bf16: false
+seeds: [0, 1, 2]
+T: 1.0
+n_routes: 200
+Ns: [1, 4, 16]
+n_quality: 100

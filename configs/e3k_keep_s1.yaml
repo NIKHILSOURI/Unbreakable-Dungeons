@@ -1,0 +1,28 @@
+# E3k: E3i self-trained models (seed 1), eval only. The model emits only the first `keep` detail tokens
+# (tensor-train detail is coarse to fine; the sampler stops early). Real detail (null) keeps all 512 unless null_keep.
+exp: e3k_keep_s1
+R: 512
+Mb: 512
+M: 512
+NW: 32
+size: M
+steps: 8000
+lr: 0.0006
+batch: 48
+cosine: true
+clip: 1.0
+bf16: true
+seeds: [1]
+T: 1.0
+n_routes: 100
+Ns: [1, 16]
+n_quality: 60
+n_export: 12
+eval_chunk: 25
+cpu_workers: 12
+load_map: {1: "results/e3i_share_s1/20261122-161252/model_seed1_selftrain.pt"}
+evals:
+  - {name: connect_k128, select: share, keep: 128, cleanup: {specks: true, debris: true, prune: true, connect: true}, export: true}
+  - {name: plain_k128, select: share, keep: 128}
+  - {name: connect_k192, select: share, keep: 192, cleanup: {specks: true, debris: true, prune: true, connect: true}}
+  - {name: connect_k128_null128, select: share, keep: 128, null_keep: 128, cleanup: {specks: true, debris: true, prune: true, connect: true}}

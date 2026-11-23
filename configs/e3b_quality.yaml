@@ -1,0 +1,25 @@
+# E3b: same trained v2 model (seed 0), quality settings. Every setting is also applied to the same-N null.
+exp: e3b_quality
+load: results/e3_v2/20261121-165707/model_seed{seed}.pt
+R: 256
+Mb: 256
+M: 256
+NW: 32
+size: M
+steps: 8000
+lr: 0.0006
+batch: 64
+cosine: true
+clip: 1.0
+bf16: true
+seeds: [0]
+T: 1.0
+n_routes: 100
+Ns: [1, 16]
+n_quality: 60
+n_export: 12
+evals:
+  - {name: connect,            cleanup: {specks: true, debris: true, prune: true, connect: true}}
+  - {name: plain_dT08,         detail_T: 0.8}
+  - {name: connect_dT08,       detail_T: 0.8, cleanup: {specks: true, debris: true, prune: true, connect: true}}
+  - {name: connect_dT08_sel,   detail_T: 0.8, select: clean, cleanup: {specks: true, debris: true, prune: true, connect: true}, export: true}

@@ -1,0 +1,9 @@
+# E2: rate-distortion, TT vs dense PCA on v2 (procedural). 3 seeds = 3 resampled fit sets of 4,000 training levels.
+exp: smoke_e2
+seeds: [0]
+n_fit: 1000
+n_test: 24
+cpu_workers: 12
+tt_ranks: [64]
+tt_cols: [64, 128, 256, 512]
+pca_cols: [8, 64]

@@ -1,0 +1,22 @@
+# E3d seeds 1-2: v2 with a stronger tokenizer: rank-512 basis, 512 detail tokens (floor 7.6% vs 12.4% at 256 tokens)
+exp: e3d_m512
+R: 512
+Mb: 512
+M: 512
+NW: 32
+size: M
+steps: 8000
+lr: 0.0006
+batch: 48
+cosine: true
+clip: 1.0
+bf16: true
+seeds: [1, 2]
+T: 1.0
+n_routes: 100
+Ns: [1, 16]
+n_quality: 60
+n_export: 12
+evals:
+  - {name: plain}
+  - {name: connect, cleanup: {specks: true, debris: true, prune: true, connect: true}, export: true}

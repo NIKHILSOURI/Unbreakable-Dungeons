@@ -1,0 +1,22 @@
+# E1-quality sweep (seed 0 only; winners are re-run with 3 seeds). v1 data.
+exp: e1_quality
+seed: 0
+n_routes: 120
+Ns: [1, 16]
+n_quality: 60
+models:
+  - {name: base,      R: 1024, Mb: 1024, M: 128, size: S, steps: 3274, lr: 0.001,  batch: 32, cosine: false, clip: null, bf16: false}
+  - {name: r256,      R: 256,  Mb: 256,  M: 128, size: S, steps: 3274, lr: 0.001,  batch: 32, cosine: false, clip: null, bf16: false}
+  - {name: m256,      R: 256,  Mb: 256,  M: 256, size: S, steps: 3274, lr: 0.001,  batch: 32, cosine: false, clip: null, bf16: false}
+  - {name: m256_big,  R: 256,  Mb: 256,  M: 256, size: M, steps: 8000, lr: 0.0006, batch: 64, cosine: true,  clip: 1.0,  bf16: true}
+evals:
+  - {name: base,            model: base}
+  - {name: base_T085,       model: base, T: 0.85}
+  - {name: base_clean,      model: base, cleanup: {specks: true, debris: true, prune: false}}
+  - {name: base_prune,      model: base, cleanup: {specks: true, debris: true, prune: true}}
+  - {name: r256,            model: r256}
+  - {name: m256,            model: m256}
+  - {name: m256_prune,      model: m256, cleanup: {specks: true, debris: true, prune: true}}
+  - {name: m256_big,        model: m256_big}
+  - {name: m256_big_prune,  model: m256_big, cleanup: {specks: true, debris: true, prune: true}}
+  - {name: m256_big_T085_prune, model: m256_big, T: 0.85, cleanup: {specks: true, debris: true, prune: true}}

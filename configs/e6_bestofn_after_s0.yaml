@@ -1,0 +1,25 @@
+# E6: best-of-N curve (N = 1, 4, 16, 64) against the same-N null, after self-training, seed 0.
+# Final pipeline: 128 detail tokens, connect, pick by real guarantee share; final levels saved for variety/copy.
+exp: e6_bestofn_after_s0
+seeds: [0]
+Ns: [1, 4, 16, 64]
+eval_chunk: 5
+R: 512
+Mb: 512
+M: 512
+NW: 32
+size: M
+steps: 8000
+lr: 0.0006
+batch: 48
+cosine: true
+clip: 1.0
+bf16: true
+T: 1.0
+n_routes: 100
+n_quality: 60
+n_export: 12
+cpu_workers: 12
+load_map: {0: "results/e3l_keep_selftrain_s0/20261122-213321/model_seed0_selftrain.pt"}
+evals:
+  - {name: connect_k128, select: share, keep: 128, save_levels: true, e8: true, cleanup: {specks: true, debris: true, prune: true, connect: true}}

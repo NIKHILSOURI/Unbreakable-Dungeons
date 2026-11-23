@@ -1,0 +1,23 @@
+# E3c: route-anchored residual tokens (the route's own TT code is computed exactly; the model writes the rest)
+exp: e3c_resid
+residual: true
+R: 256
+Mb: 256
+M: 256
+NW: 32
+size: M
+steps: 8000
+lr: 0.0006
+batch: 64
+cosine: true
+clip: 1.0
+bf16: true
+seeds: [0]
+T: 1.0
+n_routes: 100
+Ns: [1, 16]
+n_quality: 60
+n_export: 12
+evals:
+  - {name: plain}
+  - {name: connect, cleanup: {specks: true, debris: true, prune: true, connect: true}, export: true}

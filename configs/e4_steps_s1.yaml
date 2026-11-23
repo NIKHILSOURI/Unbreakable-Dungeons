@@ -1,0 +1,25 @@
+# E4: guarantee share and the same-run random-detail null at training checkpoints (fresh model, seed 1, E3d recipe).
+# Final pipeline at each checkpoint: 128 detail tokens, connect, best of N by real guarantee share.
+exp: e4_steps_s1
+R: 512
+Mb: 512
+M: 512
+NW: 32
+size: M
+steps: 8000
+lr: 0.0006
+batch: 48
+cosine: true
+clip: 1.0
+bf16: true
+seeds: [1]
+T: 1.0
+n_routes: 100
+Ns: [1, 16]
+n_quality: 60
+n_export: 12
+eval_chunk: 25
+cpu_workers: 12
+checkpoints: [250, 500, 1000, 2000, 3000, 4000, 6000, 8000]
+evals:
+  - {name: connect_k128, select: share, keep: 128, cleanup: {specks: true, debris: true, prune: true, connect: true}}

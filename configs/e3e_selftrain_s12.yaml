@@ -1,0 +1,24 @@
+# E3e: one round of self-training on the 512-token v2 model (loaded), then the same evaluation as E3d
+exp: e3e_selftrain
+load: results/e3d_m512/20261121-201315/model_seed{seed}.pt
+R: 512
+Mb: 512
+M: 512
+NW: 32
+size: M
+steps: 8000
+lr: 0.0006
+batch: 48
+cosine: true
+clip: 1.0
+bf16: true
+seeds: [1, 2]
+T: 1.0
+n_routes: 100
+Ns: [1, 16]
+n_quality: 60
+n_export: 12
+selftrain: {routes: 1600, batch_routes: 16, N: 16, keep_quantile: 0.5, steps: 2000, lr: 0.0003}
+evals:
+  - {name: plain}
+  - {name: connect, cleanup: {specks: true, debris: true, prune: true, connect: true}, export: true}

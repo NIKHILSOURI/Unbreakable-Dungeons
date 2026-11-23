@@ -1,0 +1,28 @@
+# E3f: second round of self-training from the E3e models, with a pocket-aware pick and keep filter; per-route shares and a paired Wilcoxon test
+exp: smoke_e3f
+round: 2
+load_map:
+  0: results/e3e_selftrain/20261121-190352/model_seed0_selftrain.pt
+  1: results/e3e_selftrain/20261121-213441/model_seed1_selftrain.pt
+  2: results/e3e_selftrain/20261121-213441/model_seed2_selftrain.pt
+R: 512
+Mb: 512
+M: 512
+NW: 32
+size: M
+steps: 8000
+lr: 0.0006
+batch: 48
+cosine: true
+clip: 1.0
+bf16: true
+seeds: [0]
+T: 1.0
+n_routes: 3
+Ns: [1, 16]
+n_quality: 6
+n_export: 2
+selftrain: {routes: 32, batch_routes: 32, N: 16, keep_quantile: 0.5, steps: 20, lr: 0.0003, pocket_weight: 0.02, pocket_min: 8}
+evals:
+  - {name: plain}
+  - {name: connect, cleanup: {specks: true, debris: true, prune: true, connect: true}, export: true}

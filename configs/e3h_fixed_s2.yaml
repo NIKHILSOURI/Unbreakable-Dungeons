@@ -1,0 +1,27 @@
+# E3h: format padding rule fixed + whole-sequence graph sampler. E3d base model (seed 2) evaluated, then one round of
+# self-training (same recipe as E3e) and the same evaluation; per-route shares and paired Wilcoxon tests.
+exp: e3h_fixed_s2
+load: results/e3d_m512/20261121-201315/model_seed{seed}.pt
+eval_before: true
+R: 512
+Mb: 512
+M: 512
+NW: 32
+size: M
+steps: 8000
+lr: 0.0006
+batch: 48
+cosine: true
+clip: 1.0
+bf16: true
+seeds: [2]
+T: 1.0
+n_routes: 100
+Ns: [1, 16]
+n_quality: 60
+n_export: 12
+eval_chunk: 25
+selftrain: {routes: 1600, batch_routes: 32, N: 16, keep_quantile: 0.5, steps: 2000, lr: 0.0003}
+evals:
+  - {name: plain}
+  - {name: connect, cleanup: {specks: true, debris: true, prune: true, connect: true}, export: true}

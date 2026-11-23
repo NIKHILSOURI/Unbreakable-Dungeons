@@ -1,0 +1,23 @@
+# E3g: eval only, round-1 self-trained model, seed 1: per-route shares and paired Wilcoxon test
+load: results/e3e_selftrain/20261121-213441/model_seed{seed}_selftrain.pt
+exp: e3g_paired_s1
+R: 512
+Mb: 512
+M: 512
+NW: 32
+size: M
+steps: 8000
+lr: 0.0006
+batch: 48
+cosine: true
+clip: 1.0
+bf16: true
+seeds: [1]
+T: 1.0
+n_routes: 100
+Ns: [1, 16]
+n_quality: 60
+n_export: 12
+evals:
+  - {name: plain}
+  - {name: connect, cleanup: {specks: true, debris: true, prune: true, connect: true}, export: true}

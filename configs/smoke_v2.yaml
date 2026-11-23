@@ -1,0 +1,22 @@
+# E3 on generator-v2 dungeons with objects. First pass: 1 seed to look at quality; then 3 seeds.
+exp: smoke_v2
+R: 256
+Mb: 256
+M: 256
+NW: 32
+size: M
+steps: 50
+lr: 0.0006
+batch: 64
+cosine: true
+clip: 1.0
+bf16: true
+seeds: [0]
+T: 1.0
+n_routes: 3
+Ns: [1, 2]
+n_quality: 3
+n_export: 2
+evals:
+  - {name: plain}
+  - {name: clean, cleanup: {specks: true, debris: true, prune: true}, export: true}

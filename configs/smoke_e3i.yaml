@@ -1,0 +1,29 @@
+# E3i: rank by the real objective. Best-of-N candidates and the self-training keep-filter are ranked by the guarantee
+# share after the full connect guarantee (CPU pool), not by tube violations. Null gets the same selection rule.
+# Start: E3d base model (seed 0). Padding fix + whole-sequence graph sampler as in E3h.
+exp: smoke_e3i
+load: results/e3d_m512/20261121-182303/model_seed{seed}.pt
+eval_before: true
+R: 512
+Mb: 512
+M: 512
+NW: 32
+size: M
+steps: 8000
+lr: 0.0006
+batch: 48
+cosine: true
+clip: 1.0
+bf16: true
+seeds: [0]
+T: 1.0
+n_routes: 8
+Ns: [1, 16]
+n_quality: 4
+n_export: 2
+eval_chunk: 4
+cpu_workers: 12
+selftrain: {routes: 16, batch_routes: 8, N: 16, keep_quantile: 0.5, steps: 20, lr: 0.0003, keep_by: share, cleanup: {specks: true, debris: true, prune: true, connect: true}}
+evals:
+  - {name: plain_share, select: share}
+  - {name: connect_share, select: share, cleanup: {specks: true, debris: true, prune: true, connect: true}, export: true}

@@ -1,0 +1,28 @@
+# E3l: as E3i, but the model emits 128 detail tokens: the self-training keep-filter and the evaluation decode only those.
+# Start: E3d base model (seed 1). Padding fix + whole-sequence graph sampler as in E3h.
+exp: e3l_keep_selftrain_s1
+load: results/e3d_m512/20261121-201315/model_seed{seed}.pt
+eval_before: true
+R: 512
+Mb: 512
+M: 512
+NW: 32
+size: M
+steps: 8000
+lr: 0.0006
+batch: 48
+cosine: true
+clip: 1.0
+bf16: true
+seeds: [1]
+T: 1.0
+n_routes: 100
+Ns: [1, 16]
+n_quality: 60
+n_export: 12
+eval_chunk: 25
+cpu_workers: 12
+selftrain: {routes: 1600, batch_routes: 32, N: 16, keep_quantile: 0.5, steps: 2000, lr: 0.0003, keep_by: share, keep: 128, cleanup: {specks: true, debris: true, prune: true, connect: true}}
+evals:
+  - {name: plain_k128, select: share, keep: 128}
+  - {name: connect_k128, select: share, keep: 128, cleanup: {specks: true, debris: true, prune: true, connect: true}, export: true}
