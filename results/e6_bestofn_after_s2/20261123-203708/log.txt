@@ -1,0 +1,10 @@
+[      2s] v2 data 20000 1000
+[      2s] basis numbers 5.24704 M
+[     12s] sequences: 19796 of 20000 (NW=32), length 660
+[     13s] seed 2: 2.82M params
+[     13s] loaded D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results/e3l_keep_selftrain_s2/20261122-220037/model_seed2_selftrain.pt
+[     15s] model ready in 0s, val loss 2.204
+[    172s] seed2_connect_k128 paired {"N1": {"mean_diff": -0.11626, "model_better": 0.66, "null_better": 0.34, "p_wilcoxon": 0.00012}, "N4": {"mean_diff": -0.03363, "model_better": 0.71, "null_better": 0.29, "p_wilcoxon": 0.0}, "N16": {"mean_diff": -0.00942, "model_better": 0.62, "null_better": 0.38, "p_wilcoxon": 0.00547}, "N64": {"mean_diff": -0.00415, "model_better": 0.59, "null_better": 0.41, "p_wilcoxon": 0.07776}}
+[    172s] seed2_connect_k128 {"model_N1": [0.1937, 1.0, 1.0], "model_N4": [0.1235, 1.0, 1.0], "model_N16": [0.0991, 1.0, 1.0], "model_N64": [0.0848, 1.0, 1.0], "null_N1": [0.3099, 1.0, 1.0], "null_N4": [0.1572, 1.0, 1.0], "null_N16": [0.1085, 1.0, 1.0], "null_N64": [0.089, 1.0, 1.0]}
+[    172s] seed2_connect_k128 quality {"air_frac": 0.0351, "walk_frac": 0.0128, "air_components": 1.0, "air_specks": 0.0, "floating_solid": 0.0, "reach_frac": 1.0, "junctions": 0.7665, "dead_ends": 0.0133, "feature_gap": 0.8526}
+[    182s] done D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e6_bestofn_after_s2\20261123-203708

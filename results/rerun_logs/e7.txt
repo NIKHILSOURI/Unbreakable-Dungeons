@@ -1,0 +1,48 @@
+C:\Users\Nikhil\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\cuda\__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+C:\Users\Nikhil\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\cuda\__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+C:\Users\Nikhil\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\cuda\__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+C:\Users\Nikhil\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\cuda\__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+C:\Users\Nikhil\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\cuda\__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+C:\Users\Nikhil\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\cuda\__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+C:\Users\Nikhil\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\cuda\__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+C:\Users\Nikhil\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\cuda\__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+C:\Users\Nikhil\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\cuda\__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+C:\Users\Nikhil\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\cuda\__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+C:\Users\Nikhil\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\cuda\__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+C:\Users\Nikhil\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\cuda\__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+C:\Users\Nikhil\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\cuda\__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+[    124s] 5000 cases, failures 0, 124s
+[    240s] 10000 cases, failures 0, 240s
+[    358s] 15000 cases, failures 0, 358s
+[    480s] 20000 cases, failures 0, 480s
+[    586s] 25000 cases, failures 0, 586s
+[    700s] 30000 cases, failures 0, 700s
+[    816s] 35000 cases, failures 0, 816s
+[    935s] 40000 cases, failures 0, 935s
+[   1051s] 45000 cases, failures 0, 1051s
+[   1163s] 50000 cases, failures 0, 1163s
+[   1265s] 55000 cases, failures 0, 1265s
+[   1388s] 60000 cases, failures 0, 1388s
+[   1500s] 65000 cases, failures 0, 1500s
+[   1621s] 70000 cases, failures 0, 1621s
+[   1745s] 75000 cases, failures 0, 1745s
+[   1863s] 80000 cases, failures 0, 1863s
+[   1989s] 85000 cases, failures 0, 1989s
+[   2113s] 90000 cases, failures 0, 2113s
+[   2231s] 95000 cases, failures 0, 2231s
+[   2347s] 100000 cases, failures 0, 2347s
+[   2349s] done: 100000 cases, 0 failures {"noise": {"n": 19950, "fail": 0, "repaired": 0.5279197994987469, "share": 15.645894645767935}, "all_rock": {"n": 20263, "fail": 0, "repaired": 0.5236144697231407, "share": 1.0}, "all_air": {"n": 19958, "fail": 0, "repaired": 0.5241006112836958, "share": 0.0014305739872374408}, "smooth": {"n": 20008, "fail": 0, "repaired": 0.5346861255497801, "share": 1.0936725510339131}, "real": {"n": 19821, "fail": 0, "repaired": 0.5247464810049947, "share": 1.3929192136386106}}
+[   2349s] done D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e7_fuzz\20261123-220344

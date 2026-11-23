@@ -1,0 +1,23 @@
+C:\Users\Nikhil\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\cuda\__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\ugen\qtt.py:111: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  d = torch.load(path); return TTBasis([c.to(device) for c in d["cores"]], d["D"])
+D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\scripts\e9_depth.py:44: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  fmt = SeqV2(NW=32, M=512); model = LevelTransformer(fmt.V, fmt.L, **SIZES["M"]).to(dev); model.load_state_dict(torch.load(mp)); model.eval()
+[     24s] bin 0: 100 chunks, 24s
+[     43s] bin 1: 100 chunks, 43s
+[     70s] bin 2: 100 chunks, 70s
+[    100s] bin 3: 100 chunks, 100s
+[    104s] model walk            rho +0.009 p 8.5e-01 null|rho| 0.039 by bin [47.92, 50.85, 49.24, 52.26]
+[    104s] model zchanges        rho +0.415 p 4.4e-18 null|rho| 0.039 by bin [6.28, 11.12, 12.88, 14.64]
+[    104s] model hazards         rho +0.298 p 1.2e-09 null|rho| 0.041 by bin [0.31, 0.58, 0.82, 1.1]
+[    104s] model hazards_tokens  rho +0.479 p 2.3e-24 null|rho| 0.040 by bin [0.57, 0.97, 1.61, 2.23]
+[    104s] model pairs           rho +0.396 p 1.9e-16 null|rho| 0.040 by bin [0.28, 0.46, 0.92, 1.0]
+[    104s] model pairs_tokens    rho +0.437 p 4.6e-20 null|rho| 0.040 by bin [0.28, 0.47, 0.96, 1.09]
+[    104s] model share           rho -0.085 p 9.1e-02 null|rho| 0.041 by bin [0.16, 0.15, 0.15, 0.15]
+[    104s] data  walk            rho +0.532 p 5.2e-74 null|rho| 0.025 by bin [57.55, 73.75, 87.98, 103.86]
+[    104s] data  zchanges        rho +0.506 p 3.4e-66 null|rho| 0.026 by bin [5.86, 12.36, 14.19, 17.61]
+[    104s] data  hazards         rho +0.370 p 7.5e-34 null|rho| 0.025 by bin [0.45, 0.96, 1.47, 1.82]
+[    104s] data  pairs           rho +0.449 p 1.1e-50 null|rho| 0.024 by bin [0.21, 0.4, 0.81, 1.21]
+[    104s] checker ok 1.0 own exit 0.9325
+[    105s] done D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e9_depth\20261123-215845

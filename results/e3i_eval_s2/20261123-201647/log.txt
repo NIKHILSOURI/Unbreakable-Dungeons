@@ -1,0 +1,10 @@
+[      2s] v2 data 20000 1000
+[      3s] basis numbers 5.24704 M
+[     13s] sequences: 19796 of 20000 (NW=32), length 660
+[     15s] seed 2: 2.82M params
+[     15s] loaded D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results/e3i_share_s2/20261122-162455/model_seed2_selftrain.pt
+[     17s] model ready in 0s, val loss 2.210
+[    102s] seed2_plain_share paired {"N1": {"mean_diff": 0.01284, "model_better": 0.32, "null_better": 0.68, "p_wilcoxon": 0.02048}, "N16": {"mean_diff": 0.03945, "model_better": 0.13, "null_better": 0.87, "p_wilcoxon": 0.0}}
+[    102s] seed2_plain_share {"model_N1": [0.2662, 1.0, 1.0], "model_N16": [0.1359, 1.0, 1.0], "null_N1": [0.2533, 1.0, 1.0], "null_N16": [0.0964, 1.0, 1.0]}
+[    102s] seed2_plain_share quality {"air_frac": 0.0359, "walk_frac": 0.0128, "air_components": 1.15, "air_specks": 0.0004, "floating_solid": 0.0, "reach_frac": 0.9996, "junctions": 0.6581, "dead_ends": 0.0522, "feature_gap": 2.7106}
+[    112s] done D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e3i_eval_s2\20261123-201647

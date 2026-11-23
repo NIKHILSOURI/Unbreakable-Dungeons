@@ -1,0 +1,28 @@
+M: 512
+Mb: 512
+NW: 32
+Ns:
+- 1
+- 16
+R: 512
+T: 1.0
+batch: 48
+bf16: true
+clip: 1.0
+cosine: true
+cpu_workers: 12
+eval_chunk: 5
+evals:
+- name: plain_share
+  select: share
+exp: e3i_eval_s0
+load_map:
+  0: results/e3i_share_s0/20261122-160046/model_seed0_selftrain.pt
+lr: 0.0006
+n_export: 12
+n_quality: 60
+n_routes: 100
+seeds:
+- 0
+size: M
+steps: 8000

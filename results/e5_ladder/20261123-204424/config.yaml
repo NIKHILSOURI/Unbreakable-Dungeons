@@ -1,0 +1,22 @@
+Ns:
+- 1
+- 16
+chunk: 5
+cpu_workers: 12
+exp: e5_ladder
+keep: 128
+n_routes: 100
+ours_base:
+  0: results/e3d_m512/20261121-182303/model_seed0.pt
+  1: results/e3d_m512/20261121-201315/model_seed1.pt
+  2: results/e3d_m512/20261121-201315/model_seed2.pt
+ours_self:
+  0: results/e3l_keep_selftrain_s0/20261122-213321/model_seed0_selftrain.pt
+  1: results/e3l_keep_selftrain_s1/20261122-214727/model_seed1_selftrain.pt
+  2: results/e3l_keep_selftrain_s2/20261122-220037/model_seed2_selftrain.pt
+reuse_from: results/e5_ladder/20261122-230124
+seeds:
+- 0
+- 1
+- 2
+steps: 8000

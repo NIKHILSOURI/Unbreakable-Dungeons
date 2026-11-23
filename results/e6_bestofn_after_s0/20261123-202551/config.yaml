@@ -1,0 +1,38 @@
+M: 512
+Mb: 512
+NW: 32
+Ns:
+- 1
+- 4
+- 16
+- 64
+R: 512
+T: 1.0
+batch: 48
+bf16: true
+clip: 1.0
+cosine: true
+cpu_workers: 12
+eval_chunk: 5
+evals:
+- cleanup:
+    connect: true
+    debris: true
+    prune: true
+    specks: true
+  e8: true
+  keep: 128
+  name: connect_k128
+  save_levels: true
+  select: share
+exp: e6_bestofn_after_s0
+load_map:
+  0: results/e3l_keep_selftrain_s0/20261122-213321/model_seed0_selftrain.pt
+lr: 0.0006
+n_export: 12
+n_quality: 60
+n_routes: 100
+seeds:
+- 0
+size: M
+steps: 8000

@@ -1,0 +1,57 @@
+20:01:10 start E11 speed GPU
+20:06:14 end   exit 0
+20:06:14 start E11 speed CPU
+20:07:30 end   exit 0
+20:07:30 start E3l eval s0
+20:09:50 end   exit 0
+20:09:50 start E3l eval s1
+20:12:06 end   exit 0
+20:12:06 start E3l eval s2
+20:14:21 end   exit 0
+20:14:21 start E3i eval s0
+20:16:20 end   exit 0
+20:16:20 start E3i eval s1
+20:16:40 end   exit 0
+20:16:40 start E3i eval s2
+20:18:40 end   exit 0
+20:18:40 start E8 s0
+20:20:13 end   exit 0
+20:20:13 start E8 s1
+20:21:43 end   exit 0
+20:21:43 start E8 s2
+20:23:09 end   exit 0
+20:23:09 start E6 before s0
+20:25:46 end   exit 0
+20:25:46 start E6 after s0
+20:28:27 end   exit 0
+20:28:27 start E6 before s1
+20:31:10 end   exit 0
+20:31:10 start E6 after s1
+20:34:07 end   exit 0
+20:34:07 start E6 before s2
+20:37:01 end   exit 0
+20:37:01 start E6 after s2
+20:40:12 end   exit 0
+20:40:12 start E2
+20:44:19 end   exit 0
+20:44:19 start E5
+20:49:17 end   exit 0
+20:49:17 start E4 s0
+21:11:38 end   exit 0
+21:11:38 start E4 s1
+21:34:28 end   exit 0
+21:34:28 start E4 s2
+21:58:37 end   exit 0
+21:58:37 start E9 depth
+22:00:31 end   exit 0
+22:00:31 start E9 chains
+22:00:46 end   exit 0
+22:00:46 start E9 seams
+22:00:53 end   exit 0
+22:00:53 start E6 variety
+22:03:41 end   exit 0
+22:03:41 start E7 fuzz 100k
+22:42:54 end   exit 0
+22:42:54 start Figures
+22:43:29 end   exit 0
+22:43:29 ALLDONE

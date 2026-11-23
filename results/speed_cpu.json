@@ -1,14 +1,14 @@
 {
  "N1": {
-  "tokens_median_ms": 702.82109999971,
-  "total_median_ms": 729.6300499874633,
-  "total_p95_ms": 890.3926799990587,
+  "tokens_median_ms": 1002.5230000005649,
+  "total_median_ms": 1083.8254499999493,
+  "total_p95_ms": 1372.5874000000663,
   "levels": 20
  },
  "N16": {
-  "tokens_median_ms": 1200.8916500053601,
-  "total_median_ms": 1273.9770500047598,
-  "total_p95_ms": 1333.484879983007,
+  "tokens_median_ms": 1759.963400000288,
+  "total_median_ms": 1913.090600000487,
+  "total_p95_ms": 2136.8794000001344,
   "levels": 20
  },
  "cpu": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",

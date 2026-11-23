@@ -3,67 +3,67 @@
  "sequence_tokens": 275,
  "N1_connect_tube": {
   "tokens": {
-   "median_ms": 71.2,
-   "p95_ms": 73.4
+   "median_ms": 73.6,
+   "p95_ms": 76.7
   },
   "decode": {
-   "median_ms": 1.9,
-   "p95_ms": 2.4
+   "median_ms": 2.3,
+   "p95_ms": 3.6
   },
   "guarantee_check": {
-   "median_ms": 8.5,
-   "p95_ms": 52.3
+   "median_ms": 34.3,
+   "p95_ms": 126.9
   },
   "total": {
-   "median_ms": 82.2,
-   "p95_ms": 125.4
+   "median_ms": 110.2,
+   "p95_ms": 201.9
   },
   "levels": 500,
   "checker_ok": 1.0
  },
  "N16_connect_tube": {
   "tokens": {
-   "median_ms": 100.1,
-   "p95_ms": 103.6
+   "median_ms": 104.3,
+   "p95_ms": 108.9
   },
   "decode": {
-   "median_ms": 2.0,
-   "p95_ms": 2.3
+   "median_ms": 2.2,
+   "p95_ms": 3.1
   },
   "guarantee_check": {
-   "median_ms": 11.9,
-   "p95_ms": 80.4
+   "median_ms": 39.4,
+   "p95_ms": 150.7
   },
   "total": {
-   "median_ms": 114.5,
-   "p95_ms": 181.3
+   "median_ms": 146.5,
+   "p95_ms": 256.9
   },
   "levels": 500,
   "checker_ok": 1.0
  },
  "N16_connect_share": {
   "tokens": {
-   "median_ms": 100.2,
-   "p95_ms": 105.8
+   "median_ms": 102.0,
+   "p95_ms": 122.3
   },
   "decode": {
-   "median_ms": 1.8,
-   "p95_ms": 2.0
+   "median_ms": 2.0,
+   "p95_ms": 2.4
   },
   "guarantee_check": {
-   "median_ms": 32.6,
-   "p95_ms": 155.7
+   "median_ms": 129.5,
+   "p95_ms": 362.5
   },
   "total": {
-   "median_ms": 135.9,
-   "p95_ms": 258.1
+   "median_ms": 237.0,
+   "p95_ms": 479.6
   },
   "levels": 500,
   "checker_ok": 1.0
  },
  "batch": {
   "batch": 500,
-  "tokens_ms_per_level": 1.96,
-  "levels_per_s": 511.4
+  "tokens_ms_per_level": 2.12,
+  "levels_per_s": 472.6
  }
 }

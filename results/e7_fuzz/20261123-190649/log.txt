@@ -1,0 +1,4 @@
+[    118s] 5000 cases, failures 0, 118s
+[    220s] 10000 cases, failures 0, 220s
+[    221s] done: 10000 cases, 0 failures {"noise": {"n": 1954, "fail": 0, "repaired": 0.5235414534288638, "share": 14.980166379989875}, "all_rock": {"n": 2020, "fail": 0, "repaired": 0.5292079207920792, "share": 1.0}, "all_air": {"n": 2068, "fail": 0, "repaired": 0.5343326885880078, "share": 0.0014255654410105156}, "smooth": {"n": 1948, "fail": 0, "repaired": 0.5256673511293635, "share": 3.24851435175351}, "real": {"n": 2010, "fail": 0, "repaired": 0.5373134328358209, "share": 1.567348096974119}}
+[    221s] done D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e7_fuzz\20261123-190649

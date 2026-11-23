@@ -1,0 +1,148 @@
+C:\Users\Nikhil\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\cuda\__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\ugen\qtt.py:111: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  d = torch.load(path); return TTBasis([c.to(device) for c in d["cores"]], d["D"])
+[     10s] 100 test routes; TT basis 5.25M numbers
+[     14s] B2_real_pair seed 0 {'N1': 0.1711} checker ok 1.000
+[     26s] B1_random_detail seed 0 {'N1': 0.3431, 'N16': 0.1311} checker ok 1.000
+D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\scripts\e5_ladder.py:135: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  m = LevelTransformer(fmt512.V, fmt512.L, **SIZES["M"]).to(dev); m.load_state_dict(torch.load(path)); m.eval()
+[     45s] ours_base seed 0 {'N1': 0.2741, 'N16': 0.1374} checker ok 1.000
+[     66s] ours_selftrained seed 0 {'N1': 0.2123, 'N16': 0.115} checker ok 1.000
+D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\scripts\e5_ladder.py:116: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  m.load_state_dict(torch.load(old)); run.log(f"{tag} seed {seed}: reused {old}"); return m.eval()
+[     67s] B3_noroute seed 0: reused D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results/e5_ladder/20261122-230124\model_B3_noroute_seed0.pt
+[     86s] B3_no_route seed 0 {'N1': 0.4724, 'N16': 0.1535} checker ok 1.000
+D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\scripts\e5_ladder.py:149: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  if os.path.exists(fb): pca = PCABasis(torch.load(fb).to(dev), D)
+[     88s] B4_pca seed 0: reused D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results/e5_ladder/20261122-230124\model_B4_pca_seed0.pt
+[    107s] B4_pca_tokenizer seed 0 {'N1': 0.2572, 'N16': 0.1367} checker ok 1.000
+[    108s] B2_real_pair seed 1 {'N1': 0.1711} checker ok 1.000
+[    121s] B1_random_detail seed 1 {'N1': 0.3098, 'N16': 0.1298} checker ok 1.000
+[    140s] ours_base seed 1 {'N1': 0.2809, 'N16': 0.1326} checker ok 1.000
+[    160s] ours_selftrained seed 1 {'N1': 0.1997, 'N16': 0.1101} checker ok 1.000
+[    161s] B3_noroute seed 1: reused D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results/e5_ladder/20261122-230124\model_B3_noroute_seed1.pt
+[    180s] B3_no_route seed 1 {'N1': 0.4922, 'N16': 0.1557} checker ok 1.000
+[    181s] B4_pca seed 1: reused D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results/e5_ladder/20261122-230124\model_B4_pca_seed1.pt
+[    199s] B4_pca_tokenizer seed 1 {'N1': 0.2584, 'N16': 0.1335} checker ok 1.000
+[    200s] B2_real_pair seed 2 {'N1': 0.1711} checker ok 1.000
+[    213s] B1_random_detail seed 2 {'N1': 0.314, 'N16': 0.1275} checker ok 1.000
+[    232s] ours_base seed 2 {'N1': 0.2662, 'N16': 0.133} checker ok 1.000
+[    252s] ours_selftrained seed 2 {'N1': 0.2306, 'N16': 0.1136} checker ok 1.000
+[    252s] B3_noroute seed 2: reused D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results/e5_ladder/20261122-230124\model_B3_noroute_seed2.pt
+[    271s] B3_no_route seed 2 {'N1': 0.4243, 'N16': 0.1553} checker ok 1.000
+[    273s] B4_pca seed 2: reused D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results/e5_ladder/20261122-230124\model_B4_pca_seed2.pt
+[    292s] B4_pca_tokenizer seed 2 {'N1': 0.2795, 'N16': 0.1414} checker ok 1.000
+[    292s] {
+"B2_real_pair_N1": {
+"mean": 0.17112825328773995,
+"seed_means": [
+0.17112825328773998,
+0.17112825328773998,
+0.17112825328773998
+],
+"p_vs_ours": 5.231583326981601e-06,
+"ours_better": 0.4266666666666667
+},
+"B1_random_detail_N1": {
+"mean": 0.32229148451534084,
+"seed_means": [
+0.343064115699965,
+0.3097746238001847,
+0.31403571404587294
+],
+"p_vs_ours": 4.491999610155578e-11,
+"ours_better": 0.6433333333333333
+},
+"B1_random_detail_N16": {
+"mean": 0.12948277548250342,
+"seed_means": [
+0.13114561554801998,
+0.12975281503334235,
+0.12754989586614793
+],
+"p_vs_ours": 8.190897049277678e-15,
+"ours_better": 0.7
+},
+"ours_base_N1": {
+"mean": 0.2737363023589443,
+"seed_means": [
+0.27413386953614904,
+0.2808593370766232,
+0.2662157004640608
+],
+"p_vs_ours": 1.7893727809969783e-16,
+"ours_better": 0.7166666666666667
+},
+"ours_base_N16": {
+"mean": 0.13432532188172716,
+"seed_means": [
+0.13737699863386146,
+0.13261466737428973,
+0.1329842996370303
+],
+"p_vs_ours": 1.6878426029286042e-25,
+"ours_better": 0.78
+},
+"ours_selftrained_N1": {
+"mean": 0.21418599365975036,
+"seed_means": [
+0.21225635297006548,
+0.1997209582922547,
+0.23058066971693095
+],
+"p_vs_ours": 1.0,
+"ours_better": 0.0
+},
+"ours_selftrained_N16": {
+"mean": 0.11289933377932555,
+"seed_means": [
+0.11495771959971675,
+0.11012601090865566,
+0.11361427082960439
+],
+"p_vs_ours": 1.0,
+"ours_better": 0.0
+},
+"B3_no_route_N1": {
+"mean": 0.4629896897771493,
+"seed_means": [
+0.47242463605114177,
+0.49223579690127034,
+0.424308636379036
+],
+"p_vs_ours": 1.8829459257958418e-31,
+"ours_better": 0.8233333333333334
+},
+"B3_no_route_N16": {
+"mean": 0.15484781835673148,
+"seed_means": [
+0.15354758773438693,
+0.1557392214661143,
+0.1552566458696933
+],
+"p_vs_ours": 3.749630709239367e-30,
+"ours_better": 0.8266666666666667
+},
+"B4_pca_tokenizer_N1": {
+"mean": 0.26502137567059114,
+"seed_means": [
+0.2571700286171309,
+0.2584033794638444,
+0.27949071893079813
+],
+"p_vs_ours": 6.281075658136524e-10,
+"ours_better": 0.6866666666666666
+},
+"B4_pca_tokenizer_N16": {
+"mean": 0.13721067290890376,
+"seed_means": [
+0.13670665282129438,
+0.13353048267852885,
+0.1413948832268881
+],
+"p_vs_ours": 3.278668104205212e-28,
+"ours_better": 0.7966666666666666
+}
+}
+[    292s] done D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e5_ladder\20261123-204424

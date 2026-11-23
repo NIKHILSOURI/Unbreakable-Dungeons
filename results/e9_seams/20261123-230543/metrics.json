@@ -1,0 +1,25 @@
+{
+ "n_real_seams": 767,
+ "real_seam_tpkl": 0.03504332775634496,
+ "real_sd": 0.005479397093453651,
+ "fake_seam_tpkl": 0.043812630606999026,
+ "fake_sd": 0.004013550977134012,
+ "groups": 7,
+ "chains": {
+  "20261122-225751 e3l_keep_selftrain_s0/20261122-213321 ours": 0.1286,
+  "20261122-225751 e3l_keep_selftrain_s0/20261122-213321 B5_no_entrance": 0.136,
+  "20261123-011821 e3l_keep_selftrain_s0/20261122-213321 ours": 0.0856,
+  "20261123-011821 e3l_keep_selftrain_s0/20261122-213321 B5_no_entrance": 0.0822,
+  "20261123-110505 e9_chunks/20261123-103937 ours": 0.0747,
+  "20261123-110505 e9_chunks/20261123-103937 B5_no_entrance": 0.0726,
+  "20261123-120933 e9_chunks_long/20261123-115403 ours": 0.0484,
+  "20261123-120933 e9_chunks_long/20261123-115403 B5_no_entrance": 0.0724,
+  "20261123-224620 e9_chunks_long/20261123-115403 ours": 0.0424,
+  "20261123-224620 e9_chunks_long/20261123-115403 B5_no_entrance": 0.0769
+ },
+ "run_id": "20261123-230543",
+ "git": "96865ae-dirty",
+ "wall_s": 1.1596131324768066,
+ "torch": "2.5.1+cu121",
+ "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU"
+}

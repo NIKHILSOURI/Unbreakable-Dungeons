@@ -1,0 +1,49 @@
+C:\Users\Nikhil\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\cuda\__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+[      2s] v2 data 20000 1000
+D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\ugen\qtt.py:111: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  d = torch.load(path); return TTBasis([c.to(device) for c in d["cores"]], d["D"])
+[      2s] basis numbers 5.24704 M
+[     13s] sequences: 19796 of 20000 (NW=32), length 660
+[     15s] seed 0: 2.82M params
+[     45s] checkpoint step 250: val loss 2.114
+[    102s] seed0_step250_connect_k128 paired {"N1": {"mean_diff": 0.05796, "model_better": 0.33, "null_better": 0.67, "p_wilcoxon": 0.00811}, "N16": {"mean_diff": 0.08796, "model_better": 0.01, "null_better": 0.99, "p_wilcoxon": 0.0}}
+[    102s] seed0_step250_connect_k128 {"model_N1": [0.4016, 1.0, 1.0], "model_N16": [0.2059, 1.0, 1.0], "null_N1": [0.3436, 1.0, 1.0], "null_N16": [0.1179, 1.0, 1.0]}
+[    102s] seed0_step250_connect_k128 quality {"air_frac": 0.0254, "walk_frac": 0.0098, "air_components": 1.1, "air_specks": 0.0003, "floating_solid": 0.0, "reach_frac": 0.9978, "junctions": 0.6535, "dead_ends": 0.0198, "feature_gap": 1.1207}
+[    138s] checkpoint step 500: val loss 2.038
+[    186s] seed0_step500_connect_k128 paired {"N1": {"mean_diff": 0.04151, "model_better": 0.31, "null_better": 0.69, "p_wilcoxon": 0.00778}, "N16": {"mean_diff": 0.08132, "model_better": 0.02, "null_better": 0.98, "p_wilcoxon": 0.0}}
+[    187s] seed0_step500_connect_k128 {"model_N1": [0.3671, 1.0, 1.0], "model_N16": [0.1795, 1.0, 1.0], "null_N1": [0.3256, 1.0, 1.0], "null_N16": [0.0982, 1.0, 1.0]}
+[    187s] seed0_step500_connect_k128 quality {"air_frac": 0.0251, "walk_frac": 0.0095, "air_components": 1.0167, "air_specks": 0.0, "floating_solid": 0.0, "reach_frac": 1.0, "junctions": 0.66, "dead_ends": 0.0189, "feature_gap": 0.8513}
+[    246s]   step 1000 loss 2.005 (227s)
+[    248s] checkpoint step 1000: val loss 1.994
+[    290s] seed0_step1000_connect_k128 paired {"N1": {"mean_diff": 0.0016, "model_better": 0.36, "null_better": 0.64, "p_wilcoxon": 0.13385}, "N16": {"mean_diff": 0.069, "model_better": 0.03, "null_better": 0.97, "p_wilcoxon": 0.0}}
+[    291s] seed0_step1000_connect_k128 {"model_N1": [0.3661, 1.0, 1.0], "model_N16": [0.1768, 1.0, 1.0], "null_N1": [0.3645, 1.0, 1.0], "null_N16": [0.1078, 1.0, 1.0]}
+[    291s] seed0_step1000_connect_k128 quality {"air_frac": 0.0287, "walk_frac": 0.0108, "air_components": 1.0, "air_specks": 0.0, "floating_solid": 0.0, "reach_frac": 1.0, "junctions": 0.6591, "dead_ends": 0.0193, "feature_gap": 0.8193}
+[    406s]   step 2000 loss 1.908 (387s)
+[    409s] checkpoint step 2000: val loss 1.878
+[    453s] seed0_step2000_connect_k128 paired {"N1": {"mean_diff": -0.03334, "model_better": 0.45, "null_better": 0.55, "p_wilcoxon": 0.54508}, "N16": {"mean_diff": 0.01617, "model_better": 0.37, "null_better": 0.63, "p_wilcoxon": 0.00013}}
+[    454s] seed0_step2000_connect_k128 {"model_N1": [0.2934, 1.0, 1.0], "model_N16": [0.1279, 1.0, 1.0], "null_N1": [0.3267, 1.0, 1.0], "null_N16": [0.1117, 1.0, 1.0]}
+[    454s] seed0_step2000_connect_k128 quality {"air_frac": 0.0331, "walk_frac": 0.0123, "air_components": 1.0, "air_specks": 0.0, "floating_solid": 0.0, "reach_frac": 1.0, "junctions": 0.714, "dead_ends": 0.016, "feature_gap": 0.8315}
+[    572s]   step 3000 loss 1.814 (553s)
+[    575s] checkpoint step 3000: val loss 1.829
+[    617s] seed0_step3000_connect_k128 paired {"N1": {"mean_diff": -0.04696, "model_better": 0.52, "null_better": 0.48, "p_wilcoxon": 0.32038}, "N16": {"mean_diff": 0.01504, "model_better": 0.32, "null_better": 0.68, "p_wilcoxon": 0.0002}}
+[    618s] seed0_step3000_connect_k128 {"model_N1": [0.266, 1.0, 1.0], "model_N16": [0.123, 1.0, 1.0], "null_N1": [0.313, 1.0, 1.0], "null_N16": [0.108, 1.0, 1.0]}
+[    618s] seed0_step3000_connect_k128 quality {"air_frac": 0.0323, "walk_frac": 0.012, "air_components": 1.0, "air_specks": 0.0, "floating_solid": 0.0, "reach_frac": 1.0, "junctions": 0.7161, "dead_ends": 0.0171, "feature_gap": 0.8556}
+[    739s]   step 4000 loss 1.748 (721s)
+[    742s] checkpoint step 4000: val loss 1.807
+[    782s] seed0_step4000_connect_k128 paired {"N1": {"mean_diff": -0.00094, "model_better": 0.39, "null_better": 0.61, "p_wilcoxon": 0.38061}, "N16": {"mean_diff": 0.0314, "model_better": 0.21, "null_better": 0.79, "p_wilcoxon": 0.0}}
+[    783s] seed0_step4000_connect_k128 {"model_N1": [0.3099, 1.0, 1.0], "model_N16": [0.1391, 1.0, 1.0], "null_N1": [0.3108, 1.0, 1.0], "null_N16": [0.1077, 1.0, 1.0]}
+[    783s] seed0_step4000_connect_k128 quality {"air_frac": 0.0298, "walk_frac": 0.011, "air_components": 1.0167, "air_specks": 0.0, "floating_solid": 0.0, "reach_frac": 0.9999, "junctions": 0.6988, "dead_ends": 0.0175, "feature_gap": 0.8404}
+[    898s]   step 5000 loss 1.759 (880s)
+[   1012s]   step 6000 loss 1.759 (993s)
+[   1014s] checkpoint step 6000: val loss 1.780
+[   1053s] seed0_step6000_connect_k128 paired {"N1": {"mean_diff": -0.01634, "model_better": 0.5, "null_better": 0.5, "p_wilcoxon": 0.44939}, "N16": {"mean_diff": 0.01414, "model_better": 0.38, "null_better": 0.62, "p_wilcoxon": 0.00113}}
+[   1054s] seed0_step6000_connect_k128 {"model_N1": [0.2935, 1.0, 1.0], "model_N16": [0.1337, 1.0, 1.0], "null_N1": [0.3099, 1.0, 1.0], "null_N16": [0.1196, 1.0, 1.0]}
+[   1054s] seed0_step6000_connect_k128 quality {"air_frac": 0.0308, "walk_frac": 0.0114, "air_components": 1.0, "air_specks": 0.0, "floating_solid": 0.0, "reach_frac": 1.0, "junctions": 0.7069, "dead_ends": 0.016, "feature_gap": 0.7577}
+[   1167s]   step 7000 loss 1.772 (1148s)
+[   1282s]   step 8000 loss 1.780 (1263s)
+[   1285s] model ready in 1267s, val loss 1.772
+[   1322s] seed0_connect_k128 paired {"N1": {"mean_diff": -0.04987, "model_better": 0.55, "null_better": 0.45, "p_wilcoxon": 0.0432}, "N16": {"mean_diff": 0.01444, "model_better": 0.35, "null_better": 0.65, "p_wilcoxon": 0.00038}}
+[   1323s] seed0_connect_k128 {"model_N1": [0.2746, 1.0, 1.0], "model_N16": [0.1293, 1.0, 1.0], "null_N1": [0.3244, 1.0, 1.0], "null_N16": [0.1149, 1.0, 1.0]}
+[   1323s] seed0_connect_k128 quality {"air_frac": 0.0304, "walk_frac": 0.0112, "air_components": 1.0, "air_specks": 0.0, "floating_solid": 0.0, "reach_frac": 1.0, "junctions": 0.7112, "dead_ends": 0.016, "feature_gap": 0.7586}
+[   1332s] done D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e4_steps_s0\20261123-204925

@@ -3,22 +3,22 @@
  "seed": 2,
  "candidate": 11,
  "candidate_shares": [
-  0.2698,
-  0.1118,
-  0.2658,
-  0.2309,
-  0.4726,
-  0.2712,
-  0.1401,
-  0.232,
-  0.2177,
+  0.2812,
+  0.1129,
+  0.3002,
+  0.2776,
+  0.4875,
+  0.3107,
+  0.1613,
+  0.2913,
+  0.2517,
   0.3463,
-  0.1062,
-  0.0826,
-  0.159,
-  0.2916,
-  0.1512,
-  0.1413
+  0.1168,
+  0.0951,
+  0.1715,
+  0.3029,
+  0.153,
+  0.171
  ],
  "face_token": null,
  "depth_token": 0,
@@ -703,13 +703,17 @@
    22,
    12
   ],
-  "open_cells": 1187,
-  "guarantee_share": 0.08256107834877843,
-  "cleanup_share": 0.020219039595619208,
+  "open_cells": 1199,
+  "guarantee_share": 0.0950792326939116,
+  "cleanup_share": 0.020016680567139282,
   "seal_cells": 0,
   "seal_share": 0.0,
   "danger_moved": 0,
   "keys_moved": 4,
+  "doors_dropped": 0,
+  "dead_joined": 2,
+  "dead_filled": 1,
+  "hazards_dropped": 0,
   "chest_moved": 0,
   "door_necessary_before": [
    true,
@@ -722,7 +726,7 @@
   "keys_in_order": true,
   "n_pairs": 2,
   "witness_len": 34,
-  "ms": 25.519599992549047
+  "ms": 76.28290000047855
  },
  "witness_walk": [
   [
@@ -897,8 +901,8 @@
   ]
  ],
  "timing_ms": {
-  "tokens_16_candidates": 102.3496999987401,
-  "decode_16": 2.1209999977145344,
-  "guarantee_16_sequential": 493.85200001415797
+  "tokens_16_candidates": 110.12080000000424,
+  "decode_16": 18.538299999818264,
+  "guarantee_16_sequential": 793.4287999996741
  }
 }
