@@ -1,1 +1,78 @@
-# Unbreakable-Dungeons
+# Unbreakable Dungeons
+
+Guaranteed-playable 3D dungeons (32 x 32 x 32 voxels) from a small route-first transformer that writes quantum-inspired
+tensor-train (TT) tokens. Target: FDG 2027, Game AI track (abstract 4 Jan 2027, full paper 11 Jan 2027).
+Authors: Nikhil and Tarun.
+
+The pipeline, in one line: the model writes a route and objects first, then 128 TT detail tokens; the tokens decode into
+voxels; a guarantee step locks the route, places keys, doors, chests and hazards, seals door bypasses and replays the
+level in an independent checker. Best of 16 picks the version the guarantee had to change least.
+
+![One dungeon, every stage](results/one_dungeon/one_dungeon.png)
+
+## Where things stand (23 Nov 2026)
+
+| Status | Item |
+|---|---|
+| Done | E2, E4 to E12 (all experiments in the spec except E13/E14), chest and door fixes, fresh-route check, endless mode with chunks cut from long dungeons, figures F3 to F10 |
+| Remaining | Dream-Cubed (real human-built data), E13 IBM quantum hardware run, E14 Godot demo (Tarun), writing the paper |
+| Dropped | Human study (stated as a limitation), exit-face masking (not needed) |
+
+Details: [`docs/STATUS.md`](docs/STATUS.md) (what is left and how to do it) and [`docs/RESULTS.md`](docs/RESULTS.md)
+(final numbers for the paper). [`results/summary.md`](results/summary.md) is the full lab notebook, in time order; later
+sections replace earlier ones where they disagree.
+
+## Headline results
+
+| Claim | Evidence |
+|---|---|
+| Every level is playable | 100,000 + 20,000 fuzz cases, 0 failures (E7); 300/300 levels with all keys in order, every door necessary, every chest reachable (E8) |
+| One sample from our model is worth about 3 random real samples | Repair share 17.2% vs 27.6% at N=1, 9.2% vs 9.9% at N=16 (E6, 300 routes); confirmed on fresh routes: 18.3% vs 28.2%, p = 1.5e-12 (E3m) |
+| TT tokens are far cheaper than PCA | 5 to 18 times fewer stored numbers at equal quality (E2); at 128³ a 9.4M-number TT basis beats a 1.6-billion-number PCA basis that does not fit the 6 GB GPU (E12) |
+| Fast | 82 ms per dungeon, 136 ms for best of 16, 511 dungeons per second batched, RTX 3060 Laptop (E11) |
+| Endless mode | 20/20 chains of 100 chunks replay; seams close to real cut seams (0.048 vs 0.035); a depth token steers height changes, hazards and key-door pairs (E9) |
+
+## Quick start
+
+```bash
+pip install -r requirements.txt          # Python 3.11, CUDA GPU (tested on an RTX 3060 Laptop, 6 GB)
+python -m pytest -q tests                # 22 tests, about 1 minute
+cd scripts
+python -u show_one.py 2                  # one fresh dungeon, every stage -> results/one_dungeon/
+python -u make_figures.py                # redraw F3-F10 from the logged results -> results/figures/
+```
+
+Open `demo/dungeon_viewer.html` in a browser for a 3D viewer of generated dungeons.
+
+## Layout
+
+| Folder | What is in it |
+|---|---|
+| `ugen/` | The library: TT basis (`qtt.py`), tokens and sequence format (`tokens.py`, `tokens_v2.py`), model (`model.py`), whole-sequence CUDA-graph sampler (`fullgraph.py`), guarantee (`guarantee_v2.py`, `route.py`, `objects.py`, `checker.py`, `cleanup.py`), generators (`generator_v2.py`, `generator_chunk.py`, `generator_long.py`), metrics (`metrics.py`, `novelty.py`, `e8.py`) |
+| `scripts/` | One script per experiment (`e2_rd.py` ... `e12_scaling.py`, `e3_v2.py` for training and evaluation from a config), figures, viewer export, chain runners (`run_*.sh`) |
+| `configs/` | YAML configs for `e3_v2.py`; paths are relative to the repo root |
+| `data/` | Datasets (fixed seeds), the training TT basis `basis_v2_R512_M512.pt` and quantiser `quantizer_v2_M512.npz` |
+| `results/` | One folder per run (`results/<experiment>/<timestamp>/` with `config.yaml`, `log.txt`, `metrics.json`); final models; `figures/`; `summary.md` |
+| `demo/` | 3D web viewer (`viewer_template.html`, `build_viewer.py`, built `dungeon_viewer.html`) |
+| `quantum/` | E13 quantum hardware scripts (Qiskit) |
+| `pilot_code/` | The original CPU pilot, kept unchanged as a reference |
+| `derisk_pilot/` | The 21 Nov GPU de-risk script and logs |
+| `paper/` | Bibliography additions (`refs_missing.bib`); the paper itself is not started |
+| `docs/` | Status, final results, spec v5, project description v5, paper style guide |
+
+## Final models (in the repo)
+
+| Model | Path |
+|---|---|
+| Final standalone model, 3 seeds (E3l: 128 detail tokens, self-trained) | `results/e3l_keep_selftrain_s{0,1,2}/*/model_seed*_selftrain.pt` |
+| Plain-mode model at 512 tokens, 3 seeds (E3i) | `results/e3i_share_s{0,1,2}/*/model_seed*_selftrain.pt` |
+| Base models before self-training (E3d) | `results/e3d_m512/*/model_seed*.pt` |
+| Endless model (chunks cut from long dungeons) | `results/e9_chunks_long/20261123-115403/model_chunk.pt` |
+
+Other models (E4, E5 baselines, smoke runs) and large per-run outputs (level dumps, galleries) are not in git; every run
+can be repeated from its script or config, see [`docs/STATUS.md`](docs/STATUS.md).
+
+## Working with Claude
+
+[`CLAUDE.md`](CLAUDE.md) holds the context Claude Code needs to continue: how the code fits together, the conventions,
+the traps already found, and the writing rules for the paper.
