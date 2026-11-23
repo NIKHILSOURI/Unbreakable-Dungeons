@@ -24,7 +24,7 @@ results/*.bak
 data/basis_v1_R1024_M1024.pt
 data/basis_v2_pca128_fit4000.pt
 data/basis_v2_R256_M256.pt
-data/viewer_basis_fit_on_*.pt
+data/viewer_basis_fit_on_val.pt
 data/chunk_train.npz
 
 # Demo scratch files and older scene exports
