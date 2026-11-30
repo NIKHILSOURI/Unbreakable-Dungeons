@@ -1,0 +1,27 @@
+# E17 (Dream-Cubed, fold 4 = test on map 4 of ugen/dreamcubed.MAPS, train on the other five): TT version, same recipe
+# as E16 (base 8000 steps, one round of self-training, 128 tokens), own TT basis; null = random real detail of the training maps.
+exp: e17_tt_f4
+data: dreamcubed_f4
+eval_before: true
+R: 512
+Mb: 512
+M: 512
+NW: 32
+size: M
+steps: 8000
+lr: 0.0006
+batch: 48
+cosine: true
+clip: 1.0
+bf16: true
+seeds: [0]
+T: 1.0
+n_routes: 100
+Ns: [1, 16]
+n_quality: 60
+n_export: 12
+eval_chunk: 5
+cpu_workers: 12
+selftrain: {routes: 1600, batch_routes: 32, N: 16, keep_quantile: 0.5, steps: 2000, lr: 0.0003, keep_by: share, keep: 128, cleanup: {specks: true, debris: true, prune: true, connect: true}}
+evals:
+  - {name: connect_k128, select: share, keep: 128, save_levels: true, export: false, e8: true, cleanup: {specks: true, debris: true, prune: true, connect: true}}

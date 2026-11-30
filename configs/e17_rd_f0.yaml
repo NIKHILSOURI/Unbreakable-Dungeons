@@ -1,0 +1,10 @@
+# E17: E2 rate-distortion (TT vs dense PCA) on Dream-Cubed fold 0 (fit on five maps, test on the held-out map), one fit set.
+exp: e17_rd_f0
+data: dreamcubed_f0
+seeds: [0]
+n_fit: 4000
+n_test: 200
+cpu_workers: 12
+tt_ranks: [32, 64, 128, 256, 512, 1024]
+tt_cols: [64, 128, 256, 512]
+pca_cols: [1, 2, 4, 8, 16, 32, 64, 128, 256]

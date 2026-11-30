@@ -1,0 +1,12 @@
+# E17 timing rows (task-2 protocol) for the Dream-Cubed fold-0 models, TT and PCA.
+exp: e17_timing
+n_levels: 500
+repeats: 3
+cpu_levels: 100
+cpu_repeats: 3
+cpu_workers: 12
+start_below_C: 60
+max_wait_min: 20
+versions:
+  - {name: dreamcubed_TT, data: dreamcubed_f0, basis: data/basis_dreamcubed_f0_R512_M512.pt, model: results/e17_tt_f0/20261129-091435/model_seed0_selftrain.pt}
+  - {name: dreamcubed_PCA, data: dreamcubed_f0, tokenizer: pca, pca_basis: data/basis_dreamcubed_f0_pca128.pt, M: 128, model: results/e17_pca_f0/20261129-094734/model_seed0_selftrain.pt}

@@ -1,0 +1,30 @@
+[      1s] v2 data 6910 1000
+[      9s] basis fit on 6910 levels in 8s
+[      9s] basis numbers 5.24704 M
+[     10s] sequences: 6910 of 6910 (NW=32), length 660
+[     14s] seed 0: 2.82M params
+[    108s]   step 1000 loss 1.745 (92s)
+[    205s]   step 2000 loss 1.579 (188s)
+[    303s]   step 3000 loss 1.587 (286s)
+[    402s]   step 4000 loss 1.458 (385s)
+[    501s]   step 5000 loss 1.458 (485s)
+[    601s]   step 6000 loss 1.434 (585s)
+[    701s]   step 7000 loss 1.478 (685s)
+[    801s]   step 8000 loss 1.297 (785s)
+[    802s] model ready in 788s, val loss 1.943
+[    951s] seed0_base_connect_k128 paired {"N1": {"mean_diff": -47.46219, "model_better": 0.59, "null_better": 0.41, "p_wilcoxon": 0.11934}, "N16": {"mean_diff": 0.00018, "model_better": 0.7, "null_better": 0.23, "p_wilcoxon": 0.00022}}
+[    955s] seed0_base_connect_k128 {"model_N1": [5.5437, 1.0, 1.0], "model_N16": [0.009, 1.0, 1.0], "null_N1": [53.0059, 1.0, 1.0], "null_N16": [0.0089, 1.0, 1.0]}
+[    955s] seed0_base_connect_k128 quality {"air_frac": 0.7523, "walk_frac": 0.0313, "air_components": 1.0, "air_specks": 0.0, "floating_solid": 0.0277, "reach_frac": 0.9999, "junctions": 0.9697, "dead_ends": 0.0034, "feature_gap": 0.8812}
+[   1001s]   self-train sampling 32 routes (29s)
+[   1307s]   self-train sampling 672 routes (335s)
+[   1616s]   self-train sampling 1312 routes (643s)
+[   1749s] self-train: kept 806 of 1600 (score <= 0.000; kept: violation rate 0.009, extra pockets 0.00; all picked: 0.128, 0.00)
+[   1796s]   step 500 loss 1.129 (47s)
+[   1846s]   step 1000 loss 0.822 (97s)
+[   1895s]   step 1500 loss 0.584 (146s)
+[   1945s]   step 2000 loss 0.545 (196s)
+[   1945s] self-training done in 16.2 min, val loss 4.046
+[   2084s] seed0_connect_k128 paired {"N1": {"mean_diff": -62.23841, "model_better": 0.81, "null_better": 0.19, "p_wilcoxon": 0.0}, "N16": {"mean_diff": -0.00063, "model_better": 0.71, "null_better": 0.19, "p_wilcoxon": 9e-05}}
+[   2087s] seed0_connect_k128 {"model_N1": [0.4325, 1.0, 1.0], "model_N16": [0.0093, 1.0, 1.0], "null_N1": [62.6709, 1.0, 1.0], "null_N16": [0.01, 1.0, 1.0]}
+[   2087s] seed0_connect_k128 quality {"air_frac": 0.8102, "walk_frac": 0.0314, "air_components": 1.0, "air_specks": 0.0, "floating_solid": 0.0159, "reach_frac": 0.9999, "junctions": 0.9737, "dead_ends": 0.0026, "feature_gap": 0.902}
+[   2106s] done D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e17_tt_f5\20261129-134521

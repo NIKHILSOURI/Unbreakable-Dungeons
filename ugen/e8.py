@@ -22,7 +22,7 @@ def e8_fields(g, o, rec):
     nb, na = rec.get("door_necessary_before", []), rec.get("door_necessary_after", [])
     R = reachable(g, o, s)
     G = walk_graph(g); paths = 0
-    if s in G and t in G:
+    if s != t and s in G and t in G:  # Dream-Cubed: a route can end on its start cell
         H = nx.DiGraph()
         for a, b in G.edges(): H.add_edge(a, b, capacity=1); H.add_edge(b, a, capacity=1)
         paths = min(3, int(nx.maximum_flow_value(H, s, t)))

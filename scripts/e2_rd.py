@@ -26,8 +26,9 @@ def iou(a, b):
 
 if __name__ == "__main__":
     cfg = yaml.safe_load(open(sys.argv[1])); run = Run(cfg["exp"], cfg)
-    tr = np.load(os.path.join(ROOT, "data", "v2_train.npz"), allow_pickle=True); Gtr = tr["G"]
-    te = np.load(os.path.join(ROOT, "data", "v2_test.npz"), allow_pickle=True)
+    DATA = cfg.get("data", "v2")                      # E17: e.g. dreamcubed_f0 (data/<data>_train.npz)
+    tr = dict(np.load(os.path.join(ROOT, "data", f"{DATA}_train.npz"), allow_pickle=True)); Gtr = tr["G"]
+    te = dict(np.load(os.path.join(ROOT, "data", f"{DATA}_test.npz"), allow_pickle=True))
     Gte, Ste, Ote, Wte = te["G"], te["S"], te["OBJ"], te["WALK"]
     nt = cfg["n_test"]; tests = list(range(nt))
     wps = [route_wps([tuple(int(v) for v in c) for c in Wte[i]], Ote[i]) for i in tests]

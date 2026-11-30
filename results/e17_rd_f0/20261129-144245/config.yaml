@@ -1,0 +1,29 @@
+cpu_workers: 12
+data: dreamcubed_f0
+exp: e17_rd_f0
+n_fit: 4000
+n_test: 200
+pca_cols:
+- 1
+- 2
+- 4
+- 8
+- 16
+- 32
+- 64
+- 128
+- 256
+seeds:
+- 0
+tt_cols:
+- 64
+- 128
+- 256
+- 512
+tt_ranks:
+- 32
+- 64
+- 128
+- 256
+- 512
+- 1024

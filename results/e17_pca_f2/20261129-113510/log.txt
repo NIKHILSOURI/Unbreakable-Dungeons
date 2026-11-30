@@ -1,0 +1,25 @@
+[      1s] v2 data 6996 1000
+[      1s] basis numbers 12.582912 M
+[      2s] sequences: 6996 of 6996 (NW=32), length 276
+[      5s] seed 0: 2.75M params
+[     41s]   step 1000 loss 1.116 (33s)
+[     76s]   step 2000 loss 1.093 (68s)
+[    113s]   step 3000 loss 0.893 (105s)
+[    150s]   step 4000 loss 0.671 (142s)
+[    188s]   step 5000 loss 0.587 (180s)
+[    225s]   step 6000 loss 0.434 (218s)
+[    263s]   step 7000 loss 0.405 (256s)
+[    302s]   step 8000 loss 0.303 (294s)
+[    302s] model ready in 297s, val loss 3.340
+[    437s] seed0_base_connect_k128 paired {"N1": {"mean_diff": -59.28388, "model_better": 0.7, "null_better": 0.3, "p_wilcoxon": 1e-05}, "N16": {"mean_diff": 0.01309, "model_better": 0.56, "null_better": 0.39, "p_wilcoxon": 0.48297}}
+[    440s] seed0_base_connect_k128 {"model_N1": [0.3646, 1.0, 1.0], "model_N16": [0.0195, 1.0, 1.0], "null_N1": [59.6485, 1.0, 1.0], "null_N16": [0.0064, 1.0, 1.0]}
+[    440s] seed0_base_connect_k128 quality {"air_frac": 0.7881, "walk_frac": 0.0317, "air_components": 1.0, "air_specks": 0.0, "floating_solid": 0.0883, "reach_frac": 1.0, "junctions": 0.963, "dead_ends": 0.0055, "feature_gap": 0.7855}
+[    473s]   self-train sampling 32 routes (16s)
+[    689s]   self-train sampling 672 routes (232s)
+[    913s]   self-train sampling 1312 routes (456s)
+[   1008s] self-train: kept 800 of 1600 (score <= 0.001; kept: violation rate 0.027, extra pockets 0.00; all picked: 0.144, 0.00)
+[   1025s]   step 500 loss 0.127 (17s)
+[   1042s]   step 1000 loss 0.047 (34s)
+[   1060s]   step 1500 loss 0.036 (51s)
+[   1078s]   step 2000 loss 0.034 (69s)
+[   1078s] self-training done in 10.3 min, val loss 5.179

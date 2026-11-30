@@ -1,0 +1,19 @@
+cpu_levels: 100
+cpu_repeats: 3
+cpu_workers: 12
+exp: e17_timing
+max_wait_min: 20
+n_levels: 500
+repeats: 3
+start_below_C: 60
+versions:
+- basis: data/basis_dreamcubed_f0_R512_M512.pt
+  data: dreamcubed_f0
+  model: results/e17_tt_f0/20261129-091435/model_seed0_selftrain.pt
+  name: dreamcubed_TT
+- M: 128
+  data: dreamcubed_f0
+  model: results/e17_pca_f0/20261129-094734/model_seed0_selftrain.pt
+  name: dreamcubed_PCA
+  pca_basis: data/basis_dreamcubed_f0_pca128.pt
+  tokenizer: pca

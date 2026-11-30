@@ -1,0 +1,53 @@
+M: 128
+Mb: 512
+NW: 32
+Ns:
+- 1
+- 16
+R: 512
+T: 1.0
+batch: 48
+bf16: true
+clip: 1.0
+cosine: true
+cpu_workers: 12
+data: dreamcubed_f2
+eval_before: true
+eval_chunk: 5
+evals:
+- cleanup:
+    connect: true
+    debris: true
+    prune: true
+    specks: true
+  e8: true
+  export: false
+  keep: 128
+  name: connect_k128
+  save_levels: true
+  select: share
+exp: e17_pca_f2
+lr: 0.0006
+n_export: 12
+n_quality: 60
+n_routes: 100
+pca_basis: data/basis_dreamcubed_f2_pca128.pt
+seeds:
+- 0
+selftrain:
+  N: 16
+  batch_routes: 32
+  cleanup:
+    connect: true
+    debris: true
+    prune: true
+    specks: true
+  keep: 128
+  keep_by: share
+  keep_quantile: 0.5
+  lr: 0.0003
+  routes: 1600
+  steps: 2000
+size: M
+steps: 8000
+tokenizer: pca
