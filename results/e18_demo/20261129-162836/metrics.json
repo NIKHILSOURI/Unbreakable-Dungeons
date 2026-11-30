@@ -1,0 +1,60 @@
+{
+ "server": {
+  "chunks": 4,
+  "gen_ms_median": 160.7,
+  "gen_ms_p95": 2774.574999999999,
+  "share_mean": 0.1382337660797403,
+  "checker_ok": 1.0,
+  "reload_exact": 1.0,
+  "store_bytes_median": 209.5,
+  "voxel_store_bytes_median": 276.0,
+  "voxel_bytes": 32768
+ },
+ "chunks": [
+  {
+   "k": 0,
+   "gen_ms": 3231.1,
+   "ahead_when_done": 0,
+   "share": 0.21788617886178863,
+   "checker_ok": true,
+   "store_bytes": 220,
+   "voxel_store_bytes": 305,
+   "reload_exact": true
+  },
+  {
+   "k": 1,
+   "gen_ms": 133.8,
+   "ahead_when_done": 1,
+   "share": 0.11398963730569948,
+   "checker_ok": true,
+   "store_bytes": 174,
+   "voxel_store_bytes": 197,
+   "reload_exact": true
+  },
+  {
+   "k": 2,
+   "gen_ms": 187.6,
+   "ahead_when_done": 2,
+   "share": 0.12407991587802314,
+   "checker_ok": true,
+   "store_bytes": 266,
+   "voxel_store_bytes": 424,
+   "reload_exact": true
+  },
+  {
+   "k": 3,
+   "gen_ms": 118.7,
+   "ahead_when_done": 3,
+   "share": 0.09697933227344992,
+   "checker_ok": true,
+   "store_bytes": 199,
+   "voxel_store_bytes": 247,
+   "reload_exact": true
+  }
+ ],
+ "run_id": "20261129-162836",
+ "git": "ffc650d-dirty",
+ "wall_s": 23.59389591217041,
+ "torch": "2.5.1+cu121",
+ "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU"
+}

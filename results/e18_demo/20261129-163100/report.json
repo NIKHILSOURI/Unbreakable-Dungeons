@@ -1,0 +1,35 @@
+{
+ "run": "20261129-163100",
+ "walk_minutes": 30.5,
+ "chunks_walked": 132,
+ "chunks_per_min": 4.33,
+ "canvas": [
+  1583,
+  905
+ ],
+ "fps_median": 165.0,
+ "fps_p5": 165.0,
+ "fps_min": 139,
+ "stalls": 0,
+ "stall_ms": 0,
+ "request_to_mesh_ms_median": 497.0,
+ "request_to_mesh_ms_p95": 671.5,
+ "requests": 136,
+ "server": {
+  "chunks": 137,
+  "gen_ms_median": 471.9,
+  "gen_ms_p95": 642.9999999999999,
+  "share_mean": 0.14719104615417344,
+  "checker_ok": 1.0,
+  "reload_exact": 1.0,
+  "store_bytes_median": 310.0,
+  "voxel_store_bytes_median": 465.0,
+  "voxel_bytes": 32768
+ },
+ "disk_reload": {
+  "n": 0,
+  "ms_median": null,
+  "ms_p95": null,
+  "http_ms_median": NaN
+ }
+}

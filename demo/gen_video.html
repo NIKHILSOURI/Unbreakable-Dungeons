@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dungeon generation</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #14131b; overflow: hidden; }
+  #out { position: fixed; inset: 0; margin: auto; max-width: 100vw; max-height: 100vh; aspect-ratio: 16 / 9; width: 100vw; display: block; }
+</style>
+</head>
+<body>
+<canvas id="out" width="1920" height="1080"></canvas>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+"use strict";
+// Generation video: one real run of the final model (demo/gen_video_data.json from demo/gen_video_data.py), stage by
+// stage. The 3D view renders off screen and is drawn with captions onto the visible 2D canvas, which is also what
+// ?rec=1 records (POSTed to demo/server.py --no-world). Materials and the tile builder follow demo/viewer_template.html.
+const Q = new URLSearchParams(location.search), REC = Q.get("rec") === "1", FIX = Q.get("t");
+const W = 1920, H = 1080, VS = 0.5, WH = 1.35, PH = 0.32, HORIZ = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+const out = document.getElementById("out"), ctx = out.getContext("2d");
+const renderer = new THREE.WebGLRenderer({ antialias: true }); renderer.setPixelRatio(1); renderer.setSize(W, H, false);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.outputEncoding = THREE.sRGBEncoding;
+const scene = new THREE.Scene(); scene.background = new THREE.Color("#5d5f8c");
+const camera = new THREE.PerspectiveCamera(38, W / H, 0.1, 900);
+scene.add(new THREE.HemisphereLight(0xc9c6ff, 0x2a2633, 0.75));
+const sun = new THREE.DirectionalLight(0xfff1dc, 0.85); sun.position.set(-2, 48, 38); sun.castShadow = true; sun.target.position.set(16, 0, 16);
+sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, near: 1, far: 140 }); sun.shadow.bias = -0.0006;
+scene.add(sun, sun.target);
+
+// ---------- textures and materials (as in the viewer) ----------
+function tex(draw, size = 128) {
+  const cv = document.createElement("canvas"); cv.width = cv.height = size; draw(cv.getContext("2d"), size);
+  const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.encoding = THREE.sRGBEncoding; t.anisotropy = 4; return t;
+}
+let rs = 7; const rnd = () => (rs = (rs * 16807) % 2147483647) / 2147483647;
+const floorTex = tex((g, s) => { g.fillStyle = "#8c8a92"; g.fillRect(0, 0, s, s);
+  for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) { const v = 128 + Math.floor(rnd() * 28); g.fillStyle = `rgb(${v},${v - 2},${v + 6})`; g.fillRect(i * s / 2 + 2, j * s / 2 + 2, s / 2 - 4, s / 2 - 4); }
+  g.strokeStyle = "#5b5862"; g.lineWidth = 3; g.strokeRect(1, 1, s - 2, s - 2); g.beginPath(); g.moveTo(s / 2, 0); g.lineTo(s / 2, s); g.moveTo(0, s / 2); g.lineTo(s, s / 2); g.stroke(); });
+const brickTex = tex((g, s) => { g.fillStyle = "#4e4b55"; g.fillRect(0, 0, s, s); const h = s / 6;
+  for (let r = 0; r < 6; r++) for (let c = -1; c < 4; c++) { const w = s / 3, x = c * w + (r % 2 ? w / 2 : 0), v = 92 + Math.floor(rnd() * 34); g.fillStyle = `rgb(${v},${v - 3},${v + 4})`; g.fillRect(x + 2, r * h + 2, w - 4, h - 4); } });
+const stepTex = tex((g, s) => { g.fillStyle = "#a3a1a8"; g.fillRect(0, 0, s, s); g.fillStyle = "#6f6c76"; g.fillRect(0, 0, s, 10); });
+const woodTex = tex((g, s) => { g.fillStyle = "#8a5a2b"; g.fillRect(0, 0, s, s); g.strokeStyle = "#5e3b1a"; g.lineWidth = 4;
+  for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(0, i * s / 4 + 2); g.lineTo(s, i * s / 4 + 2); g.stroke(); } g.strokeRect(2, 2, s - 4, s - 4); });
+const std = (o) => new THREE.MeshStandardMaterial(o);
+const M = {
+  floor: std({ map: floorTex, roughness: 0.92 }), step: std({ map: stepTex, roughness: 0.85 }), wall: std({ map: brickTex, roughness: 0.95 }),
+  cap: std({ color: 0x6a6772, roughness: 0.9 }), wood: std({ map: woodTex, roughness: 0.8 }), barrel: std({ color: 0x6b4423, roughness: 0.75 }),
+  gold: std({ color: 0xeab308, metalness: 0.8, roughness: 0.25, emissive: 0x3a2a00 }), door: std({ map: woodTex, color: 0xb9a6ff, roughness: 0.6, emissive: 0x2a1060 }),
+  chest: std({ color: 0x92400e, roughness: 0.6 }), flame: new THREE.MeshBasicMaterial({ color: 0xffb347 }),
+  fire: std({ color: 0xef4444, emissive: 0xb91c1c, emissiveIntensity: 0.9, transparent: true, opacity: 0.85 }),
+  poison: std({ color: 0x22c55e, emissive: 0x0f7a35, emissiveIntensity: 0.7, transparent: true, opacity: 0.6 }),
+  box: std({ color: 0xcbd5e1, roughness: 0.9 }), boxStair: std({ color: 0xf28c28, roughness: 0.8 }),
+  route: std({ color: 0xe9a23b, emissive: 0x7a4a08, roughness: 0.5, transparent: true }),
+  carved: std({ color: 0x3b82f6, emissive: 0x1d4ed8, emissiveIntensity: 0.8, transparent: true, opacity: 0.85 }),
+  filled: std({ color: 0xf97316, emissive: 0xc2410c, emissiveIntensity: 0.8, transparent: true, opacity: 0.9 }),
+};
+const splatMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  uniforms: { uScale: { value: H * 0.9 }, uFade: { value: 1 } },
+  vertexShader: `attribute float a; attribute vec3 col; varying float va; varying vec3 vc; uniform float uScale;
+    void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0); va = a; vc = col; gl_PointSize = uScale * (1.6 + 1.4*a) / -mv.z; gl_Position = projectionMatrix * mv; }`,
+  fragmentShader: `varying float va; varying vec3 vc; uniform float uFade; void main(){ vec2 d = gl_PointCoord - 0.5; float r2 = dot(d,d)*4.0;
+    float g = exp(-3.2*r2); if (g < 0.02) discard; gl_FragColor = vec4(vc * g, g * (0.10 + 0.32*va) * uFade); }` });
+
+// ---------- builders ----------
+const P3 = (c, dy = 0) => new THREE.Vector3(c[0] + 0.5, c[1] * VS + dy, c[2] + 0.5);
+function inst(grp, geo, mat, list, place) {
+  const m = new THREE.InstancedMesh(geo, mat, Math.max(1, list.length)); m.count = list.length; const o = new THREE.Object3D();
+  list.forEach((it, i) => { place(o, it); o.updateMatrix(); m.setMatrixAt(i, o.matrix); }); m.castShadow = m.receiveShadow = true; grp.add(m); return m;
+}
+function boxes(fl, dx = 0, dz = 0) {          // floors as plain blocks (the viewer's "boxes" stage)
+  const g = new THREE.Group(), cube = new THREE.BoxGeometry(0.96, VS * 0.96, 0.96);
+  inst(g, cube, M.box, fl.filter(f => !f[3]), (o, f) => o.position.set(f[0] + 0.5 + dx, (f[1] - 0.5) * VS, f[2] + 0.5 + dz));
+  inst(g, cube, M.boxStair, fl.filter(f => f[3]), (o, f) => o.position.set(f[0] + 0.5 + dx, (f[1] - 0.5) * VS, f[2] + 0.5 + dz)); return g;
+}
+function cells(list, mat) { const g = new THREE.Group(); inst(g, new THREE.BoxGeometry(0.9, VS * 1.8, 0.9), mat, list, (o, c) => o.position.set(c[0] + 0.5, c[1] * VS + VS * 0.5, c[2] + 0.5)); return g; }
+function blobPoints(pts) {
+  const pos = new Float32Array(pts.length * 3), a = new Float32Array(pts.length), col = new Float32Array(pts.length * 3);
+  pts.forEach((p, i) => { pos.set([p[0] + 0.5, p[1] * VS, p[2] + 0.5], i * 3); a[i] = p[3] / 100; const t = Math.min(1, p[1] / 24); col.set([0.35 + 0.35 * t, 0.42 + 0.25 * (1 - t), 1.0], i * 3); });
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(pos, 3)); g.setAttribute("a", new THREE.BufferAttribute(a, 1)); g.setAttribute("col", new THREE.BufferAttribute(col, 3));
+  return new THREE.Points(g, splatMat);
+}
+function objectMarkers(O) {                    // the model's object table, before any voxels
+  const g = new THREE.Group(), add = (m, c, dy) => { m.position.copy(P3(c, dy)); g.add(m); return m; };
+  O.keys.forEach(c => { const k = add(new THREE.Mesh(new THREE.OctahedronGeometry(0.55), M.gold), c, 0.9); k.userData.spin = true; });
+  O.doors.forEach(c => add(new THREE.Mesh(new THREE.BoxGeometry(1, 1.3, 0.25), M.door), c, 0.65));
+  O.chests.forEach(c => add(new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.55, 0.6), M.chest), c, 0.3));
+  O.hazards.forEach(h => { const col = h[4] === 0 ? 0xef4444 : 0x22c55e, geo = new THREE.BoxGeometry(h[3], 0.3, h[3]);
+    const m = new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: col }));
+    m.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.18, depthWrite: false })));
+    m.position.set(h[0] + h[3] / 2, h[1] * VS + 0.15, h[2] + h[3] / 2); g.add(m); });
+  return g;
+}
+function dungeon(S) {                          // tile pieces, as in the viewer's "dungeon" stage
+  const g = new THREE.Group(), lights = [];
+  const slab = new THREE.BoxGeometry(1, VS, 1);
+  inst(g, slab, M.floor, S.floors.filter(f => !f[3]), (o, f) => o.position.set(f[0] + 0.5, (f[1] - 0.5) * VS, f[2] + 0.5));
+  inst(g, slab, M.step, S.floors.filter(f => f[3]), (o, f) => o.position.set(f[0] + 0.5, (f[1] - 0.5) * VS, f[2] + 0.5));
+  const place = (h) => (o, w) => { const [dy, dx] = HORIZ[w[3]]; o.position.set(w[0] + 0.5 + dx * 0.5, w[1] * VS + h / 2, w[2] + 0.5 + dy * 0.5); o.rotation.set(0, dx ? Math.PI / 2 : 0, 0); };
+  inst(g, new THREE.BoxGeometry(1.0, WH, 0.2), M.wall, S.walls.filter(w => w[4] === 1), place(WH));
+  inst(g, new THREE.BoxGeometry(1.0, PH, 0.22), M.cap, S.walls.filter(w => w[4] === 0), place(PH));
+  const flameGeo = new THREE.SphereGeometry(0.09, 8, 6);
+  S.torches.forEach((t, i) => { const [dy, dx] = HORIZ[t[3]]; const p = new THREE.Vector3(t[0] + 0.5 + dx * 0.36, t[1] * VS + 0.95, t[2] + 0.5 + dy * 0.36);
+    const f = new THREE.Mesh(flameGeo, M.flame); f.position.copy(p); f.userData.flame = i * 1.7; g.add(f);
+    if (i < 10) { const L = new THREE.PointLight(0xffa64d, 0.9, 6, 2); L.position.copy(p); g.add(L); } });
+  const crate = new THREE.BoxGeometry(0.5, 0.5, 0.5), barrel = new THREE.CylinderGeometry(0.22, 0.22, 0.55, 14);
+  S.props.forEach(p => { const m = new THREE.Mesh(p[3] === 1 ? barrel : crate, p[3] === 1 ? M.barrel : M.wood); m.position.set(p[0] + 0.5, p[1] * VS + (p[3] === 1 ? 0.28 : 0.25), p[2] + 0.5); m.castShadow = true; g.add(m); });
+  const O = S.objects;
+  O.chests.forEach(c => { const b = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.36, 0.42), M.chest); b.position.copy(P3(c, 0.18)); b.castShadow = true; g.add(b);
+    const band = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.4, 0.44), M.gold); band.position.copy(P3(c, 0.22)); g.add(band); });
+  O.keys.forEach(c => { const k = new THREE.Group(); k.add(new THREE.Mesh(new THREE.TorusGeometry(0.12, 0.035, 8, 20), M.gold));
+    const stem = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.32, 0.05), M.gold); stem.position.y = -0.24; k.add(stem); k.position.copy(P3(c, 0.7)); k.userData.spin = true; g.add(k);
+    const L = new THREE.PointLight(0xffd75a, 0.7, 3, 2); L.position.copy(k.position); g.add(L); });
+  O.doors.forEach(d => { const wi = S.walk.findIndex(c => c[0] === d[0] && c[1] === d[1] && c[2] === d[2]); const prev = S.walk[Math.max(0, wi - 1)] || d;
+    const m = new THREE.Mesh(new THREE.BoxGeometry(0.95, 1.25, 0.12), M.door); m.position.copy(P3(d, 0.62)); m.rotation.y = Math.abs(prev[0] - d[0]) > 0 ? Math.PI / 2 : 0; m.castShadow = true; g.add(m); });
+  O.hazards.forEach(h => { const fl = new Set(S.floors.filter(f => f[1] === h[1]).map(f => f[0] + "," + f[2]));
+    for (let a = 0; a < h[3]; a++) for (let b = 0; b < h[3]; b++) { const x = h[0] + b, z = h[2] + a; if (!fl.has(x + "," + z)) continue;
+      const t = new THREE.Mesh(new THREE.BoxGeometry(0.98, 0.04, 0.98), h[4] === 0 ? M.fire : M.poison); t.position.set(x + 0.5, h[1] * VS + 0.02, z + 0.5); g.add(t); } });
+  const ring = (p, color) => { const r = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.06, 10, 28), new THREE.MeshBasicMaterial({ color })); r.rotation.x = Math.PI / 2; r.position.copy(P3(p, 0.06)); g.add(r);
+    const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 2.2, 8), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.55 })); beam.position.copy(P3(p, 1.1)); g.add(beam); };
+  ring(S.start, 0x16a34a); ring(S.goal, 0xdc2626);
+  return g;
+}
+function label(text, color = "#ece8f2") {      // a text sprite
+  const cv = document.createElement("canvas"); cv.width = 256; cv.height = 96; const c = cv.getContext("2d");
+  c.fillStyle = "rgba(20,19,28,0.78)"; c.fillRect(0, 0, 256, 96); c.fillStyle = color; c.font = "600 52px Segoe UI, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(text, 128, 50);
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(cv), depthTest: false })); s.scale.set(9, 3.4, 1); return s;
+}
+
+// ---------- the story ----------
+let D = null; const G = {}, R = {};             // stage groups, and the parts the timeline animates
+const show = (...names) => Object.entries(G).forEach(([k, g]) => { g.visible = names.includes(k); });
+const ease = (u) => u < 0 ? 0 : u > 1 ? 1 : u * u * (3 - 2 * u);
+const C0 = new THREE.Vector3(16, 5, 16);
+const SEG = [
+  { d: 4.5, title: "", cap: "" },
+  { d: 9, title: "1  The route", cap: "A small route-first transformer (2.82M parameters, not a language model) first writes the route: waypoint tokens from start to goal." },
+  { d: 5.5, title: "2  The objects", cap: "Then it writes the object table: keys, the doors they open, chests, and fire and poison zones." },
+  { d: 20, title: "3  Detail tokens, coarse to fine", cap: "Then 128 tensor-train detail tokens. The first ones give soft blobs of open space; each new token splits them into rooms, corridors and stairs." },
+  { d: 5.5, title: "4  Decode", cap: "Decoding picks the most likely block for every one of the 32 x 32 x 32 cells. Shown: the floor blocks you could stand on." },
+  { d: 9, title: "5  Best of 16", cap: "" },
+  { d: 9, title: "6  The guarantee", cap: "" },
+  { d: 16, title: "7  The finished dungeon", cap: "" },
+  { d: 5.5, title: "", cap: "" },
+];
+let tot = 0; SEG.forEach(s => { s.t0 = tot; tot += s.d; });
+const TOTAL = tot;
+
+function setup() {
+  const box = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(32, 32 * VS, 32)), new THREE.LineBasicMaterial({ color: 0xb9b6e0, transparent: true, opacity: 0.35 }));
+  box.position.set(16, 16 * VS - 0.25, 16); scene.add(box); R.frame = box;
+  // route: cubes at the waypoints, a tube that grows through them
+  G.route = new THREE.Group(); R.cubes = D.route.map(c => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.9, 0.9), M.route); m.position.copy(P3(c, 0.45)); m.visible = false; G.route.add(m); return m; });
+  const curve = new THREE.CatmullRomCurve3(D.route.map(c => P3(c, 0.45)), false, "catmullrom", 0.05);
+  R.tube = new THREE.Mesh(new THREE.TubeGeometry(curve, D.route.length * 12, 0.12, 6, false), M.route); G.route.add(R.tube);
+  G.objs = objectMarkers(D.objects);
+  G.blobs = new THREE.Group();
+  G.raw = boxes(D.candidates[D.chosen]);
+  G.cands = new THREE.Group(); const best = D.chosen; R.labels = [];
+  D.candidates.forEach((fl, i) => { const ox = (i % 4) * 36 - 54, oz = Math.floor(i / 4) * 36 - 54; G.cands.add(boxes(fl, ox, oz));
+    const L = label((100 * D.shares[i]).toFixed(1) + "%", i === best ? "#5bc27a" : "#ece8f2"); L.position.set(16 + ox, 13, 16 + oz - 13); L.scale.set(15, 5.6, 1); L.material.transparent = true; R.labels.push(L); G.cands.add(L);
+    if (i === best) { const f = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(34, 14, 34)), new THREE.LineBasicMaterial({ color: 0x5bc27a })); f.position.set(16 + ox, 5, 16 + oz); G.cands.add(f); } });
+  G.carved = cells(D.carved, M.carved); G.filled = cells(D.filled, M.filled);
+  G.finalBoxes = boxes(D.final.floors);
+  G.final = dungeon(D.final);
+  R.wpts = D.final.walk.map(c => P3(c, 0.35));
+  R.wt = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(R.wpts, false, "catmullrom", 0.1), R.wpts.length * 3, 0.13, 8, false), new THREE.MeshBasicMaterial({ color: 0xffc04d }));
+  R.wk = new THREE.Mesh(new THREE.SphereGeometry(0.42, 16, 12), new THREE.MeshBasicMaterial({ color: 0xfff2b0 })); R.wk.add(new THREE.PointLight(0xffe08a, 1.2, 6, 2));
+  G.walkGroup = new THREE.Group(); G.walkGroup.add(R.wt, R.wk);
+  Object.values(G).forEach(g => scene.add(g));
+}
+let blobK = -1;
+function setBlobs(k) { if (k === blobK) return; blobK = k; G.blobs.clear(); G.blobs.add(blobPoints(D.blobs[String(k)])); }
+function cam(target, dist, el, az) { camera.position.set(target.x + dist * Math.cos(el) * Math.cos(az), target.y + dist * Math.sin(el), target.z + dist * Math.cos(el) * Math.sin(az)); camera.lookAt(target); }
+function lerpV(a, b, u) { return a.clone().lerp(b, u); }
+
+let counter = "", capOverride = "";
+function update(t) {
+  const i = SEG.findIndex(s => t < s.t0 + s.d), s = SEG[i < 0 ? SEG.length - 1 : i], u = (t - s.t0) / s.d, k = i < 0 ? SEG.length - 1 : i;
+  const az = 0.9 + t * 0.045; counter = ""; capOverride = "";
+  R.frame.visible = k <= 4 || k === 6;
+  M.route.opacity = 1; splatMat.uniforms.uFade.value = 1;
+  if (k <= 1) {                                                     // title, then the route
+    show("route"); const n = k === 0 ? 0 : Math.min(D.route.length, Math.floor(ease(u / 0.85) * D.route.length + 0.0001));
+    R.cubes.forEach((m, j) => { m.visible = j < n; }); R.tube.geometry.setDrawRange(0, n < 2 ? 0 : Math.floor(R.tube.geometry.index.count * (n - 1) / (D.route.length - 1) / 3) * 3);
+    if (k === 1) counter = `route token ${n} / ${D.route.length}`;
+    cam(C0, 58, 0.62, az);
+  } else if (k === 2) {                                             // objects pop in
+    show("route", "objs"); const n = G.objs.children.length, m = Math.ceil(ease(u / 0.7) * n);
+    G.objs.children.forEach((o, j) => { o.visible = j < m; }); counter = `object ${Math.min(m, n)} / ${n}`; cam(C0, 58, 0.62, az);
+  } else if (k === 3) {                                             // blobs, k = 1 .. 128
+    show("route", "objs", "blobs"); M.route.opacity = 0.35;
+    const j = Math.min(D.ks.length - 1, Math.floor(ease(u / 0.92) * (D.ks.length - 1) + 0.0001)); setBlobs(D.ks[j]);
+    counter = `detail token ${D.ks[j]} / 128`; cam(C0, 54, 0.6, az);
+  } else if (k === 4) {                                             // blobs fade into the decoded floor blocks
+    show("blobs", "raw", "objs"); splatMat.uniforms.uFade.value = 1 - ease(u / 0.5); cam(C0, 52, 0.62, az);
+  } else if (k === 5) {                                             // best of 16
+    show("cands"); const far = new THREE.Vector3(16, 0, 34), out_ = ease(u / 0.3), back = ease((u - 0.75) / 0.25), az5 = 0.9 + s.t0 * 0.045;
+    const tgt = lerpV(lerpV(C0, far, out_), C0, back), dist = 52 + (275 - 52) * out_ - (275 - 52) * back;
+    cam(tgt, dist, 0.62 + (1.25 - 0.62) * out_ - (1.25 - 0.62) * back, (az5 + (Math.PI / 2 - az5) * out_) * (1 - back) + (0.9 + (s.t0 + s.d) * 0.045) * back);   // no jump into stage 6
+    const w = D.shares[D.chosen], worst = Math.max(...D.shares);
+    capOverride = `The model writes 16 versions of the detail for the same route. Each goes through the guarantee; the one that needs the fewest changes is kept (${(100 * w).toFixed(1)}% of open cells, worst ${(100 * worst).toFixed(1)}%).`;
+    const la = ease((u - 0.24) / 0.08) * (1 - ease((u - 0.7) / 0.05)); R.labels.forEach(L => { L.material.opacity = la; L.visible = la > 0.01; });   // labels only while the camera is out
+    if (back > 0.5) show("raw");
+  } else if (k === 6) {                                             // guarantee: changed cells flash, then the final blocks
+    const flash = 0.55 + 0.45 * Math.sin(t * 7);
+    M.carved.opacity = 0.85 * flash; M.filled.opacity = 0.9 * flash;
+    if (u < 0.62) show("raw", "carved", "filled", "objs"); else show("finalBoxes", "carved", "filled");
+    if (u > 0.85) show("finalBoxes");
+    const n = D.numbers; capOverride = `The guarantee carves what the route needs (blue), fills what would break it (orange), puts every key before its door, seals bypasses and checks every floor is reachable. ${n.changed} cells changed, ${(100 * n.share).toFixed(1)}% of the open space.`;
+    counter = `${D.carved.length} carved, ${D.filled.length} filled`; cam(C0, 50, 0.66, az);
+  } else if (k === 7) {                                             // the finished dungeon, the checker's walk
+    show("final", "walkGroup"); const p = ease((u - 0.1) / 0.8), n = R.wpts.length, f = Math.min(n - 1, Math.floor(p * (n - 1)));
+    R.wt.geometry.setDrawRange(0, Math.floor(R.wt.geometry.index.count * p / 3) * 3); R.wk.position.copy(R.wpts[f]).y += 0.25;
+    capOverride = `Built from tile pieces (floors, brick walls, steps, torches; props by simple seeded rules). An independent checker replays the level from start to goal, keys in order: ${D.numbers.walk_len} steps, playable.`;
+    cam(C0, 40 - 8 * u, 0.72 - 0.14 * u, az);
+  } else {                                                          // end card over the finished dungeon
+    show("final"); cam(C0, 32, 0.58, az);
+  }
+  return k;
+}
+
+// ---------- 2D composite: the 3D view plus text ----------
+function wrap(text, maxW) { const words = text.split(" "), lines = []; let cur = "";
+  for (const w of words) { const t = cur ? cur + " " + w : w; if (ctx.measureText(t).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t; } if (cur) lines.push(cur); return lines; }
+function panel(x, y, w, h, a = 0.78) { ctx.fillStyle = `rgba(20,19,28,${a})`; ctx.beginPath(); ctx.roundRect(x, y, w, h, 14); ctx.fill(); }
+function draw(k, t) {
+  ctx.drawImage(renderer.domElement, 0, 0, W, H);
+  const s = SEG[k], fadeIn = Math.min(1, (t - s.t0) / 0.6);
+  if (k === 0 || k === SEG.length - 1) {
+    const u = k === 0 ? Math.min(1, t / 0.8) * Math.min(1, (s.d - t) / 0.6 + 0.0001) : fadeIn;
+    ctx.globalAlpha = Math.max(0, u); panel(W / 2 - 640, H / 2 - 150, 1280, 300, 0.82);
+    ctx.fillStyle = "#ece8f2"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    if (k === 0) {
+      ctx.font = "700 74px Segoe UI, sans-serif"; ctx.fillText("Unbreakable Dungeons", W / 2, H / 2 - 60);
+      ctx.font = "400 34px Segoe UI, sans-serif"; ctx.fillStyle = "#c9c4d6"; ctx.fillText("How one 32 x 32 x 32 dungeon is generated, step by step", W / 2, H / 2 + 20);
+      ctx.font = "400 26px Segoe UI, sans-serif"; ctx.fillText("A real run of the final model, nothing staged", W / 2, H / 2 + 72);
+    } else {
+      ctx.font = "700 54px Segoe UI, sans-serif"; ctx.fillText("Every level is playable", W / 2, H / 2 - 70);
+      ctx.font = "400 30px Segoe UI, sans-serif"; ctx.fillStyle = "#c9c4d6";
+      ctx.fillText(`Route and objects first, then 128 tensor-train detail tokens, best of 16, and the guarantee.`, W / 2, H / 2 + 4);
+      ctx.fillText(`16 candidates sampled in ${D.numbers.tokens_16_ms} ms on a laptop GPU; the checker verified this level.`, W / 2, H / 2 + 56);
+    }
+    ctx.globalAlpha = 1; ctx.textAlign = "left"; return;
+  }
+  ctx.globalAlpha = fadeIn;
+  ctx.font = "700 44px Segoe UI, sans-serif"; const tw = ctx.measureText(s.title).width; panel(40, 40, tw + 56, 80); ctx.fillStyle = "#e9a23b"; ctx.textBaseline = "middle"; ctx.fillText(s.title, 68, 81);
+  if (counter) { ctx.font = "500 34px Consolas, monospace"; const cw = ctx.measureText(counter).width; panel(W - cw - 96, 40, cw + 56, 80); ctx.fillStyle = "#ece8f2"; ctx.fillText(counter, W - cw - 68, 81); }
+  const cap = capOverride || s.cap;
+  if (cap) { ctx.font = "400 32px Segoe UI, sans-serif"; const L = wrap(cap, 1560); panel(W / 2 - 840, H - 64 - 46 * L.length - 36, 1680, 46 * L.length + 36);
+    ctx.fillStyle = "#ece8f2"; ctx.textAlign = "center"; L.forEach((l, j) => ctx.fillText(l, W / 2, H - 64 - 46 * L.length + 46 * j + 5)); ctx.textAlign = "left"; }
+  ctx.globalAlpha = 1;
+}
+
+// ---------- run ----------
+let T0 = null, rec = null;
+function frame(now) {
+  if (T0 === null) T0 = now; const t = FIX !== null ? +FIX : Math.min(TOTAL - 0.001, (now - T0) / 1000);   // ?t=<s> holds one moment
+  const k = update(t);
+  scene.traverse(o => { if (o.userData.spin) o.rotation.y = t * 1.6; if (o.userData.flame !== undefined) o.scale.setScalar(0.85 + 0.25 * Math.sin(t * 9 + o.userData.flame)); });
+  renderer.render(scene, camera); draw(k, t);
+  if (FIX !== null || (now - T0) / 1000 < TOTAL + 0.3) requestAnimationFrame(frame);
+  else if (rec) rec.stop();
+}
+fetch("gen_video_data.json").then(r => r.json()).then(d => {
+  D = d; setup(); show();
+  if (REC) {
+    const parts = []; rec = new MediaRecorder(out.captureStream(60), { mimeType: "video/webm;codecs=vp9", videoBitsPerSecond: 16e6 });
+    rec.ondataavailable = e => parts.push(e.data);
+    rec.onstop = async () => { await fetch("/api/video", { method: "POST", body: new Blob(parts, { type: "video/webm" }) }); document.title = "Dungeon generation (video saved)"; };
+    rec.start(1000);
+  }
+  requestAnimationFrame(frame);
+});
+</script>
+</body>
+</html>

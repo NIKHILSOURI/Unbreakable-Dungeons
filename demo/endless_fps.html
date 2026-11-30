@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Endless dungeon</title>
+<style>
+  :root { --bg: #0b0d12; --panel: rgba(12,14,20,.78); --ink: #e8e6e1; --muted: #9aa0ab; --accent: #e0a84a; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 14px/1.4 system-ui, sans-serif; overflow: hidden; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+  #hud { position: fixed; top: 12px; left: 12px; padding: 8px 12px; background: var(--panel); border-radius: 8px;
+         font: 13px/1.5 ui-monospace, Consolas, monospace; white-space: pre; pointer-events: none; }
+  #msg { position: fixed; left: 50%; bottom: 48px; transform: translateX(-50%); padding: 6px 14px; background: var(--panel);
+         border-radius: 8px; opacity: 0; transition: opacity .3s; pointer-events: none; }
+  #start { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(5,6,9,.72); }
+  #start .box { max-width: 460px; padding: 24px 28px; background: #151821; border-radius: 12px; }
+  #start h1 { margin: 0 0 8px; font-size: 22px; font-weight: 600; }
+  #start p { margin: 6px 0; color: var(--muted); }
+  #start kbd { background: #252a36; padding: 1px 6px; border-radius: 4px; color: var(--ink); }
+  #start button { margin: 14px 8px 0 0; padding: 8px 16px; font: inherit; border: 0; border-radius: 8px; cursor: pointer; background: var(--accent); color: #1a1408; }
+  #start button.alt { background: #2a3040; color: var(--ink); }
+  #flash { position: fixed; inset: 0; background: #c0392b; opacity: 0; pointer-events: none; transition: opacity .25s; }
+</style>
+</head>
+<body>
+<div id="hud">loading</div>
+<div id="msg"></div>
+<div id="flash"></div>
+<div id="start"><div class="box">
+  <h1>Endless dungeon</h1>
+  <p>Every chunk is generated while you walk: tokens from a small transformer, decoded and made playable by the guarantee.</p>
+  <p><kbd>W A S D</kbd> walk, mouse look, <kbd>Space</kbd> jump, <kbd>H</kbd> HUD, <kbd>Esc</kbd> pause.</p>
+  <p>Keys open doors of the same colour. Fire and poison tiles hurt.</p>
+  <button id="play">Play</button><button id="auto" class="alt">Auto walk</button>
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/PointerLockControls.js"></script>
+<script>
+"use strict";
+const Q = new URLSearchParams(location.search);
+const D = 32, AHEAD = +(Q.get("ahead") || 3), BEHIND = 4, SPEED = +(Q.get("speed") || 4.3), REC = +(Q.get("rec") || 0), SHOT = +(Q.get("shot") || 0);   // shot: save a PNG every SHOT seconds
+const AIR = 0, SOLID = 1, STAIR = 2;
+const PAL = [[0xcdb38a, 0x9c8463], [0x8f949c, 0x6b7079], [0x7d9a6f, 0x58704f], [0x9a5c4e, 0x6e3f35]];  // floor / wall per depth bin
+const KEYC = [0xf2c84b, 0x4bb6f2];
+
+// ---------------- three.js scene ----------------
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: false });
+renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+if (REC) { renderer.setPixelRatio(1); renderer.setSize(1920, 1080, false); } else renderer.setSize(innerWidth, innerHeight, false);
+document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0b0d12); scene.fog = new THREE.Fog(0x0b0d12, 10, 46);
+const camera = new THREE.PerspectiveCamera(72, REC ? 16 / 9 : innerWidth / innerHeight, 0.05, 200);
+scene.add(new THREE.HemisphereLight(0xb8c4e0, 0x2a2018, 0.7));
+const sun = new THREE.DirectionalLight(0xfff1dc, 0.35); sun.position.set(0.4, 1, 0.25); scene.add(sun);
+const torch = new THREE.PointLight(0xffc27a, 0.8, 22, 1.6); camera.add(torch); scene.add(camera);
+const controls = new THREE.PointerLockControls(camera, renderer.domElement);
+addEventListener("resize", () => { if (REC) return; renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); });
+
+// ---------------- world store ----------------
+const chunks = new Map();        // k -> {meta, grid, mesh, objs, cx, cy}
+const byPos = new Map();         // "cx,cy" -> k
+const metas = new Map();         // k -> meta (kept after unload)
+const pending = new Map();       // k -> request start time
+const keysHeld = new Set(), chestsOpen = new Set();
+const stats = { fps: [], lat: [], disk: 0, stalls: 0, stallMs: 0, lastPk: -1 };
+
+function cellOf(k) { return chunks.get(k); }
+function worldCell(wx, wy, wz) {                     // world integer coords (x along X, y along Z, z up) -> block
+  const cx = Math.floor(wx / D), cy = Math.floor(wy / D), k = byPos.get(cx + "," + cy), c = k === undefined ? null : chunks.get(k);
+  if (!c || wz < 0 || wz >= D) return SOLID;
+  const x = wx - cx * D, y = wy - cy * D; return c.grid[(wz * D + y) * D + x];
+}
+function doorBlocks(wx, wy, wz) {
+  const cx = Math.floor(wx / D), cy = Math.floor(wy / D), k = byPos.get(cx + "," + cy), c = k === undefined ? null : chunks.get(k);
+  if (!c) return false; const x = wx - cx * D, y = wy - cy * D;
+  return c.meta.doors.some(([z, dy, dx], i) => !keysHeld.has(k + ":" + i) && dx === x && dy === y && (wz === z || wz === z + 1));
+}
+function solidAt(wx, wy, wz) { return worldCell(wx, wy, wz) !== AIR || doorBlocks(wx, wy, wz); }
+
+function decodeGrid(b64) { const s = atob(b64), a = new Int8Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a; }
+
+// ---------------- meshing: faces between blocks and air ----------------
+const FACES = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];   // (dx, dy, dz) in grid terms
+function buildMesh(c) {
+  const pos = [], col = [], nor = [], [fc, wc] = PAL[c.meta.depth] || PAL[0], ox = c.cx * D, oy = c.cy * D;
+  const cf = new THREE.Color(fc), cw = new THREE.Color(wc), cs = new THREE.Color(0x8a5a32), tmp = new THREE.Color();
+  for (let z = 0; z < D; z++) for (let y = 0; y < D; y++) for (let x = 0; x < D; x++) {
+    const v = c.grid[(z * D + y) * D + x]; if (v === AIR) continue;
+    for (const [dx, dy, dz] of FACES) {
+      const nx = x + dx, ny = y + dy, nz = z + dz;
+      const nb = nx >= 0 && nx < D && ny >= 0 && ny < D && nz >= 0 && nz < D ? c.grid[(nz * D + ny) * D + nx] : worldCell(ox + nx, oy + ny, nz);
+      if (nb !== AIR) continue;
+      const base = v === STAIR ? cs : (dz === 1 ? cf : cw); const shade = dz === 1 ? 1.0 : dz === -1 ? 0.55 : (dx ? 0.8 : 0.7);
+      const n = (Math.sin(x * 12.9 + y * 78.2 + z * 37.7) * 43758.5) % 1; tmp.copy(base).multiplyScalar(shade * (0.92 + 0.08 * Math.abs(n)));
+      quad(pos, col, nor, ox + x, oy + y, z, dx, dy, dz, tmp, 1);
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+  g.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3));
+  return new THREE.Mesh(g, new THREE.MeshLambertMaterial({ vertexColors: true }));
+}
+function quad(P, C, N, x, y, z, dx, dy, dz, color, top) {
+  // three.js axes: X = grid x, Y = grid z (up), Z = grid y
+  const h = top, corners = [];
+  if (dz) { const Y = dz > 0 ? z + h : z; corners.push([x, Y, y], [x + 1, Y, y], [x + 1, Y, y + 1], [x, Y, y + 1]); }
+  else if (dx) { const X = dx > 0 ? x + 1 : x; corners.push([X, z, y], [X, z + h, y], [X, z + h, y + 1], [X, z, y + 1]); }
+  else { const Z = dy > 0 ? y + 1 : y; corners.push([x, z, Z], [x, z + h, Z], [x + 1, z + h, Z], [x + 1, z, Z]); }
+  const [a, b, c] = corners, u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];   // wind counter-clockwise seen from the normal side
+  if ((u[1] * v[2] - u[2] * v[1]) * dx + (u[2] * v[0] - u[0] * v[2]) * dz + (u[0] * v[1] - u[1] * v[0]) * dy < 0) corners.reverse();
+  for (const i of [0, 1, 2, 0, 2, 3]) { P.push(...corners[i]); C.push(color.r, color.g, color.b); N.push(dx, dz, dy); }
+}
+
+function buildObjects(c) {
+  const grp = new THREE.Group(), ox = c.cx * D, oy = c.cy * D, m = c.meta;
+  m.keys.forEach(([z, y, x], i) => {
+    if (keysHeld.has(c.meta.k + ":" + i)) return;
+    const k = new THREE.Mesh(new THREE.OctahedronGeometry(0.28), new THREE.MeshStandardMaterial({ color: KEYC[i], emissive: KEYC[i], emissiveIntensity: 0.6 }));
+    k.position.set(ox + x + 0.5, z + 0.8, oy + y + 0.5); k.userData = { key: c.meta.k + ":" + i }; grp.add(k);
+  });
+  m.doors.forEach(([z, y, x], i) => {
+    if (keysHeld.has(c.meta.k + ":" + i)) return;
+    const d = new THREE.Mesh(new THREE.BoxGeometry(1, 2, 1), new THREE.MeshLambertMaterial({ color: KEYC[i], transparent: true, opacity: 0.85 }));
+    d.position.set(ox + x + 0.5, z + 1, oy + y + 0.5); d.userData = { door: c.meta.k + ":" + i }; grp.add(d);
+  });
+  m.chests.forEach(([z, y, x], i) => {
+    const b = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.7, 0.8), new THREE.MeshLambertMaterial({ color: chestsOpen.has(c.meta.k + ":" + i) ? 0x4a3a28 : 0x9b6a35 }));
+    b.position.set(ox + x + 0.5, z + 0.35, oy + y + 0.5); b.userData = { chest: c.meta.k + ":" + i, z, y, x }; grp.add(b);
+  });
+  const off = new Set(m.hazard_off.map(a => a.join(",")));
+  m.hazards.forEach(([z, y, x, s, t]) => {
+    for (let a = 0; a < s; a++) for (let b = 0; b < s; b++) {
+      if (off.has([z, y + a, x + b].join(","))) continue;
+      const col = t === 0 ? 0xff6a1a : 0x6ad13a;
+      const tile = new THREE.Mesh(new THREE.PlaneGeometry(0.96, 0.96), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.7 }));
+      tile.rotation.x = -Math.PI / 2; tile.position.set(ox + x + b + 0.5, z + 0.02, oy + y + a + 0.5); grp.add(tile);
+    }
+  });
+  return grp;
+}
+function hazardAt(wx, wy, wz) {
+  const cx = Math.floor(wx / D), cy = Math.floor(wy / D), k = byPos.get(cx + "," + cy), c = k === undefined ? null : chunks.get(k);
+  if (!c) return false; const x = wx - cx * D, y = wy - cy * D, off = c.offSet || (c.offSet = new Set(c.meta.hazard_off.map(a => a.join(","))));
+  return c.meta.hazards.some(([z, hy, hx, s]) => wz === z && y >= hy && y < hy + s && x >= hx && x < hx + s && !off.has([z, y, x].join(",")));
+}
+
+function show(c) {
+  if (c.mesh) { scene.remove(c.mesh); c.mesh.geometry.dispose(); }
+  if (c.objs) scene.remove(c.objs);
+  c.mesh = buildMesh(c); c.objs = buildObjects(c); scene.add(c.mesh); scene.add(c.objs);
+}
+function neighbours(c) {
+  const out = []; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const k = byPos.get((c.cx + dx) + "," + (c.cy + dy)); if (k !== undefined && chunks.has(k)) out.push(chunks.get(k)); }
+  return out;
+}
+async function load(k) {
+  if (chunks.has(k) || pending.has(k) || k < 0) return;
+  const t0 = performance.now(); pending.set(k, t0);
+  try {
+    const r = await fetch("/api/chunk?k=" + k); if (!r.ok) throw new Error(r.status);
+    const m = await r.json(), c = { meta: m, grid: decodeGrid(m.grid), cx: m.pos[0], cy: m.pos[1] }; delete m.grid;
+    chunks.set(k, c); metas.set(k, m); byPos.set(c.cx + "," + c.cy, k); show(c); neighbours(c).forEach(show);
+    stats.lat.push({ k, ms: Math.round(performance.now() - t0), gen_ms: m.gen_ms, from_disk: m.from_disk, disk_ms: m.disk_ms });
+    if (m.from_disk) stats.disk++;
+  } catch (e) { console.warn("chunk", k, e); }
+  pending.delete(k);
+}
+function unload(k) {
+  const c = chunks.get(k); if (!c) return;
+  scene.remove(c.mesh); scene.remove(c.objs); c.mesh.geometry.dispose(); chunks.delete(k);   // byPos and metas stay
+}
+
+// ---------------- player ----------------
+const P = { pos: new THREE.Vector3(), vel: new THREE.Vector3(), onGround: false, safe: new THREE.Vector3() };
+const keys = {}; addEventListener("keydown", e => { keys[e.code] = true; if (e.code === "KeyH") hud.style.display = hud.style.display === "none" ? "" : "none"; });
+addEventListener("keyup", e => { keys[e.code] = false; });
+const W = 0.3, H = 1.75, EYE = 1.6;
+function collides(p) {
+  for (let x = Math.floor(p.x - W); x <= Math.floor(p.x + W); x++) for (let y = Math.floor(p.z - W); y <= Math.floor(p.z + W); y++)
+    for (let z = Math.floor(p.y); z <= Math.floor(p.y + H - 0.01); z++) if (solidAt(x, y, z)) return true;
+  return false;
+}
+function moveAxis(axis, d) {
+  const p = P.pos.clone(); p[axis] += d; if (!collides(p)) { P.pos.copy(p); return true; }
+  if (axis !== "y" && P.onGround) { const q = p.clone(); q.y = Math.floor(P.pos.y) + 1.001; if (!collides(q)) { P.pos.copy(q); return true; } }  // step up one block
+  return false;
+}
+function physics(dt) {
+  const f = new THREE.Vector3(); camera.getWorldDirection(f); f.y = 0; f.normalize(); const r = new THREE.Vector3(-f.z, 0, f.x);
+  const w = new THREE.Vector3(); if (keys.KeyW) w.add(f); if (keys.KeyS) w.sub(f); if (keys.KeyD) w.add(r); if (keys.KeyA) w.sub(r);
+  if (w.lengthSq()) w.normalize().multiplyScalar(SPEED * dt);
+  moveAxis("x", w.x); moveAxis("z", w.z);
+  if (keys.Space && P.onGround) { P.vel.y = 6.2; P.onGround = false; }
+  P.vel.y = Math.max(P.vel.y - 18 * dt, -20);
+  P.onGround = false; if (!moveAxis("y", P.vel.y * dt)) { if (P.vel.y < 0) P.onGround = true; P.vel.y = 0; }
+  if (P.pos.y < -4) P.pos.copy(P.safe);
+  camera.position.set(P.pos.x, P.pos.y + EYE, P.pos.z);
+}
+function interact() {
+  const wx = Math.floor(P.pos.x), wy = Math.floor(P.pos.z), wz = Math.floor(P.pos.y + 0.01);
+  for (const c of chunks.values()) for (const o of c.objs.children) {
+    const u = o.userData; if (!u.key && !u.chest) continue;
+    if (o.position.distanceTo(new THREE.Vector3(P.pos.x, P.pos.y + 0.8, P.pos.z)) < 1.1) {
+      if (u.key && !keysHeld.has(u.key)) { keysHeld.add(u.key); say("Key collected"); show(c); return; }
+      if (u.chest && !chestsOpen.has(u.chest)) { chestsOpen.add(u.chest); say("Chest opened"); show(c); return; }
+    }
+  }
+  if (hazardAt(wx, wy, wz)) { flash(); } else if (P.onGround) P.safe.copy(P.pos);
+}
+
+// ---------------- auto walk: follow the guarantee's witness walk chunk after chunk ----------------
+let auto = false, walkK = 0, walkI = 0, stallT0 = null, autoT0 = 0, backTo = null, backDone = false;
+const BACK = (Q.get("back") || "").split(",").map(Number);    // back=<seconds>,<chunks>: turn round once, walk back, then on
+function cellWorld(k, c3) { const m = metas.get(k); return new THREE.Vector3(m.pos[0] * D + c3[2] + 0.5, c3[0], m.pos[1] * D + c3[1] + 0.5); }
+function walkStep(k, i, dir) {                       // next index along the chain of witness walks, or null if not loaded
+  i += dir; let m = metas.get(k);
+  if (i >= m.walk.length) { k++; i = 0; } else if (i < 0) { k--; if (k < 0) return null; m = metas.get(k); if (!m) return null; i = m.walk.length - 1; }
+  return metas.get(k) && chunks.has(k) ? [k, i] : null;
+}
+function autoStep(dt, now) {
+  if (BACK[0] && !backDone && now - autoT0 > BACK[0] * 1000) { backDone = true; backTo = Math.max(0, walkK - BACK[1]); say("Walking back: chunks rebuilt from disk"); }
+  const dir = backTo === null ? 1 : -1;
+  if (!metas.get(walkK) || !chunks.has(walkK)) return;
+  let step = SPEED * dt, tgt = cellWorld(walkK, metas.get(walkK).walk[walkI]), d = tgt.clone().sub(P.pos);
+  while (d.length() <= step) {
+    P.pos.copy(tgt); step -= d.length();
+    const nx = walkStep(walkK, walkI, dir);
+    if (!nx) {                                        // the next chunk is not there yet: the player waits (a stall)
+      if (dir < 0 && walkK === 0 && walkI === 0) { backTo = null; return; }
+      if (stallT0 === null) { stallT0 = performance.now(); stats.stalls++; }
+      return;
+    }
+    if (stallT0 !== null) { stats.stallMs += performance.now() - stallT0; stallT0 = null; }
+    [walkK, walkI] = nx; if (dir < 0 && walkK <= backTo) backTo = null;
+    tgt = cellWorld(walkK, metas.get(walkK).walk[walkI]); d = tgt.clone().sub(P.pos);
+  }
+  P.pos.add(d.normalize().multiplyScalar(step));
+  // look ahead along the walk (smoothed), a little down
+  const ahead = []; let a = [walkK, walkI];
+  for (let j = 1; j <= 6 && a; j++) { a = walkStep(a[0], a[1], dir); if (a) ahead.push(cellWorld(a[0], metas.get(a[0]).walk[a[1]])); }
+  const look = ahead.length ? ahead.reduce((u, v) => u.add(v), new THREE.Vector3()).multiplyScalar(1 / ahead.length) : tgt;
+  look.y += EYE - 0.35; const want = new THREE.Vector3().copy(look).sub(camera.position).normalize();
+  const cur = new THREE.Vector3(); camera.getWorldDirection(cur); cur.lerp(want, Math.min(1, 3 * dt)).normalize();
+  camera.position.set(P.pos.x, P.pos.y + EYE, P.pos.z); camera.lookAt(camera.position.clone().add(cur));
+  interact();                                         // the walk passes keys; doors of collected keys open
+}
+
+// ---------------- streaming ----------------
+let pk = 0;
+function playerChunk() { const k = byPos.get(Math.floor(P.pos.x / D) + "," + Math.floor(P.pos.z / D)); return k === undefined ? pk : k; }
+function stream() {
+  const k = auto ? walkK : playerChunk();
+  if (k !== pk || stats.lastPk < 0) {
+    pk = k; stats.lastPk = k; fetch("/api/player?k=" + k).catch(() => {});
+    if (!auto && !chunks.has(k)) { stats.stalls++; }
+  }
+  for (let j = pk - (backTo === null ? 1 : 3); j <= pk + AHEAD; j++) if (j >= 0 && !chunks.has(j)) load(j);   // walking back: preload behind
+  for (const j of [...chunks.keys()]) if (j < pk - BEHIND || j > pk + AHEAD + 2) unload(j);
+}
+
+// ---------------- HUD, messages, metrics ----------------
+const hud = document.getElementById("hud"); if (Q.get("hud") === "0") hud.style.display = "none";
+let fpsN = 0, fpsT = performance.now(), fpsNow = 0;
+function say(t) { const m = document.getElementById("msg"); m.textContent = t; m.style.opacity = 1; clearTimeout(say.t); say.t = setTimeout(() => m.style.opacity = 0, 1400); }
+function flash() { const f = document.getElementById("flash"); f.style.opacity = 0.35; clearTimeout(flash.t); flash.t = setTimeout(() => f.style.opacity = 0, 200); }
+function drawHud() {
+  const m = metas.get(pk) || {}, gen = Math.max(-1, ...[...chunks.keys()]);
+  hud.textContent = `chunk ${pk}   depth ${m.depth ?? "-"}\nloaded ahead ${Math.max(0, gen - pk)}   gen ${m.gen_ms ?? "-"} ms\nfps ${fpsNow}   stalls ${stats.stalls}   from disk ${stats.disk}\nkeys ${keysHeld.size}   chests ${chestsOpen.size}`;
+}
+setInterval(() => {
+  const body = { t: Date.now(), chunk: pk, auto, fps: stats.fps.splice(0), lat: stats.lat.splice(0), disk: stats.disk, stalls: stats.stalls,
+                 stall_ms: Math.round(stats.stallMs), canvas: [renderer.domElement.width, renderer.domElement.height] };
+  fetch("/api/metrics", { method: "POST", body: JSON.stringify(body) }).catch(() => {});
+}, 10000);
+
+// ---------------- video: record the canvas itself (no browser chrome) ----------------
+let recCtx = null;                 // record mode: the 3D view plus HUD and messages, drawn on a 2D canvas each frame
+function drawRec() {
+  const c = recCtx, W = c.canvas.width; c.drawImage(renderer.domElement, 0, 0, W, c.canvas.height);
+  c.font = "26px Consolas, monospace"; c.textBaseline = "top";
+  if (hud.style.display !== "none") {
+    const lines = hud.textContent.split(String.fromCharCode(10)); c.fillStyle = "rgba(12,14,20,.78)"; c.fillRect(24, 24, 470, 24 + 34 * lines.length);
+    c.fillStyle = "#e8e6e1"; lines.forEach((t, i) => c.fillText(t, 42, 36 + 34 * i));
+  }
+  const m = document.getElementById("msg");
+  if (+getComputedStyle(m).opacity > 0.05) {
+    const w = c.measureText(m.textContent).width + 40; c.fillStyle = "rgba(12,14,20,.78)"; c.fillRect((W - w) / 2, c.canvas.height - 120, w, 48);
+    c.fillStyle = "#e8e6e1"; c.fillText(m.textContent, (W - w) / 2 + 20, c.canvas.height - 108);
+  }
+}
+function record(seconds) {
+  const cv = document.createElement("canvas"); cv.width = renderer.domElement.width; cv.height = renderer.domElement.height; recCtx = cv.getContext("2d");
+  const rec = new MediaRecorder(cv.captureStream(60), { mimeType: "video/webm;codecs=vp9", videoBitsPerSecond: 16e6 }), parts = [];
+  rec.ondataavailable = e => parts.push(e.data);
+  rec.onstop = async () => { const b = new Blob(parts, { type: "video/webm" }); await fetch("/api/video", { method: "POST", body: b }); say("Video saved"); document.title = "Endless dungeon (video saved)"; };
+  rec.start(1000); setTimeout(() => rec.stop(), seconds * 1000);
+}
+
+// ---------------- start ----------------
+let last = performance.now(), started = false;
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (started) { if (auto) autoStep(dt, now); else if (controls.isLocked) { physics(dt); interact(); } stream(); }
+  for (const c of chunks.values()) for (const o of c.objs.children) if (o.userData.key) o.rotation.y += dt * 2;
+  renderer.render(scene, camera); fpsN++; if (recCtx) drawRec();
+  if (SHOT && started && now - (frame.shot || 0) > SHOT * 1000) { frame.shot = now; renderer.domElement.toBlob(b => fetch("/api/video?ext=png", { method: "POST", body: b })); }
+  if (now - fpsT > 1000) { fpsNow = Math.round(fpsN * 1000 / (now - fpsT)); stats.fps.push(fpsNow); fpsN = 0; fpsT = now; drawHud(); }
+  requestAnimationFrame(frame);
+}
+async function begin(isAuto) {
+  document.getElementById("start").style.display = "none"; auto = isAuto;
+  while (!metas.has(0)) { await load(0); if (!metas.has(0)) await new Promise(r => setTimeout(r, 1000)); }   // server may still be starting
+  const m = metas.get(0); const s = cellWorld(0, m.start); P.pos.copy(s); P.safe.copy(s); walkK = 0; walkI = 0;
+  camera.position.set(P.pos.x, P.pos.y + EYE, P.pos.z);
+  const n = cellWorld(0, m.walk[Math.min(4, m.walk.length - 1)]); camera.lookAt(n.x, n.y + EYE, n.z);
+  started = true; autoT0 = performance.now(); if (!auto) controls.lock();
+  if (REC) record(REC);
+}
+document.getElementById("play").onclick = () => started ? controls.lock() : begin(false);
+document.getElementById("auto").onclick = () => begin(true);
+controls.addEventListener("unlock", () => { if (!auto) document.getElementById("start").style.display = "grid"; });
+load(0); requestAnimationFrame(frame);
+if (Q.get("auto") === "1") begin(true);
+</script>
+</body>
+</html>

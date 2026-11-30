@@ -6,6 +6,12 @@
       "runtimeExecutable": "python",
       "runtimeArgs": ["-m", "http.server", "8765", "--bind", "127.0.0.1", "--directory", "demo"],
       "port": 8765
+    },
+    {
+      "name": "endless",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-u", "demo/server.py", "--port", "8766"],
+      "port": 8766
     }
   ]
 }

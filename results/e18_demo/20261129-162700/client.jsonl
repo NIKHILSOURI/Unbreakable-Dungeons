@@ -1,0 +1,8 @@
+{"t": 1795949831273, "chunk": 0, "auto": false, "fps": [13, 1, 1, 1, 1, 1, 1], "lat": [], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1024, 768]}
+{"t": 1795949841268, "chunk": 0, "auto": false, "fps": [1, 1, 1, 1, 1, 1, 1, 1], "lat": [{"k": 0, "ms": 17321, "gen_ms": 2940.2, "from_disk": false, "disk_ms": null}], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1024, 768]}
+{"t": 1795949851262, "chunk": 0, "auto": false, "fps": [1, 1, 1, 1, 1, 1, 1, 1], "lat": [], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1024, 768]}
+{"t": 1795949861274, "chunk": 0, "auto": false, "fps": [1, 1, 1, 1, 1, 1, 1, 1], "lat": [], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1024, 768]}
+{"t": 1795949871270, "chunk": 0, "auto": false, "fps": [1, 1, 1, 1, 1, 1], "lat": [], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1024, 768]}
+{"t": 1795949881272, "chunk": 0, "auto": false, "fps": [1, 1, 1, 1, 1, 1, 1, 1], "lat": [], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1024, 768]}
+{"t": 1795949891274, "chunk": 0, "auto": false, "fps": [1, 1, 2, 7, 3, 2, 2], "lat": [], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1024, 768]}
+{"t": 1795949901262, "chunk": 0, "auto": false, "fps": [11, 3, 1, 2, 1, 2, 1], "lat": [], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1024, 768]}

@@ -1,0 +1,118 @@
+[      0s] serving http://localhost:8766/
+[     19s] generator ready
+[     25s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_163124.png 82704
+[     45s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_163144.png 93787
+[     65s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_163204.png 143714
+[     85s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_163224.png 211482
+[    105s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_163244.png 78170
+[    125s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_163304.png 71538
+[    145s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_163324.png 66710
+[    165s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_163344.png 104125
+[    185s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_163404.png 94076
+[    205s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_163424.png 179890
+[    225s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_163444.png 108391
+[    245s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_163504.png 89625
+[    265s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_163524.png 100888
+[    285s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_163544.png 158690
+[    305s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_163604.png 66387
+[    325s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_163624.png 111781
+[    345s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_163644.png 85945
+[    365s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_163704.png 50295
+[    385s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_163724.png 131936
+[    405s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_163744.png 77968
+[    425s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_163804.png 89498
+[    445s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_163824.png 77889
+[    465s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_163844.png 91140
+[    485s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_163904.png 219381
+[    505s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_163924.png 98203
+[    525s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_163944.png 67951
+[    545s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_164004.png 212600
+[    565s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_164024.png 134802
+[    585s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_164044.png 127305
+[    605s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_164104.png 64098
+[    625s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_164124.png 86571
+[    645s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_164144.png 208156
+[    665s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_164204.png 71301
+[    685s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_164224.png 51484
+[    705s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_164244.png 66303
+[    725s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_164304.png 49197
+[    745s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_164324.png 79265
+[    765s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_164344.png 188221
+[    785s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_164404.png 116339
+[    805s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_164424.png 90909
+[    825s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_164444.png 138313
+[    845s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_164504.png 92524
+[    865s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_164524.png 95811
+[    885s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_164544.png 101099
+[    905s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_164604.png 107970
+[    925s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_164624.png 74671
+[    945s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_164644.png 90224
+[    965s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_164704.png 89008
+[    985s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_164724.png 70555
+[   1005s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_164744.png 157577
+[   1025s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_164804.png 67448
+[   1045s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_164824.png 70193
+[   1065s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_164844.png 63580
+[   1085s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_164904.png 163347
+[   1105s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_164924.png 121517
+[   1125s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_164944.png 208746
+[   1145s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_165004.png 85141
+[   1165s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_165024.png 151118
+[   1185s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_165044.png 103389
+[   1205s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_165104.png 93839
+[   1225s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_165124.png 104285
+[   1245s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_165144.png 152253
+[   1265s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_165204.png 64717
+[   1285s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_165224.png 97073
+[   1305s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_165244.png 93706
+[   1325s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_165304.png 137345
+[   1345s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_165324.png 113237
+[   1365s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_165344.png 109657
+[   1385s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_165404.png 87969
+[   1405s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_165424.png 174257
+[   1425s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_165444.png 75102
+[   1445s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_165504.png 99781
+[   1465s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_165524.png 78001
+[   1485s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_165544.png 102321
+[   1505s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_165604.png 85171
+[   1525s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_165624.png 120357
+[   1545s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_165644.png 63151
+[   1565s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_165704.png 119677
+[   1585s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_165724.png 66114
+[   1605s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_165744.png 141649
+[   1625s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_165804.png 84342
+[   1645s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_165824.png 76382
+[   1665s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_165844.png 131661
+[   1685s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_165904.png 65083
+[   1705s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_165924.png 63775
+[   1725s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_165944.png 134686
+[   1745s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_170004.png 108955
+[   1765s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_170024.png 111469
+[   1785s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_170044.png 109587
+[   1805s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_170104.png 119756
+[   1825s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_170124.png 62365
+[   1845s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_170144.png 69716
+[   1865s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_170204.png 87970
+[   1866s] GENERATOR CRASHED
+Traceback (most recent call last):
+  File "D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\demo\server.py", line 108, in loop
+    try: self._loop()
+         ^^^^^^^^^^^^
+  File "D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\demo\server.py", line 116, in _loop
+    k, box = self.reloads.get_nowait(); box["g"], box["ms"] = self.reload(k); box["ev"].set(); continue
+                                                              ^^^^^^^^^^^^^^
+  File "D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\demo\server.py", line 103, in reload
+    t0 = time.perf_counter(); Q, _, _, di, dv = unpack(open(os.path.join(self.dir, f"chunk_{k:05d}.bin"), "rb").read())
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\demo\server.py", line 167, in unpack
+    b = zlib.decompress(b); n = np.frombuffer(b[:20], np.uint32); out, o = [], 20
+        ^^^^^^^^^^^^^^^^^^
+zlib.error: Error -3 while decompressing data: incorrect header check
+
+[   1885s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_170224.png 137805
+[   1905s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_170244.png 45122
+[   1925s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_170304.png 45122
+[   1945s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_170324.png 45122
+[   1965s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_170344.png 45122
+[   1985s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_170404.png 45122
+[   2005s] saved D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\e18_demo\20261129-163100\demo_170424.png 45122

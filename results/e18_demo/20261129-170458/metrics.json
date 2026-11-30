@@ -1,0 +1,200 @@
+{
+ "server": {
+  "chunks": 18,
+  "gen_ms_median": 469.15,
+  "gen_ms_p95": 890.8399999999976,
+  "share_mean": 0.14230285274265939,
+  "checker_ok": 1.0,
+  "reload_exact": 1.0,
+  "store_bytes_median": 296.0,
+  "voxel_store_bytes_median": 450.0,
+  "voxel_bytes": 32768
+ },
+ "chunks": [
+  {
+   "k": 0,
+   "gen_ms": 2323.6,
+   "ahead_when_done": 0,
+   "share": 0.21788617886178863,
+   "checker_ok": true,
+   "store_bytes": 220,
+   "voxel_store_bytes": 305,
+   "reload_exact": true
+  },
+  {
+   "k": 1,
+   "gen_ms": 131.6,
+   "ahead_when_done": 1,
+   "share": 0.11398963730569948,
+   "checker_ok": true,
+   "store_bytes": 174,
+   "voxel_store_bytes": 197,
+   "reload_exact": true
+  },
+  {
+   "k": 2,
+   "gen_ms": 171.3,
+   "ahead_when_done": 2,
+   "share": 0.12407991587802314,
+   "checker_ok": true,
+   "store_bytes": 266,
+   "voxel_store_bytes": 424,
+   "reload_exact": true
+  },
+  {
+   "k": 3,
+   "gen_ms": 116.0,
+   "ahead_when_done": 3,
+   "share": 0.09697933227344992,
+   "checker_ok": true,
+   "store_bytes": 199,
+   "voxel_store_bytes": 247,
+   "reload_exact": true
+  },
+  {
+   "k": 4,
+   "gen_ms": 598.6,
+   "ahead_when_done": 3,
+   "share": 0.17613089509143406,
+   "checker_ok": true,
+   "store_bytes": 312,
+   "voxel_store_bytes": 450,
+   "reload_exact": true
+  },
+  {
+   "k": 5,
+   "gen_ms": 638.0,
+   "ahead_when_done": 3,
+   "share": 0.1902497027348395,
+   "checker_ok": true,
+   "store_bytes": 289,
+   "voxel_store_bytes": 401,
+   "reload_exact": true
+  },
+  {
+   "k": 6,
+   "gen_ms": 422.7,
+   "ahead_when_done": 3,
+   "share": 0.1689497716894977,
+   "checker_ok": true,
+   "store_bytes": 290,
+   "voxel_store_bytes": 450,
+   "reload_exact": true
+  },
+  {
+   "k": 7,
+   "gen_ms": 476.9,
+   "ahead_when_done": 3,
+   "share": 0.1421608448415922,
+   "checker_ok": true,
+   "store_bytes": 318,
+   "voxel_store_bytes": 478,
+   "reload_exact": true
+  },
+  {
+   "k": 8,
+   "gen_ms": 450.2,
+   "ahead_when_done": 3,
+   "share": 0.13054499366286437,
+   "checker_ok": true,
+   "store_bytes": 298,
+   "voxel_store_bytes": 434,
+   "reload_exact": true
+  },
+  {
+   "k": 9,
+   "gen_ms": 581.8,
+   "ahead_when_done": 3,
+   "share": 0.12480376766091052,
+   "checker_ok": true,
+   "store_bytes": 333,
+   "voxel_store_bytes": 518,
+   "reload_exact": true
+  },
+  {
+   "k": 10,
+   "gen_ms": 397.9,
+   "ahead_when_done": 3,
+   "share": 0.09666080843585237,
+   "checker_ok": true,
+   "store_bytes": 292,
+   "voxel_store_bytes": 454,
+   "reload_exact": true
+  },
+  {
+   "k": 11,
+   "gen_ms": 461.2,
+   "ahead_when_done": 3,
+   "share": 0.1279373368146214,
+   "checker_ok": true,
+   "store_bytes": 294,
+   "voxel_store_bytes": 576,
+   "reload_exact": true
+  },
+  {
+   "k": 12,
+   "gen_ms": 461.4,
+   "ahead_when_done": 3,
+   "share": 0.11693171188026193,
+   "checker_ok": true,
+   "store_bytes": 272,
+   "voxel_store_bytes": 431,
+   "reload_exact": true
+  },
+  {
+   "k": 13,
+   "gen_ms": 492.2,
+   "ahead_when_done": 3,
+   "share": 0.150278293135436,
+   "checker_ok": true,
+   "store_bytes": 384,
+   "voxel_store_bytes": 612,
+   "reload_exact": true
+  },
+  {
+   "k": 14,
+   "gen_ms": 531.7,
+   "ahead_when_done": 3,
+   "share": 0.1642156862745098,
+   "checker_ok": true,
+   "store_bytes": 319,
+   "voxel_store_bytes": 426,
+   "reload_exact": true
+  },
+  {
+   "k": 15,
+   "gen_ms": 387.0,
+   "ahead_when_done": 3,
+   "share": 0.1379657603222558,
+   "checker_ok": true,
+   "store_bytes": 298,
+   "voxel_store_bytes": 453,
+   "reload_exact": true
+  },
+  {
+   "k": 16,
+   "gen_ms": 567.4,
+   "ahead_when_done": 3,
+   "share": 0.09806835066864784,
+   "checker_ok": true,
+   "store_bytes": 333,
+   "voxel_store_bytes": 522,
+   "reload_exact": true
+  },
+  {
+   "k": 17,
+   "gen_ms": 483.8,
+   "ahead_when_done": 3,
+   "share": 0.18361836183618363,
+   "checker_ok": true,
+   "store_bytes": 334,
+   "voxel_store_bytes": 465,
+   "reload_exact": true
+  }
+ ],
+ "run_id": "20261129-170458",
+ "git": "ffc650d-dirty",
+ "wall_s": 356.2563955783844,
+ "torch": "2.5.1+cu121",
+ "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU"
+}

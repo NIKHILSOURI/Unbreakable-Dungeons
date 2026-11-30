@@ -1,0 +1,1390 @@
+{
+ "server": {
+  "chunks": 137,
+  "gen_ms_median": 471.9,
+  "gen_ms_p95": 642.9999999999999,
+  "share_mean": 0.14719104615417344,
+  "checker_ok": 1.0,
+  "reload_exact": 1.0,
+  "store_bytes_median": 310.0,
+  "voxel_store_bytes_median": 465.0,
+  "voxel_bytes": 32768
+ },
+ "chunks": [
+  {
+   "k": 0,
+   "gen_ms": 3740.5,
+   "ahead_when_done": 0,
+   "share": 0.21788617886178863,
+   "checker_ok": true,
+   "store_bytes": 220,
+   "voxel_store_bytes": 305,
+   "reload_exact": true
+  },
+  {
+   "k": 1,
+   "gen_ms": 341.9,
+   "ahead_when_done": 1,
+   "share": 0.11398963730569948,
+   "checker_ok": true,
+   "store_bytes": 174,
+   "voxel_store_bytes": 197,
+   "reload_exact": true
+  },
+  {
+   "k": 2,
+   "gen_ms": 225.2,
+   "ahead_when_done": 2,
+   "share": 0.12407991587802314,
+   "checker_ok": true,
+   "store_bytes": 266,
+   "voxel_store_bytes": 424,
+   "reload_exact": true
+  },
+  {
+   "k": 3,
+   "gen_ms": 127.5,
+   "ahead_when_done": 3,
+   "share": 0.09697933227344992,
+   "checker_ok": true,
+   "store_bytes": 199,
+   "voxel_store_bytes": 247,
+   "reload_exact": true
+  },
+  {
+   "k": 4,
+   "gen_ms": 522.9,
+   "ahead_when_done": 3,
+   "share": 0.17613089509143406,
+   "checker_ok": true,
+   "store_bytes": 312,
+   "voxel_store_bytes": 450,
+   "reload_exact": true
+  },
+  {
+   "k": 5,
+   "gen_ms": 511.7,
+   "ahead_when_done": 3,
+   "share": 0.1902497027348395,
+   "checker_ok": true,
+   "store_bytes": 289,
+   "voxel_store_bytes": 401,
+   "reload_exact": true
+  },
+  {
+   "k": 6,
+   "gen_ms": 506.6,
+   "ahead_when_done": 3,
+   "share": 0.1689497716894977,
+   "checker_ok": true,
+   "store_bytes": 290,
+   "voxel_store_bytes": 450,
+   "reload_exact": true
+  },
+  {
+   "k": 7,
+   "gen_ms": 377.3,
+   "ahead_when_done": 3,
+   "share": 0.1421608448415922,
+   "checker_ok": true,
+   "store_bytes": 318,
+   "voxel_store_bytes": 478,
+   "reload_exact": true
+  },
+  {
+   "k": 8,
+   "gen_ms": 504.0,
+   "ahead_when_done": 3,
+   "share": 0.13054499366286437,
+   "checker_ok": true,
+   "store_bytes": 298,
+   "voxel_store_bytes": 434,
+   "reload_exact": true
+  },
+  {
+   "k": 9,
+   "gen_ms": 463.6,
+   "ahead_when_done": 3,
+   "share": 0.12480376766091052,
+   "checker_ok": true,
+   "store_bytes": 333,
+   "voxel_store_bytes": 518,
+   "reload_exact": true
+  },
+  {
+   "k": 10,
+   "gen_ms": 483.4,
+   "ahead_when_done": 3,
+   "share": 0.09666080843585237,
+   "checker_ok": true,
+   "store_bytes": 292,
+   "voxel_store_bytes": 454,
+   "reload_exact": true
+  },
+  {
+   "k": 11,
+   "gen_ms": 286.3,
+   "ahead_when_done": 3,
+   "share": 0.1279373368146214,
+   "checker_ok": true,
+   "store_bytes": 294,
+   "voxel_store_bytes": 576,
+   "reload_exact": true
+  },
+  {
+   "k": 12,
+   "gen_ms": 516.3,
+   "ahead_when_done": 3,
+   "share": 0.11693171188026193,
+   "checker_ok": true,
+   "store_bytes": 272,
+   "voxel_store_bytes": 431,
+   "reload_exact": true
+  },
+  {
+   "k": 13,
+   "gen_ms": 557.7,
+   "ahead_when_done": 3,
+   "share": 0.150278293135436,
+   "checker_ok": true,
+   "store_bytes": 384,
+   "voxel_store_bytes": 612,
+   "reload_exact": true
+  },
+  {
+   "k": 14,
+   "gen_ms": 604.2,
+   "ahead_when_done": 3,
+   "share": 0.1642156862745098,
+   "checker_ok": true,
+   "store_bytes": 319,
+   "voxel_store_bytes": 426,
+   "reload_exact": true
+  },
+  {
+   "k": 15,
+   "gen_ms": 440.8,
+   "ahead_when_done": 3,
+   "share": 0.1379657603222558,
+   "checker_ok": true,
+   "store_bytes": 298,
+   "voxel_store_bytes": 453,
+   "reload_exact": true
+  },
+  {
+   "k": 16,
+   "gen_ms": 622.8,
+   "ahead_when_done": 3,
+   "share": 0.09806835066864784,
+   "checker_ok": true,
+   "store_bytes": 333,
+   "voxel_store_bytes": 522,
+   "reload_exact": true
+  },
+  {
+   "k": 17,
+   "gen_ms": 516.3,
+   "ahead_when_done": 3,
+   "share": 0.18361836183618363,
+   "checker_ok": true,
+   "store_bytes": 334,
+   "voxel_store_bytes": 465,
+   "reload_exact": true
+  },
+  {
+   "k": 18,
+   "gen_ms": 443.3,
+   "ahead_when_done": 3,
+   "share": 0.131993006993007,
+   "checker_ok": true,
+   "store_bytes": 308,
+   "voxel_store_bytes": 421,
+   "reload_exact": true
+  },
+  {
+   "k": 19,
+   "gen_ms": 389.7,
+   "ahead_when_done": 3,
+   "share": 0.20852534562211983,
+   "checker_ok": true,
+   "store_bytes": 327,
+   "voxel_store_bytes": 440,
+   "reload_exact": true
+  },
+  {
+   "k": 20,
+   "gen_ms": 494.6,
+   "ahead_when_done": 3,
+   "share": 0.13140311804008908,
+   "checker_ok": true,
+   "store_bytes": 251,
+   "voxel_store_bytes": 373,
+   "reload_exact": true
+  },
+  {
+   "k": 21,
+   "gen_ms": 559.0,
+   "ahead_when_done": 3,
+   "share": 0.17493796526054592,
+   "checker_ok": true,
+   "store_bytes": 292,
+   "voxel_store_bytes": 407,
+   "reload_exact": true
+  },
+  {
+   "k": 22,
+   "gen_ms": 503.6,
+   "ahead_when_done": 3,
+   "share": 0.0947075208913649,
+   "checker_ok": true,
+   "store_bytes": 287,
+   "voxel_store_bytes": 507,
+   "reload_exact": true
+  },
+  {
+   "k": 23,
+   "gen_ms": 403.9,
+   "ahead_when_done": 3,
+   "share": 0.15615906886517944,
+   "checker_ok": true,
+   "store_bytes": 299,
+   "voxel_store_bytes": 421,
+   "reload_exact": true
+  },
+  {
+   "k": 24,
+   "gen_ms": 524.8,
+   "ahead_when_done": 3,
+   "share": 0.14211438474870017,
+   "checker_ok": true,
+   "store_bytes": 294,
+   "voxel_store_bytes": 462,
+   "reload_exact": true
+  },
+  {
+   "k": 25,
+   "gen_ms": 523.6,
+   "ahead_when_done": 3,
+   "share": 0.12613430127041741,
+   "checker_ok": true,
+   "store_bytes": 298,
+   "voxel_store_bytes": 434,
+   "reload_exact": true
+  },
+  {
+   "k": 26,
+   "gen_ms": 385.5,
+   "ahead_when_done": 3,
+   "share": 0.12082066869300911,
+   "checker_ok": true,
+   "store_bytes": 313,
+   "voxel_store_bytes": 496,
+   "reload_exact": true
+  },
+  {
+   "k": 27,
+   "gen_ms": 365.8,
+   "ahead_when_done": 3,
+   "share": 0.07006369426751592,
+   "checker_ok": true,
+   "store_bytes": 262,
+   "voxel_store_bytes": 424,
+   "reload_exact": true
+  },
+  {
+   "k": 28,
+   "gen_ms": 405.6,
+   "ahead_when_done": 3,
+   "share": 0.15507411630558723,
+   "checker_ok": true,
+   "store_bytes": 281,
+   "voxel_store_bytes": 355,
+   "reload_exact": true
+  },
+  {
+   "k": 29,
+   "gen_ms": 395.7,
+   "ahead_when_done": 3,
+   "share": 0.12124151309408342,
+   "checker_ok": true,
+   "store_bytes": 253,
+   "voxel_store_bytes": 378,
+   "reload_exact": true
+  },
+  {
+   "k": 30,
+   "gen_ms": 479.8,
+   "ahead_when_done": 3,
+   "share": 0.17750826901874311,
+   "checker_ok": true,
+   "store_bytes": 312,
+   "voxel_store_bytes": 424,
+   "reload_exact": true
+  },
+  {
+   "k": 31,
+   "gen_ms": 358.1,
+   "ahead_when_done": 3,
+   "share": 0.18645833333333334,
+   "checker_ok": true,
+   "store_bytes": 315,
+   "voxel_store_bytes": 399,
+   "reload_exact": true
+  },
+  {
+   "k": 32,
+   "gen_ms": 557.0,
+   "ahead_when_done": 3,
+   "share": 0.17253839205058719,
+   "checker_ok": true,
+   "store_bytes": 367,
+   "voxel_store_bytes": 530,
+   "reload_exact": true
+  },
+  {
+   "k": 33,
+   "gen_ms": 457.7,
+   "ahead_when_done": 3,
+   "share": 0.11412268188302425,
+   "checker_ok": true,
+   "store_bytes": 343,
+   "voxel_store_bytes": 582,
+   "reload_exact": true
+  },
+  {
+   "k": 34,
+   "gen_ms": 364.7,
+   "ahead_when_done": 3,
+   "share": 0.15804327375352775,
+   "checker_ok": true,
+   "store_bytes": 286,
+   "voxel_store_bytes": 425,
+   "reload_exact": true
+  },
+  {
+   "k": 35,
+   "gen_ms": 608.0,
+   "ahead_when_done": 3,
+   "share": 0.18989710009354538,
+   "checker_ok": true,
+   "store_bytes": 367,
+   "voxel_store_bytes": 486,
+   "reload_exact": true
+  },
+  {
+   "k": 36,
+   "gen_ms": 538.8,
+   "ahead_when_done": 3,
+   "share": 0.18911174785100288,
+   "checker_ok": true,
+   "store_bytes": 321,
+   "voxel_store_bytes": 455,
+   "reload_exact": true
+  },
+  {
+   "k": 37,
+   "gen_ms": 563.1,
+   "ahead_when_done": 3,
+   "share": 0.2117163412127441,
+   "checker_ok": true,
+   "store_bytes": 335,
+   "voxel_store_bytes": 519,
+   "reload_exact": true
+  },
+  {
+   "k": 38,
+   "gen_ms": 445.7,
+   "ahead_when_done": 3,
+   "share": 0.18991331757289204,
+   "checker_ok": true,
+   "store_bytes": 345,
+   "voxel_store_bytes": 551,
+   "reload_exact": true
+  },
+  {
+   "k": 39,
+   "gen_ms": 436.7,
+   "ahead_when_done": 3,
+   "share": 0.14473684210526316,
+   "checker_ok": true,
+   "store_bytes": 295,
+   "voxel_store_bytes": 568,
+   "reload_exact": true
+  },
+  {
+   "k": 40,
+   "gen_ms": 702.6,
+   "ahead_when_done": 3,
+   "share": 0.1654611211573237,
+   "checker_ok": true,
+   "store_bytes": 333,
+   "voxel_store_bytes": 477,
+   "reload_exact": true
+  },
+  {
+   "k": 41,
+   "gen_ms": 660.6,
+   "ahead_when_done": 3,
+   "share": 0.10934393638170974,
+   "checker_ok": true,
+   "store_bytes": 264,
+   "voxel_store_bytes": 409,
+   "reload_exact": true
+  },
+  {
+   "k": 42,
+   "gen_ms": 570.0,
+   "ahead_when_done": 3,
+   "share": 0.12770339855818744,
+   "checker_ok": true,
+   "store_bytes": 292,
+   "voxel_store_bytes": 466,
+   "reload_exact": true
+  },
+  {
+   "k": 43,
+   "gen_ms": 327.0,
+   "ahead_when_done": 3,
+   "share": 0.15517241379310345,
+   "checker_ok": true,
+   "store_bytes": 236,
+   "voxel_store_bytes": 330,
+   "reload_exact": true
+  },
+  {
+   "k": 44,
+   "gen_ms": 394.8,
+   "ahead_when_done": 3,
+   "share": 0.10324825986078887,
+   "checker_ok": true,
+   "store_bytes": 244,
+   "voxel_store_bytes": 378,
+   "reload_exact": true
+  },
+  {
+   "k": 45,
+   "gen_ms": 371.7,
+   "ahead_when_done": 3,
+   "share": 0.17801556420233464,
+   "checker_ok": true,
+   "store_bytes": 324,
+   "voxel_store_bytes": 498,
+   "reload_exact": true
+  },
+  {
+   "k": 46,
+   "gen_ms": 494.2,
+   "ahead_when_done": 3,
+   "share": 0.10536218250235184,
+   "checker_ok": true,
+   "store_bytes": 288,
+   "voxel_store_bytes": 397,
+   "reload_exact": true
+  },
+  {
+   "k": 47,
+   "gen_ms": 399.5,
+   "ahead_when_done": 3,
+   "share": 0.1910828025477707,
+   "checker_ok": true,
+   "store_bytes": 229,
+   "voxel_store_bytes": 289,
+   "reload_exact": true
+  },
+  {
+   "k": 48,
+   "gen_ms": 534.7,
+   "ahead_when_done": 3,
+   "share": 0.09515418502202644,
+   "checker_ok": true,
+   "store_bytes": 317,
+   "voxel_store_bytes": 497,
+   "reload_exact": true
+  },
+  {
+   "k": 49,
+   "gen_ms": 608.6,
+   "ahead_when_done": 3,
+   "share": 0.2162809257781325,
+   "checker_ok": true,
+   "store_bytes": 336,
+   "voxel_store_bytes": 529,
+   "reload_exact": true
+  },
+  {
+   "k": 50,
+   "gen_ms": 399.4,
+   "ahead_when_done": 3,
+   "share": 0.1345083487940631,
+   "checker_ok": true,
+   "store_bytes": 303,
+   "voxel_store_bytes": 435,
+   "reload_exact": true
+  },
+  {
+   "k": 51,
+   "gen_ms": 543.3,
+   "ahead_when_done": 3,
+   "share": 0.17405582922824303,
+   "checker_ok": true,
+   "store_bytes": 354,
+   "voxel_store_bytes": 510,
+   "reload_exact": true
+  },
+  {
+   "k": 52,
+   "gen_ms": 373.6,
+   "ahead_when_done": 3,
+   "share": 0.15126050420168066,
+   "checker_ok": true,
+   "store_bytes": 264,
+   "voxel_store_bytes": 406,
+   "reload_exact": true
+  },
+  {
+   "k": 53,
+   "gen_ms": 552.9,
+   "ahead_when_done": 3,
+   "share": 0.08237378210806023,
+   "checker_ok": true,
+   "store_bytes": 322,
+   "voxel_store_bytes": 500,
+   "reload_exact": true
+  },
+  {
+   "k": 54,
+   "gen_ms": 368.5,
+   "ahead_when_done": 3,
+   "share": 0.19323241317898487,
+   "checker_ok": true,
+   "store_bytes": 370,
+   "voxel_store_bytes": 514,
+   "reload_exact": true
+  },
+  {
+   "k": 55,
+   "gen_ms": 417.0,
+   "ahead_when_done": 3,
+   "share": 0.1823956442831216,
+   "checker_ok": true,
+   "store_bytes": 317,
+   "voxel_store_bytes": 469,
+   "reload_exact": true
+  },
+  {
+   "k": 56,
+   "gen_ms": 374.5,
+   "ahead_when_done": 3,
+   "share": 0.10176619007569386,
+   "checker_ok": true,
+   "store_bytes": 279,
+   "voxel_store_bytes": 485,
+   "reload_exact": true
+  },
+  {
+   "k": 57,
+   "gen_ms": 533.2,
+   "ahead_when_done": 3,
+   "share": 0.18005295675198588,
+   "checker_ok": true,
+   "store_bytes": 356,
+   "voxel_store_bytes": 476,
+   "reload_exact": true
+  },
+  {
+   "k": 58,
+   "gen_ms": 508.1,
+   "ahead_when_done": 3,
+   "share": 0.1311881188118812,
+   "checker_ok": true,
+   "store_bytes": 269,
+   "voxel_store_bytes": 428,
+   "reload_exact": true
+  },
+  {
+   "k": 59,
+   "gen_ms": 471.9,
+   "ahead_when_done": 3,
+   "share": 0.14053537284894838,
+   "checker_ok": true,
+   "store_bytes": 316,
+   "voxel_store_bytes": 480,
+   "reload_exact": true
+  },
+  {
+   "k": 60,
+   "gen_ms": 621.9,
+   "ahead_when_done": 3,
+   "share": 0.11699507389162561,
+   "checker_ok": true,
+   "store_bytes": 311,
+   "voxel_store_bytes": 433,
+   "reload_exact": true
+  },
+  {
+   "k": 61,
+   "gen_ms": 483.6,
+   "ahead_when_done": 3,
+   "share": 0.25760286225402507,
+   "checker_ok": true,
+   "store_bytes": 303,
+   "voxel_store_bytes": 344,
+   "reload_exact": true
+  },
+  {
+   "k": 62,
+   "gen_ms": 517.0,
+   "ahead_when_done": 3,
+   "share": 0.11954765751211632,
+   "checker_ok": true,
+   "store_bytes": 313,
+   "voxel_store_bytes": 519,
+   "reload_exact": true
+  },
+  {
+   "k": 63,
+   "gen_ms": 489.6,
+   "ahead_when_done": 3,
+   "share": 0.11832740213523131,
+   "checker_ok": true,
+   "store_bytes": 286,
+   "voxel_store_bytes": 476,
+   "reload_exact": true
+  },
+  {
+   "k": 64,
+   "gen_ms": 453.3,
+   "ahead_when_done": 3,
+   "share": 0.15732217573221757,
+   "checker_ok": true,
+   "store_bytes": 366,
+   "voxel_store_bytes": 478,
+   "reload_exact": true
+  },
+  {
+   "k": 65,
+   "gen_ms": 446.5,
+   "ahead_when_done": 3,
+   "share": 0.07457627118644068,
+   "checker_ok": true,
+   "store_bytes": 218,
+   "voxel_store_bytes": 254,
+   "reload_exact": true
+  },
+  {
+   "k": 66,
+   "gen_ms": 571.9,
+   "ahead_when_done": 3,
+   "share": 0.09349593495934959,
+   "checker_ok": true,
+   "store_bytes": 339,
+   "voxel_store_bytes": 532,
+   "reload_exact": true
+  },
+  {
+   "k": 67,
+   "gen_ms": 443.3,
+   "ahead_when_done": 3,
+   "share": 0.14195083267248215,
+   "checker_ok": true,
+   "store_bytes": 311,
+   "voxel_store_bytes": 537,
+   "reload_exact": true
+  },
+  {
+   "k": 68,
+   "gen_ms": 483.6,
+   "ahead_when_done": 3,
+   "share": 0.17221770917952883,
+   "checker_ok": true,
+   "store_bytes": 339,
+   "voxel_store_bytes": 495,
+   "reload_exact": true
+  },
+  {
+   "k": 69,
+   "gen_ms": 520.6,
+   "ahead_when_done": 3,
+   "share": 0.182078853046595,
+   "checker_ok": true,
+   "store_bytes": 338,
+   "voxel_store_bytes": 625,
+   "reload_exact": true
+  },
+  {
+   "k": 70,
+   "gen_ms": 504.6,
+   "ahead_when_done": 3,
+   "share": 0.10142348754448399,
+   "checker_ok": true,
+   "store_bytes": 284,
+   "voxel_store_bytes": 475,
+   "reload_exact": true
+  },
+  {
+   "k": 71,
+   "gen_ms": 451.1,
+   "ahead_when_done": 3,
+   "share": 0.1176046176046176,
+   "checker_ok": true,
+   "store_bytes": 343,
+   "voxel_store_bytes": 591,
+   "reload_exact": true
+  },
+  {
+   "k": 72,
+   "gen_ms": 403.1,
+   "ahead_when_done": 3,
+   "share": 0.3108108108108108,
+   "checker_ok": true,
+   "store_bytes": 292,
+   "voxel_store_bytes": 340,
+   "reload_exact": true
+  },
+  {
+   "k": 73,
+   "gen_ms": 717.3,
+   "ahead_when_done": 3,
+   "share": 0.17150635208711434,
+   "checker_ok": true,
+   "store_bytes": 336,
+   "voxel_store_bytes": 501,
+   "reload_exact": true
+  },
+  {
+   "k": 74,
+   "gen_ms": 444.2,
+   "ahead_when_done": 3,
+   "share": 0.20137693631669534,
+   "checker_ok": true,
+   "store_bytes": 263,
+   "voxel_store_bytes": 354,
+   "reload_exact": true
+  },
+  {
+   "k": 75,
+   "gen_ms": 576.6,
+   "ahead_when_done": 3,
+   "share": 0.14409534127843987,
+   "checker_ok": true,
+   "store_bytes": 312,
+   "voxel_store_bytes": 434,
+   "reload_exact": true
+  },
+  {
+   "k": 76,
+   "gen_ms": 473.8,
+   "ahead_when_done": 3,
+   "share": 0.11945392491467577,
+   "checker_ok": true,
+   "store_bytes": 324,
+   "voxel_store_bytes": 523,
+   "reload_exact": true
+  },
+  {
+   "k": 77,
+   "gen_ms": 591.6,
+   "ahead_when_done": 3,
+   "share": 0.27245508982035926,
+   "checker_ok": true,
+   "store_bytes": 346,
+   "voxel_store_bytes": 481,
+   "reload_exact": true
+  },
+  {
+   "k": 78,
+   "gen_ms": 459.6,
+   "ahead_when_done": 3,
+   "share": 0.1442652329749104,
+   "checker_ok": true,
+   "store_bytes": 289,
+   "voxel_store_bytes": 460,
+   "reload_exact": true
+  },
+  {
+   "k": 79,
+   "gen_ms": 406.0,
+   "ahead_when_done": 3,
+   "share": 0.08280254777070063,
+   "checker_ok": true,
+   "store_bytes": 304,
+   "voxel_store_bytes": 471,
+   "reload_exact": true
+  },
+  {
+   "k": 80,
+   "gen_ms": 509.2,
+   "ahead_when_done": 3,
+   "share": 0.1274426508071368,
+   "checker_ok": true,
+   "store_bytes": 323,
+   "voxel_store_bytes": 520,
+   "reload_exact": true
+  },
+  {
+   "k": 81,
+   "gen_ms": 477.1,
+   "ahead_when_done": 3,
+   "share": 0.16018099547511314,
+   "checker_ok": true,
+   "store_bytes": 304,
+   "voxel_store_bytes": 512,
+   "reload_exact": true
+  },
+  {
+   "k": 82,
+   "gen_ms": 606.7,
+   "ahead_when_done": 3,
+   "share": 0.11981132075471698,
+   "checker_ok": true,
+   "store_bytes": 315,
+   "voxel_store_bytes": 473,
+   "reload_exact": true
+  },
+  {
+   "k": 83,
+   "gen_ms": 461.1,
+   "ahead_when_done": 3,
+   "share": 0.14703493095044678,
+   "checker_ok": true,
+   "store_bytes": 308,
+   "voxel_store_bytes": 465,
+   "reload_exact": true
+  },
+  {
+   "k": 84,
+   "gen_ms": 484.9,
+   "ahead_when_done": 3,
+   "share": 0.13814274750575595,
+   "checker_ok": true,
+   "store_bytes": 333,
+   "voxel_store_bytes": 525,
+   "reload_exact": true
+  },
+  {
+   "k": 85,
+   "gen_ms": 525.6,
+   "ahead_when_done": 3,
+   "share": 0.10752688172043011,
+   "checker_ok": true,
+   "store_bytes": 338,
+   "voxel_store_bytes": 525,
+   "reload_exact": true
+  },
+  {
+   "k": 86,
+   "gen_ms": 540.3,
+   "ahead_when_done": 3,
+   "share": 0.14321192052980133,
+   "checker_ok": true,
+   "store_bytes": 331,
+   "voxel_store_bytes": 524,
+   "reload_exact": true
+  },
+  {
+   "k": 87,
+   "gen_ms": 721.2,
+   "ahead_when_done": 3,
+   "share": 0.12181069958847737,
+   "checker_ok": true,
+   "store_bytes": 345,
+   "voxel_store_bytes": 542,
+   "reload_exact": true
+  },
+  {
+   "k": 88,
+   "gen_ms": 399.7,
+   "ahead_when_done": 3,
+   "share": 0.16014669926650366,
+   "checker_ok": true,
+   "store_bytes": 278,
+   "voxel_store_bytes": 354,
+   "reload_exact": true
+  },
+  {
+   "k": 89,
+   "gen_ms": 425.3,
+   "ahead_when_done": 3,
+   "share": 0.10752688172043011,
+   "checker_ok": true,
+   "store_bytes": 321,
+   "voxel_store_bytes": 481,
+   "reload_exact": true
+  },
+  {
+   "k": 90,
+   "gen_ms": 381.1,
+   "ahead_when_done": 3,
+   "share": 0.08039068369646882,
+   "checker_ok": true,
+   "store_bytes": 296,
+   "voxel_store_bytes": 508,
+   "reload_exact": true
+  },
+  {
+   "k": 91,
+   "gen_ms": 420.8,
+   "ahead_when_done": 3,
+   "share": 0.17923497267759564,
+   "checker_ok": true,
+   "store_bytes": 310,
+   "voxel_store_bytes": 430,
+   "reload_exact": true
+  },
+  {
+   "k": 92,
+   "gen_ms": 340.7,
+   "ahead_when_done": 3,
+   "share": 0.11583421891604676,
+   "checker_ok": true,
+   "store_bytes": 267,
+   "voxel_store_bytes": 400,
+   "reload_exact": true
+  },
+  {
+   "k": 93,
+   "gen_ms": 440.2,
+   "ahead_when_done": 3,
+   "share": 0.11328125,
+   "checker_ok": true,
+   "store_bytes": 300,
+   "voxel_store_bytes": 423,
+   "reload_exact": true
+  },
+  {
+   "k": 94,
+   "gen_ms": 465.2,
+   "ahead_when_done": 3,
+   "share": 0.09745293466223699,
+   "checker_ok": true,
+   "store_bytes": 270,
+   "voxel_store_bytes": 382,
+   "reload_exact": true
+  },
+  {
+   "k": 95,
+   "gen_ms": 412.8,
+   "ahead_when_done": 3,
+   "share": 0.18899733806566105,
+   "checker_ok": true,
+   "store_bytes": 345,
+   "voxel_store_bytes": 491,
+   "reload_exact": true
+  },
+  {
+   "k": 96,
+   "gen_ms": 656.2,
+   "ahead_when_done": 3,
+   "share": 0.14625092798812175,
+   "checker_ok": true,
+   "store_bytes": 367,
+   "voxel_store_bytes": 563,
+   "reload_exact": true
+  },
+  {
+   "k": 97,
+   "gen_ms": 400.1,
+   "ahead_when_done": 3,
+   "share": 0.13478260869565217,
+   "checker_ok": true,
+   "store_bytes": 275,
+   "voxel_store_bytes": 434,
+   "reload_exact": true
+  },
+  {
+   "k": 98,
+   "gen_ms": 434.6,
+   "ahead_when_done": 3,
+   "share": 0.13005272407732865,
+   "checker_ok": true,
+   "store_bytes": 266,
+   "voxel_store_bytes": 329,
+   "reload_exact": true
+  },
+  {
+   "k": 99,
+   "gen_ms": 562.8,
+   "ahead_when_done": 3,
+   "share": 0.17061973986228002,
+   "checker_ok": true,
+   "store_bytes": 364,
+   "voxel_store_bytes": 514,
+   "reload_exact": true
+  },
+  {
+   "k": 100,
+   "gen_ms": 438.7,
+   "ahead_when_done": 3,
+   "share": 0.11153119092627599,
+   "checker_ok": true,
+   "store_bytes": 234,
+   "voxel_store_bytes": 273,
+   "reload_exact": true
+  },
+  {
+   "k": 101,
+   "gen_ms": 504.3,
+   "ahead_when_done": 3,
+   "share": 0.1608832807570978,
+   "checker_ok": true,
+   "store_bytes": 324,
+   "voxel_store_bytes": 453,
+   "reload_exact": true
+  },
+  {
+   "k": 102,
+   "gen_ms": 542.7,
+   "ahead_when_done": 3,
+   "share": 0.29301868239921336,
+   "checker_ok": true,
+   "store_bytes": 390,
+   "voxel_store_bytes": 492,
+   "reload_exact": true
+  },
+  {
+   "k": 103,
+   "gen_ms": 422.8,
+   "ahead_when_done": 3,
+   "share": 0.13917525773195877,
+   "checker_ok": true,
+   "store_bytes": 238,
+   "voxel_store_bytes": 341,
+   "reload_exact": true
+  },
+  {
+   "k": 104,
+   "gen_ms": 417.8,
+   "ahead_when_done": 3,
+   "share": 0.1598326359832636,
+   "checker_ok": true,
+   "store_bytes": 316,
+   "voxel_store_bytes": 477,
+   "reload_exact": true
+  },
+  {
+   "k": 105,
+   "gen_ms": 450.5,
+   "ahead_when_done": 3,
+   "share": 0.08951798010711554,
+   "checker_ok": true,
+   "store_bytes": 319,
+   "voxel_store_bytes": 541,
+   "reload_exact": true
+  },
+  {
+   "k": 106,
+   "gen_ms": 440.2,
+   "ahead_when_done": 3,
+   "share": 0.16716867469879518,
+   "checker_ok": true,
+   "store_bytes": 321,
+   "voxel_store_bytes": 535,
+   "reload_exact": true
+  },
+  {
+   "k": 107,
+   "gen_ms": 541.3,
+   "ahead_when_done": 3,
+   "share": 0.11485642946317104,
+   "checker_ok": true,
+   "store_bytes": 301,
+   "voxel_store_bytes": 388,
+   "reload_exact": true
+  },
+  {
+   "k": 108,
+   "gen_ms": 343.0,
+   "ahead_when_done": 3,
+   "share": 0.18430034129692832,
+   "checker_ok": true,
+   "store_bytes": 261,
+   "voxel_store_bytes": 365,
+   "reload_exact": true
+  },
+  {
+   "k": 109,
+   "gen_ms": 396.8,
+   "ahead_when_done": 3,
+   "share": 0.11909871244635194,
+   "checker_ok": true,
+   "store_bytes": 308,
+   "voxel_store_bytes": 453,
+   "reload_exact": true
+  },
+  {
+   "k": 110,
+   "gen_ms": 545.0,
+   "ahead_when_done": 3,
+   "share": 0.15548539857932123,
+   "checker_ok": true,
+   "store_bytes": 382,
+   "voxel_store_bytes": 543,
+   "reload_exact": true
+  },
+  {
+   "k": 111,
+   "gen_ms": 476.2,
+   "ahead_when_done": 3,
+   "share": 0.17150063051702397,
+   "checker_ok": true,
+   "store_bytes": 316,
+   "voxel_store_bytes": 374,
+   "reload_exact": true
+  },
+  {
+   "k": 112,
+   "gen_ms": 438.8,
+   "ahead_when_done": 3,
+   "share": 0.2289048473967684,
+   "checker_ok": true,
+   "store_bytes": 288,
+   "voxel_store_bytes": 470,
+   "reload_exact": true
+  },
+  {
+   "k": 113,
+   "gen_ms": 450.3,
+   "ahead_when_done": 3,
+   "share": 0.2,
+   "checker_ok": true,
+   "store_bytes": 363,
+   "voxel_store_bytes": 491,
+   "reload_exact": true
+  },
+  {
+   "k": 114,
+   "gen_ms": 424.7,
+   "ahead_when_done": 3,
+   "share": 0.1746031746031746,
+   "checker_ok": true,
+   "store_bytes": 255,
+   "voxel_store_bytes": 374,
+   "reload_exact": true
+  },
+  {
+   "k": 115,
+   "gen_ms": 358.2,
+   "ahead_when_done": 3,
+   "share": 0.06724949562878278,
+   "checker_ok": true,
+   "store_bytes": 261,
+   "voxel_store_bytes": 493,
+   "reload_exact": true
+  },
+  {
+   "k": 116,
+   "gen_ms": 429.5,
+   "ahead_when_done": 3,
+   "share": 0.1476826394344069,
+   "checker_ok": true,
+   "store_bytes": 319,
+   "voxel_store_bytes": 542,
+   "reload_exact": true
+  },
+  {
+   "k": 117,
+   "gen_ms": 352.9,
+   "ahead_when_done": 3,
+   "share": 0.0851063829787234,
+   "checker_ok": true,
+   "store_bytes": 231,
+   "voxel_store_bytes": 314,
+   "reload_exact": true
+  },
+  {
+   "k": 118,
+   "gen_ms": 495.3,
+   "ahead_when_done": 3,
+   "share": 0.17889587700908455,
+   "checker_ok": true,
+   "store_bytes": 386,
+   "voxel_store_bytes": 605,
+   "reload_exact": true
+  },
+  {
+   "k": 119,
+   "gen_ms": 357.0,
+   "ahead_when_done": 3,
+   "share": 0.13358419567262464,
+   "checker_ok": true,
+   "store_bytes": 296,
+   "voxel_store_bytes": 449,
+   "reload_exact": true
+  },
+  {
+   "k": 120,
+   "gen_ms": 639.7,
+   "ahead_when_done": 3,
+   "share": 0.20287539936102236,
+   "checker_ok": true,
+   "store_bytes": 371,
+   "voxel_store_bytes": 537,
+   "reload_exact": true
+  },
+  {
+   "k": 121,
+   "gen_ms": 516.4,
+   "ahead_when_done": 3,
+   "share": 0.14227226202661208,
+   "checker_ok": true,
+   "store_bytes": 323,
+   "voxel_store_bytes": 512,
+   "reload_exact": true
+  },
+  {
+   "k": 122,
+   "gen_ms": 555.8,
+   "ahead_when_done": 3,
+   "share": 0.1306005719733079,
+   "checker_ok": true,
+   "store_bytes": 298,
+   "voxel_store_bytes": 437,
+   "reload_exact": true
+  },
+  {
+   "k": 123,
+   "gen_ms": 395.7,
+   "ahead_when_done": 3,
+   "share": 0.18694362017804153,
+   "checker_ok": true,
+   "store_bytes": 248,
+   "voxel_store_bytes": 343,
+   "reload_exact": true
+  },
+  {
+   "k": 124,
+   "gen_ms": 501.5,
+   "ahead_when_done": 3,
+   "share": 0.14914163090128754,
+   "checker_ok": true,
+   "store_bytes": 290,
+   "voxel_store_bytes": 438,
+   "reload_exact": true
+  },
+  {
+   "k": 125,
+   "gen_ms": 580.2,
+   "ahead_when_done": 3,
+   "share": 0.1600633914421553,
+   "checker_ok": true,
+   "store_bytes": 283,
+   "voxel_store_bytes": 396,
+   "reload_exact": true
+  },
+  {
+   "k": 126,
+   "gen_ms": 594.5,
+   "ahead_when_done": 3,
+   "share": 0.1628498727735369,
+   "checker_ok": true,
+   "store_bytes": 321,
+   "voxel_store_bytes": 448,
+   "reload_exact": true
+  },
+  {
+   "k": 127,
+   "gen_ms": 668.7,
+   "ahead_when_done": 3,
+   "share": 0.13386524822695037,
+   "checker_ok": true,
+   "store_bytes": 325,
+   "voxel_store_bytes": 508,
+   "reload_exact": true
+  },
+  {
+   "k": 128,
+   "gen_ms": 624.3,
+   "ahead_when_done": 3,
+   "share": 0.12811059907834102,
+   "checker_ok": true,
+   "store_bytes": 328,
+   "voxel_store_bytes": 471,
+   "reload_exact": true
+  },
+  {
+   "k": 129,
+   "gen_ms": 468.5,
+   "ahead_when_done": 3,
+   "share": 0.08305274971941638,
+   "checker_ok": true,
+   "store_bytes": 285,
+   "voxel_store_bytes": 392,
+   "reload_exact": true
+  },
+  {
+   "k": 130,
+   "gen_ms": 544.4,
+   "ahead_when_done": 3,
+   "share": 0.16776007497656983,
+   "checker_ok": true,
+   "store_bytes": 364,
+   "voxel_store_bytes": 526,
+   "reload_exact": true
+  },
+  {
+   "k": 131,
+   "gen_ms": 432.2,
+   "ahead_when_done": 3,
+   "share": 0.1714614499424626,
+   "checker_ok": true,
+   "store_bytes": 279,
+   "voxel_store_bytes": 407,
+   "reload_exact": true
+  },
+  {
+   "k": 132,
+   "gen_ms": 336.2,
+   "ahead_when_done": 3,
+   "share": 0.16051660516605165,
+   "checker_ok": true,
+   "store_bytes": 322,
+   "voxel_store_bytes": 463,
+   "reload_exact": true
+  },
+  {
+   "k": 133,
+   "gen_ms": 392.6,
+   "ahead_when_done": 3,
+   "share": 0.10597014925373134,
+   "checker_ok": true,
+   "store_bytes": 236,
+   "voxel_store_bytes": 288,
+   "reload_exact": true
+  },
+  {
+   "k": 134,
+   "gen_ms": 326.6,
+   "ahead_when_done": 3,
+   "share": 0.12837837837837837,
+   "checker_ok": true,
+   "store_bytes": 256,
+   "voxel_store_bytes": 381,
+   "reload_exact": true
+  },
+  {
+   "k": 135,
+   "gen_ms": 450.2,
+   "ahead_when_done": 3,
+   "share": 0.12067510548523207,
+   "checker_ok": true,
+   "store_bytes": 336,
+   "voxel_store_bytes": 518,
+   "reload_exact": true
+  },
+  {
+   "k": 136,
+   "gen_ms": 617.5,
+   "ahead_when_done": 3,
+   "share": 0.11173184357541899,
+   "checker_ok": true,
+   "store_bytes": 333,
+   "voxel_store_bytes": 512,
+   "reload_exact": true
+  }
+ ],
+ "run_id": "20261129-163100",
+ "git": "ffc650d-dirty",
+ "wall_s": 1989.4628915786743,
+ "torch": "2.5.1+cu121",
+ "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU"
+}

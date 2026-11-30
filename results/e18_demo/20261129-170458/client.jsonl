@@ -1,0 +1,80 @@
+{"t": 1795952109067, "chunk": 0, "auto": false, "fps": [], "lat": [], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1024, 768]}
+{"t": 1795952119066, "chunk": 0, "auto": false, "fps": [], "lat": [{"k": 0, "ms": 16386, "gen_ms": 2323.6, "from_disk": false, "disk_ms": null}], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1024, 768]}
+{"t": 1795952129059, "chunk": 0, "auto": false, "fps": [], "lat": [], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1024, 768]}
+{"t": 1795952129828, "chunk": 0, "auto": true, "fps": [166, 154, 165, 165, 164, 165, 165, 165, 165], "lat": [{"k": 0, "ms": 20, "gen_ms": 2323.6, "from_disk": false, "disk_ms": null}, {"k": 1, "ms": 45, "gen_ms": 131.6, "from_disk": false, "disk_ms": null}, {"k": 2, "ms": 64, "gen_ms": 171.3, "from_disk": false, "disk_ms": null}, {"k": 3, "ms": 72, "gen_ms": 116, "from_disk": false, "disk_ms": null}], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1920, 1080]}
+{"t": 1795952139061, "chunk": 0, "auto": false, "fps": [], "lat": [], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1024, 768]}
+{"t": 1795952139827, "chunk": 1, "auto": true, "fps": [165, 165, 162, 162, 165, 163, 165, 165, 165, 165], "lat": [{"k": 4, "ms": 629, "gen_ms": 598.6, "from_disk": false, "disk_ms": null}], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1920, 1080]}
+{"t": 1795952149056, "chunk": 0, "auto": false, "fps": [], "lat": [], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1024, 768]}
+{"t": 1795952149828, "chunk": 2, "auto": true, "fps": [164, 165, 165, 165, 165, 165, 165, 165, 165, 165], "lat": [{"k": 5, "ms": 665, "gen_ms": 638, "from_disk": false, "disk_ms": null}], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1920, 1080]}
+{"t": 1795952159068, "chunk": 0, "auto": false, "fps": [], "lat": [], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1024, 768]}
+{"t": 1795952159831, "chunk": 3, "auto": true, "fps": [164, 165, 165, 165, 165, 165, 165, 165, 165, 165], "lat": [{"k": 6, "ms": 444, "gen_ms": 422.7, "from_disk": false, "disk_ms": null}], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1920, 1080]}
+{"t": 1795952169054, "chunk": 0, "auto": false, "fps": [], "lat": [], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1024, 768]}
+{"t": 1795952169831, "chunk": 4, "auto": true, "fps": [165, 165, 164, 165, 165, 165, 165, 165, 165, 165], "lat": [{"k": 7, "ms": 498, "gen_ms": 476.9, "from_disk": false, "disk_ms": null}], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1920, 1080]}
+{"t": 1795952179055, "chunk": 0, "auto": false, "fps": [], "lat": [], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1024, 768]}
+{"t": 1795952179830, "chunk": 5, "auto": true, "fps": [165, 165, 165, 165, 165, 163, 165, 165, 165, 165], "lat": [{"k": 8, "ms": 474, "gen_ms": 450.2, "from_disk": false, "disk_ms": null}], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1920, 1080]}
+{"t": 1795952189057, "chunk": 0, "auto": false, "fps": [], "lat": [], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1024, 768]}
+{"t": 1795952189831, "chunk": 5, "auto": true, "fps": [165, 165, 165, 165, 165, 165, 165, 165, 165, 165], "lat": [], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1920, 1080]}
+{"t": 1795952199061, "chunk": 0, "auto": false, "fps": [], "lat": [], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1024, 768]}
+{"t": 1795952199826, "chunk": 6, "auto": true, "fps": [165, 165, 165, 165, 165, 165, 165, 165, 165, 165], "lat": [{"k": 9, "ms": 607, "gen_ms": 581.8, "from_disk": false, "disk_ms": null}], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1920, 1080]}
+{"t": 1795952209064, "chunk": 0, "auto": false, "fps": [], "lat": [], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1024, 768]}
+{"t": 1795952209826, "chunk": 5, "auto": true, "fps": [165, 160, 165, 165, 165, 165, 165, 165, 165, 165], "lat": [], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1920, 1080]}
+{"t": 1795952219060, "chunk": 0, "auto": false, "fps": [], "lat": [], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1024, 768]}
+{"t": 1795952219831, "chunk": 5, "auto": true, "fps": [165, 165, 165, 165, 165, 165, 165, 165, 165, 165], "lat": [], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1920, 1080]}
+{"t": 1795952229067, "chunk": 0, "auto": false, "fps": [], "lat": [], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1024, 768]}
+{"t": 1795952229831, "chunk": 4, "auto": true, "fps": [164, 165, 165, 165, 165, 165, 165, 165, 165, 165], "lat": [{"k": 1, "ms": 89, "gen_ms": 131.6, "from_disk": true, "disk_ms": 18.821300007402897}], "disk": 1, "stalls": 0, "stall_ms": 0, "canvas": [1920, 1080]}
+{"t": 1795952239054, "chunk": 0, "auto": false, "fps": [], "lat": [], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1024, 768]}
+{"t": 1795952239828, "chunk": 3, "auto": true, "fps": [165, 165, 165, 165, 165, 165, 165, 165, 165, 165], "lat": [{"k": 0, "ms": 81, "gen_ms": 2323.6, "from_disk": true, "disk_ms": 17.40729997982271}], "disk": 2, "stalls": 0, "stall_ms": 0, "canvas": [1920, 1080]}
+{"t": 1795952249062, "chunk": 0, "auto": false, "fps": [], "lat": [], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1024, 768]}
+{"t": 1795952249827, "chunk": 3, "auto": true, "fps": [162, 165, 165, 165, 165, 165, 165, 165, 165, 165], "lat": [], "disk": 2, "stalls": 0, "stall_ms": 0, "canvas": [1920, 1080]}
+{"t": 1795952259057, "chunk": 0, "auto": false, "fps": [], "lat": [], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1024, 768]}
+{"t": 1795952259827, "chunk": 2, "auto": true, "fps": [165, 165, 165, 165, 165, 163, 165, 165, 165, 164], "lat": [], "disk": 2, "stalls": 0, "stall_ms": 0, "canvas": [1920, 1080]}
+{"t": 1795952269062, "chunk": 0, "auto": false, "fps": [], "lat": [], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1024, 768]}
+{"t": 1795952269827, "chunk": 1, "auto": true, "fps": [165, 165, 165, 165, 165, 165, 165, 165, 165, 165], "lat": [], "disk": 2, "stalls": 0, "stall_ms": 0, "canvas": [1920, 1080]}
+{"t": 1795952279149, "chunk": 0, "auto": false, "fps": [], "lat": [], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1024, 768]}
+{"t": 1795952279826, "chunk": 2, "auto": true, "fps": [165, 165, 165, 165, 165, 165, 165, 165, 165, 165], "lat": [], "disk": 2, "stalls": 0, "stall_ms": 0, "canvas": [1920, 1080]}
+{"t": 1795952289152, "chunk": 0, "auto": false, "fps": [], "lat": [], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1024, 768]}
+{"t": 1795952289828, "chunk": 3, "auto": true, "fps": [165, 162, 165, 165, 165, 165, 165, 165, 165, 165], "lat": [{"k": 6, "ms": 13, "gen_ms": 422.7, "from_disk": false, "disk_ms": null}], "disk": 2, "stalls": 0, "stall_ms": 0, "canvas": [1920, 1080]}
+{"t": 1795952299151, "chunk": 0, "auto": false, "fps": [], "lat": [], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1024, 768]}
+{"t": 1795952299826, "chunk": 4, "auto": true, "fps": [165, 165, 165, 165, 165, 165, 165, 165, 165, 164], "lat": [{"k": 7, "ms": 12, "gen_ms": 476.9, "from_disk": false, "disk_ms": null}], "disk": 2, "stalls": 0, "stall_ms": 0, "canvas": [1920, 1080]}
+{"t": 1795952309158, "chunk": 0, "auto": false, "fps": [], "lat": [], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1024, 768]}
+{"t": 1795952309827, "chunk": 4, "auto": true, "fps": [165, 165, 165, 165, 165, 165, 165, 165, 165, 165], "lat": [], "disk": 2, "stalls": 0, "stall_ms": 0, "canvas": [1920, 1080]}
+{"t": 1795952319147, "chunk": 0, "auto": false, "fps": [], "lat": [], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1024, 768]}
+{"t": 1795952319827, "chunk": 5, "auto": true, "fps": [165, 165, 165, 165, 165, 165, 165, 165, 165, 165], "lat": [{"k": 8, "ms": 11, "gen_ms": 450.2, "from_disk": false, "disk_ms": null}], "disk": 2, "stalls": 0, "stall_ms": 0, "canvas": [1920, 1080]}
+{"t": 1795952329154, "chunk": 0, "auto": false, "fps": [], "lat": [], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1024, 768]}
+{"t": 1795952329828, "chunk": 6, "auto": true, "fps": [165, 165, 165, 165, 165, 165, 165, 165, 165, 165], "lat": [{"k": 9, "ms": 11, "gen_ms": 581.8, "from_disk": false, "disk_ms": null}], "disk": 2, "stalls": 0, "stall_ms": 0, "canvas": [1920, 1080]}
+{"t": 1795952339154, "chunk": 0, "auto": false, "fps": [], "lat": [], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1024, 768]}
+{"t": 1795952339829, "chunk": 7, "auto": true, "fps": [165, 165, 165, 165, 165, 165, 165, 165, 165, 165], "lat": [{"k": 10, "ms": 417, "gen_ms": 397.9, "from_disk": false, "disk_ms": null}], "disk": 2, "stalls": 0, "stall_ms": 0, "canvas": [1920, 1080]}
+{"t": 1795952349148, "chunk": 0, "auto": false, "fps": [], "lat": [], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1024, 768]}
+{"t": 1795952349828, "chunk": 7, "auto": true, "fps": [165, 165, 165, 165, 165, 165, 165, 165, 165], "lat": [], "disk": 2, "stalls": 0, "stall_ms": 0, "canvas": [1920, 1080]}
+{"t": 1795952359146, "chunk": 0, "auto": false, "fps": [], "lat": [], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1024, 768]}
+{"t": 1795952359829, "chunk": 8, "auto": true, "fps": [165, 165, 165, 165, 165, 165, 165, 165, 165, 165], "lat": [{"k": 11, "ms": 482, "gen_ms": 461.2, "from_disk": false, "disk_ms": null}], "disk": 2, "stalls": 0, "stall_ms": 0, "canvas": [1920, 1080]}
+{"t": 1795952369160, "chunk": 0, "auto": false, "fps": [], "lat": [], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1024, 768]}
+{"t": 1795952369829, "chunk": 9, "auto": true, "fps": [164, 165, 165, 165, 165, 165, 165, 165, 165, 165], "lat": [{"k": 12, "ms": 490, "gen_ms": 461.4, "from_disk": false, "disk_ms": null}], "disk": 2, "stalls": 0, "stall_ms": 0, "canvas": [1920, 1080]}
+{"t": 1795952379148, "chunk": 0, "auto": false, "fps": [], "lat": [], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1024, 768]}
+{"t": 1795952379829, "chunk": 10, "auto": true, "fps": [165, 165, 165, 165, 165, 165, 165, 165, 165, 165], "lat": [{"k": 13, "ms": 513, "gen_ms": 492.2, "from_disk": false, "disk_ms": null}], "disk": 2, "stalls": 0, "stall_ms": 0, "canvas": [1920, 1080]}
+{"t": 1795952389146, "chunk": 0, "auto": false, "fps": [], "lat": [], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1024, 768]}
+{"t": 1795952389829, "chunk": 11, "auto": true, "fps": [165, 165, 165, 165, 165, 165, 165, 165, 165, 165], "lat": [{"k": 14, "ms": 549, "gen_ms": 531.7, "from_disk": false, "disk_ms": null}], "disk": 2, "stalls": 0, "stall_ms": 0, "canvas": [1920, 1080]}
+{"t": 1795952399154, "chunk": 0, "auto": false, "fps": [], "lat": [], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1024, 768]}
+{"t": 1795952399829, "chunk": 11, "auto": true, "fps": [165, 165, 165, 165, 165, 165, 165, 165, 165, 165], "lat": [], "disk": 2, "stalls": 0, "stall_ms": 0, "canvas": [1920, 1080]}
+{"t": 1795952409153, "chunk": 0, "auto": false, "fps": [], "lat": [], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1024, 768]}
+{"t": 1795952409830, "chunk": 12, "auto": true, "fps": [165, 165, 165, 165, 165, 165, 165, 165, 165, 165], "lat": [{"k": 15, "ms": 405, "gen_ms": 387, "from_disk": false, "disk_ms": null}], "disk": 2, "stalls": 0, "stall_ms": 0, "canvas": [1920, 1080]}
+{"t": 1795952419159, "chunk": 0, "auto": false, "fps": [], "lat": [], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1024, 768]}
+{"t": 1795952419831, "chunk": 13, "auto": true, "fps": [165, 165, 165, 165, 165, 165, 165, 165, 165, 165], "lat": [{"k": 16, "ms": 587, "gen_ms": 567.4, "from_disk": false, "disk_ms": null}], "disk": 2, "stalls": 0, "stall_ms": 0, "canvas": [1920, 1080]}
+{"t": 1795952429150, "chunk": 0, "auto": false, "fps": [], "lat": [], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1024, 768]}
+{"t": 1795952429830, "chunk": 13, "auto": true, "fps": [164, 165, 165, 165, 165, 165, 165, 165, 165, 165], "lat": [], "disk": 2, "stalls": 0, "stall_ms": 0, "canvas": [1920, 1080]}
+{"t": 1795952439154, "chunk": 0, "auto": false, "fps": [], "lat": [], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1024, 768]}
+{"t": 1795952439831, "chunk": 13, "auto": true, "fps": [165, 165, 165, 165, 165, 165, 165, 165, 165, 165], "lat": [], "disk": 2, "stalls": 0, "stall_ms": 0, "canvas": [1920, 1080]}
+{"t": 1795952449147, "chunk": 0, "auto": false, "fps": [], "lat": [], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1024, 768]}
+{"t": 1795952449831, "chunk": 14, "auto": true, "fps": [165, 165, 165, 165, 165, 165, 165, 165, 165, 165], "lat": [{"k": 17, "ms": 504, "gen_ms": 483.8, "from_disk": false, "disk_ms": null}], "disk": 2, "stalls": 0, "stall_ms": 0, "canvas": [1920, 1080]}
+{"t": 1795952459145, "chunk": 0, "auto": false, "fps": [], "lat": [], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1024, 768]}
+{"t": 1795952469157, "chunk": 0, "auto": false, "fps": [], "lat": [], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1024, 768]}
+{"t": 1795952479157, "chunk": 0, "auto": false, "fps": [], "lat": [], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1024, 768]}
+{"t": 1795952489165, "chunk": 0, "auto": false, "fps": [], "lat": [], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1024, 768]}
+{"t": 1795952499153, "chunk": 0, "auto": false, "fps": [], "lat": [], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1024, 768]}
+{"t": 1795952509150, "chunk": 0, "auto": false, "fps": [], "lat": [], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1024, 768]}
+{"t": 1795952519155, "chunk": 0, "auto": false, "fps": [], "lat": [], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1024, 768]}
+{"t": 1795952529153, "chunk": 0, "auto": false, "fps": [], "lat": [], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1024, 768]}
+{"t": 1795952539157, "chunk": 0, "auto": false, "fps": [], "lat": [], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1024, 768]}
+{"t": 1795952549147, "chunk": 0, "auto": false, "fps": [], "lat": [], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1024, 768]}
+{"t": 1795952559153, "chunk": 0, "auto": false, "fps": [], "lat": [], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1024, 768]}
+{"t": 1795952569152, "chunk": 0, "auto": false, "fps": [], "lat": [], "disk": 0, "stalls": 0, "stall_ms": 0, "canvas": [1024, 768]}
