@@ -4,7 +4,7 @@ python -u e3_v2.py ../configs/e3_v2.yaml"""
 import sys, os, json, time
 import numpy as np, torch, yaml
 from common import Run, ROOT
-from ugen.qtt import TTBasis
+from ugen.qtt import TTBasis, PCABasis
 from ugen.tokens import Quantizer
 from ugen.tokens_v2 import SeqV2
 from ugen.model import LevelTransformer, SIZES
@@ -23,13 +23,16 @@ from scipy.stats import wilcoxon
 S6 = ndimage.generate_binary_structure(3, 1)
 
 cfg = yaml.safe_load(open(sys.argv[1])); run = Run(cfg["exp"], cfg); dev = "cuda"; D = 32
-ld = lambda s: np.load(os.path.join(ROOT, "data", f"v2_{s}.npz"), allow_pickle=True)
+DATA = cfg.get("data", "v2")                         # E16: environment data (data/<env>_train.npz), its own TT basis
+ld = lambda s: dict(np.load(os.path.join(ROOT, "data", f"{DATA}_{s}.npz"), allow_pickle=True))
 tr, te = ld("train"), ld("test")
 Gtr, Otr, Wtr = tr["G"], tr["OBJ"], tr["WALK"]; Gte, Ste, Ote = te["G"], te["S"], te["OBJ"]
 run.log("v2 data", len(Gtr), len(Gte))
 
-bfile = os.path.join(ROOT, "data", f"basis_v2_R{cfg['R']}_M{cfg['Mb']}.pt")
-if os.path.exists(bfile): basis = TTBasis.load(bfile)
+bfile = os.path.join(ROOT, "data", f"basis_{DATA}_R{cfg['R']}_M{cfg['Mb']}.pt")
+PCA = cfg.get("tokenizer") == "pca"                  # task 1: the version without TT (dense PCA columns, E5 B4)
+if PCA: basis = PCABasis(torch.load(os.path.join(ROOT, cfg["pca_basis"])).to(dev), D); tt = TTBasis.load(bfile)
+elif os.path.exists(bfile): basis = TTBasis.load(bfile)
 else:
     R = cfg["R"]; t0 = time.time()
     basis = TTBasis.fit(lambda: [Gtr[i:i + 500] for i in range(0, len(Gtr), 500)], D, [8, min(64, R), min(512, R), R, R, cfg["Mb"]])
@@ -63,7 +66,10 @@ Q = None
 run.log(f"sequences: {len(rows)} of {len(Gtr)} (NW={cfg['NW']}), length {fmt.L}")
 data = torch.tensor(np.array(rows), device=dev); data = torch.cat([torch.full((len(data), 1), fmt.BOS, device=dev), data], 1)
 ntr = int(0.95 * len(data)); train_routes = {tuple(r[3:3 + 3 * cfg["NW"]]) for r in data[:ntr].tolist()}
-Qnull = torch.tensor(Qk[:2000], device=dev)
+nbasis, nqz, Qnull = basis, qz, torch.tensor(Qk[:2000], device=dev)
+if PCA:                                              # the null stays random real TT detail (all 512 tokens), as for the TT model
+    Ct = tt.encode(Gtr)[keep][:, :512]; nqz = Quantizer(Ct, 512); nbasis = tt; Qnull = torch.tensor(nqz.q(Ct)[:2000], device=dev)
+run.metrics["basis_numbers"] = basis.numbers(); run.metrics["basis_MB_fp32"] = basis.numbers() * 4 / 2 ** 20
 real_stats = [level_stats(Gte[i], tuple(Ste[i])) for i in range(cfg["n_quality"])]
 run.metrics["real_quality"] = {k: float(np.mean([s[k] for s in real_stats])) for k in QKEYS}
 
@@ -112,9 +118,10 @@ def evaluate(model, seed, tag, cleanup_fn, export=False, ev=None):
         copied = tuple(base[r, 2:2 + 3 * cfg["NW"]].tolist()) in train_routes
         anc = torch.as_tensor(anchor_codes([wps])[0], device=dev) if RESID else 0.0
         for kind, QQ in (("model", Qm), ("null", Qn)):
-            cq = qz.dq_t(QQ) + anc; k_ = kp if kind == "model" else nkp
+            q_, b_ = (qz, basis) if kind == "model" else (nqz, nbasis)
+            cq = q_.dq_t(QQ) + anc; k_ = kp if kind == "model" else nkp
             if k_: cq[:, k_:] = 0.0                   # shorter level code: the missing fine columns are zero
-            grids = basis.decode_t(cq, fmt.M); viol = (grids[:, zz, yy, xx] != kk.to(torch.int8)).sum(1).cpu().numpy().astype(float)
+            grids = b_.decode_t(cq, cq.shape[1]); viol = (grids[:, zz, yy, xx] != kk.to(torch.int8)).sum(1).cpu().numpy().astype(float)
             if sel == "share":                      # rank by the real guarantee share (all candidates guaranteed on the CPU pool)
                 gn = grids.cpu().numpy()
                 outs = get_pool().map(share_pool.full, [(gn[j], wps, T, D, ev.get("cleanup")) for j in range(Nmax)])
@@ -263,5 +270,6 @@ for seed in cfg["seeds"]:
     for ev in cfg["evals"]:
         cfn = make_cleanup(**ev["cleanup"]) if ev.get("cleanup") else None
         evaluate(model, seed, f"seed{seed}_{ev['name']}", cfn, export=ev.get("export", False) and seed == cfg["seeds"][0], ev=ev)
+run.metrics["peak_gpu_MB"] = torch.cuda.max_memory_allocated() / 2 ** 20; run.save()
 for _p in _POOL: _p.close(); _p.join()
 run.log("done", run.dir)

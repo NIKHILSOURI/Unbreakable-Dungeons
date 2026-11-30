@@ -23,7 +23,7 @@ def pooled(prefix, tag, Ns=(1, 16), seeds=(0, 1, 2)):
     out = {}
     for n in Ns:
         x, y = np.array(a[n]), np.array(b[n])
-        out[n] = dict(model=100 * x.mean(), null=100 * y.mean(), p=wilcoxon(x, y).pvalue, better=float((x < y).mean()), routes=len(x))
+        out[n] = dict(model=100 * x.mean(), null=100 * y.mean(), model_med=100 * np.median(x), null_med=100 * np.median(y), p=wilcoxon(x, y).pvalue, better=float((x < y).mean()), routes=len(x))
     return out, {k: float(np.mean([d[k] for d in q])) for k in ("reach_frac", "air_components")}, min(ok)
 
 
@@ -35,7 +35,7 @@ if __name__ == "__main__":
         res, q, ok = r
         for n in Ns:
             v = res[n]
-            L.append(f"| {name} N={n} | {v['model']:.1f}% | {v['null']:.1f}% | {v['p']:.1e} | {100 * v['better']:.0f}% of {v['routes']} | reach {100 * q['reach_frac']:.0f}%, regions {q['air_components']:.2f}, checker {ok:.0%} |")
+            L.append(f"| {name} N={n} | {v['model']:.1f}% | {v['null']:.1f}% | {v['p']:.1e} | {100 * v['better']:.0f}% of {v['routes']} | median {v['model_med']:.1f}% / {v['null_med']:.1f}%, reach {100 * q['reach_frac']:.0f}%, regions {q['air_components']:.2f}, checker {ok:.0%} |")
     L += ["## Model vs null (pooled over 3 seeds)", "| Condition | Model | Null | p | Model better | Notes |", "|---|---|---|---|---|---|"]
     row_pooled("E3l connect, 128 tokens", "e3l_eval", "connect_k128")
     row_pooled("E3l plain, 128 tokens", "e3l_eval", "plain_k128")
@@ -43,6 +43,15 @@ if __name__ == "__main__":
     row_pooled("E3n connect, fresh routes", "e3n_fresh_deadspace", "connect_k128")
     for st in ("before", "after"):
         row_pooled(f"E6 {st} self-training", f"e6_bestofn_{st}", "connect_k128", Ns=(1, 4, 16, 64))
+    # Task 1: the version without TT (PCA tokenizer, 128 columns), self-trained like E3l; same null (random real TT detail)
+    row_pooled("PCA before self-training (E3l routes)", "pca_selftrain", "base_connect_k128")
+    row_pooled("PCA self-trained (E3l routes)", "pca_selftrain", "connect_k128")
+    row_pooled("PCA self-trained, fresh routes (E3n)", "pca_e3n", "connect_k128")
+    row_pooled("PCA E6 self-trained", "e6_bestofn_pca", "connect_k128", Ns=(1, 4, 16, 64))
+    # E16 environments (connect, 128 tokens, own TT basis, null = random real detail of that environment)
+    for env in ("caves", "towers"):
+        row_pooled(f"E16 {env} before self-training", f"e16_{env}", "base_connect_k128")
+        row_pooled(f"E16 {env} self-trained", f"e16_{env}", "connect_k128")
     # E8
     tot = {}
     for s in (0, 1, 2):
@@ -99,6 +108,31 @@ if __name__ == "__main__":
     if m:
         L += ["", "## E6 variety and novelty", "| Row | variety | 1-NNA | TPKL | copy rate | NN IoU median |", "|---|---|---|---|---|---|"]
         for r in m["rows"]: L.append(f"| {r['name']} | {r['variety']:.3f} | {r['one_nna']:.3f} | {r['tpkl']:.3f} | {r.get('copy_rate', float('nan')):.3f} | {r.get('nn_iou_median', float('nan')):.3f} |")
+    m = last("e6_variety_pca")
+    if m:
+        L += ["", "## E6 variety, PCA version (self-trained)", "| Row | variety | 1-NNA | TPKL | copy rate | NN IoU median |", "|---|---|---|---|---|---|"]
+        for r in m["rows"]:
+            if r["name"].startswith("pca"): L.append(f"| {r['name']} | {r['variety']:.3f} | {r['one_nna']:.3f} | {r['tpkl']:.3f} | {r.get('copy_rate', float('nan')):.3f} | {r.get('nn_iou_median', float('nan')):.3f} |")
+    m = last("e16_env")
+    if m:
+        L += ["", "## E16 environments", "| Env | air | stairs | IoU@128 dungeon basis | IoU@128 own basis | real share | Row | variety | 1-NNA | TPKL | copy |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+        for env, r in m.items():
+            if not isinstance(r, dict) or "rows" not in r: continue
+            for k, x in r["rows"].items():
+                L.append(f"| {env} | {r['air_frac']:.3f} | {r['stair_frac']:.4f} | {r['iou128_dungeon_basis']:.3f} | {r.get('iou128_own_basis', float('nan')):.3f} | {100 * r['real_share']:.2f}% | {k} | {x['variety']:.3f} | {x['one_nna']:.3f} | {x['tpkl']:.3f} | {x.get('copy_rate', float('nan')):.3f} |")
+    for name in ("e15_timing", "e16_timing"):                # E15 timing protocol (median / p95 ms)
+        m = last(name)
+        if not m: continue
+        L += ["", f"## {name} (median / p95 ms; GPU temperature at start)", "| Row | tokens | decode | guarantee | total | levels/s | start C | peak GPU MB |", "|---|---|---|---|---|---|---|---|"]
+        for row, r in m.get("rows", {}).items():
+            f = lambda k: f"{r[k]['median_ms']:.1f} / {r[k]['p95_ms']:.1f}" if k in r else ""
+            gk = next((k for k in ("guarantee", "guarantee_pool") if k in r), None)
+            L.append(f"| {row} | {f('tokens')} | {f('decode') or f('decode_stitch')} | {f(gk) if gk else ''} | {f('total')} | {r.get('levels_per_s', '')} | {r['gpu_before']['temp_C']:.0f} | {r['peak_gpu_MB']:.0f} |")
+        for row, r in m.get("rows", {}).items():
+            if "guarantee_steps_per_candidate" in r:
+                L.append(f"- {row} guarantee steps (median ms per candidate): " + ", ".join(f"{k} {v['median_ms']:.1f}" for k, v in r["guarantee_steps_per_candidate"].items()))
+        for k, v in m.items():
+            if k.endswith("_basis"): L.append(f"- {k}: {v['numbers'] / 1e6:.2f}M numbers, {v['MB_fp32']:.1f} MB (fp32), {v['columns']} columns")
     # E7, E11
     m = last("e7_fuzz")
     if m: L += ["", f"## E7 fuzz: {m['n']} cases, {m['failures']} failures, ms median {m['ms_median']:.0f}, p95 {m['ms_p95']:.0f}"]

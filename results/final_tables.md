@@ -3,22 +3,40 @@
 ## Model vs null (pooled over 3 seeds)
 | Condition | Model | Null | p | Model better | Notes |
 |---|---|---|---|---|---|
-| E3l connect, 128 tokens N=1 | 21.1% | 31.0% | 1.1e-10 | 66% of 300 | reach 100%, regions 1.00, checker 100% |
-| E3l connect, 128 tokens N=16 | 10.6% | 11.0% | 3.7e-02 | 55% of 300 | reach 100%, regions 1.00, checker 100% |
-| E3l plain, 128 tokens N=1 | 20.5% | 23.2% | 7.4e-02 | 54% of 300 | reach 100%, regions 1.02, checker 100% |
-| E3l plain, 128 tokens N=16 | 10.1% | 9.7% | 2.8e-02 | 47% of 300 | reach 100%, regions 1.02, checker 100% |
-| E3i plain, 512 tokens N=1 | 26.8% | 24.2% | 5.2e-05 | 35% of 300 | reach 100%, regions 1.19, checker 100% |
-| E3i plain, 512 tokens N=16 | 13.6% | 10.1% | 8.7e-32 | 19% of 300 | reach 100%, regions 1.19, checker 100% |
-| E3n connect, fresh routes N=1 | 21.3% | 31.3% | 4.3e-10 | 65% of 300 | reach 100%, regions 1.00, checker 100% |
-| E3n connect, fresh routes N=16 | 10.3% | 11.2% | 1.9e-06 | 65% of 300 | reach 100%, regions 1.00, checker 100% |
-| E6 before self-training N=1 | 27.0% | 33.0% | 1.8e-02 | 52% of 300 | reach 100%, regions 1.00, checker 100% |
-| E6 before self-training N=4 | 16.8% | 16.2% | 4.0e-03 | 42% of 300 | reach 100%, regions 1.00, checker 100% |
-| E6 before self-training N=16 | 13.0% | 11.5% | 1.2e-11 | 33% of 300 | reach 100%, regions 1.00, checker 100% |
-| E6 before self-training N=64 | 10.7% | 9.4% | 1.2e-14 | 30% of 300 | reach 100%, regions 1.00, checker 100% |
-| E6 after self-training N=1 | 20.0% | 32.3% | 9.1e-12 | 65% of 300 | reach 100%, regions 1.00, checker 100% |
-| E6 after self-training N=4 | 13.3% | 15.7% | 7.8e-08 | 63% of 300 | reach 100%, regions 1.00, checker 100% |
-| E6 after self-training N=16 | 10.4% | 10.9% | 3.2e-03 | 58% of 300 | reach 100%, regions 1.00, checker 100% |
-| E6 after self-training N=64 | 8.8% | 8.8% | 6.2e-01 | 51% of 300 | reach 100%, regions 1.00, checker 100% |
+| E3l connect, 128 tokens N=1 | 21.1% | 31.0% | 1.1e-10 | 66% of 300 | median 17.3% / 22.7%, reach 100%, regions 1.00, checker 100% |
+| E3l connect, 128 tokens N=16 | 10.6% | 11.0% | 3.7e-02 | 55% of 300 | median 10.1% / 10.4%, reach 100%, regions 1.00, checker 100% |
+| E3l plain, 128 tokens N=1 | 20.5% | 23.2% | 7.4e-02 | 54% of 300 | median 16.6% / 16.5%, reach 100%, regions 1.02, checker 100% |
+| E3l plain, 128 tokens N=16 | 10.1% | 9.7% | 2.8e-02 | 47% of 300 | median 9.8% / 9.2%, reach 100%, regions 1.02, checker 100% |
+| E3i plain, 512 tokens N=1 | 26.8% | 24.2% | 5.2e-05 | 35% of 300 | median 21.5% / 17.5%, reach 100%, regions 1.19, checker 100% |
+| E3i plain, 512 tokens N=16 | 13.6% | 10.1% | 8.7e-32 | 19% of 300 | median 12.9% / 9.3%, reach 100%, regions 1.19, checker 100% |
+| E3n connect, fresh routes N=1 | 21.3% | 31.3% | 4.3e-10 | 65% of 300 | median 17.5% / 22.5%, reach 100%, regions 1.00, checker 100% |
+| E3n connect, fresh routes N=16 | 10.3% | 11.2% | 1.9e-06 | 65% of 300 | median 9.7% / 10.6%, reach 100%, regions 1.00, checker 100% |
+| E6 before self-training N=1 | 27.0% | 33.0% | 1.8e-02 | 52% of 300 | median 22.8% / 23.4%, reach 100%, regions 1.00, checker 100% |
+| E6 before self-training N=4 | 16.8% | 16.2% | 4.0e-03 | 42% of 300 | median 15.8% / 15.0%, reach 100%, regions 1.00, checker 100% |
+| E6 before self-training N=16 | 13.0% | 11.5% | 1.2e-11 | 33% of 300 | median 12.5% / 11.0%, reach 100%, regions 1.00, checker 100% |
+| E6 before self-training N=64 | 10.7% | 9.4% | 1.2e-14 | 30% of 300 | median 10.1% / 8.9%, reach 100%, regions 1.00, checker 100% |
+| E6 after self-training N=1 | 20.0% | 32.3% | 9.1e-12 | 65% of 300 | median 16.8% / 23.0%, reach 100%, regions 1.00, checker 100% |
+| E6 after self-training N=4 | 13.3% | 15.7% | 7.8e-08 | 63% of 300 | median 12.3% / 13.9%, reach 100%, regions 1.00, checker 100% |
+| E6 after self-training N=16 | 10.4% | 10.9% | 3.2e-03 | 58% of 300 | median 9.9% / 10.3%, reach 100%, regions 1.00, checker 100% |
+| E6 after self-training N=64 | 8.8% | 8.8% | 6.2e-01 | 51% of 300 | median 8.4% / 8.3%, reach 100%, regions 1.00, checker 100% |
+| PCA before self-training (E3l routes) N=1 | 25.4% | 32.3% | 3.1e-03 | 52% of 300 | median 23.1% / 23.2%, reach 100%, regions 1.01, checker 100% |
+| PCA before self-training (E3l routes) N=16 | 13.3% | 11.4% | 1.3e-14 | 30% of 300 | median 12.8% / 11.1%, reach 100%, regions 1.01, checker 100% |
+| PCA self-trained (E3l routes) N=1 | 19.9% | 33.5% | 9.1e-11 | 62% of 300 | median 17.2% / 20.8%, reach 100%, regions 1.00, checker 100% |
+| PCA self-trained (E3l routes) N=16 | 11.2% | 10.9% | 5.9e-01 | 51% of 300 | median 10.6% / 10.4%, reach 100%, regions 1.00, checker 100% |
+| PCA self-trained, fresh routes (E3n) N=1 | 21.1% | 29.9% | 2.9e-10 | 64% of 300 | median 16.9% / 22.2%, reach 100%, regions 1.00, checker 100% |
+| PCA self-trained, fresh routes (E3n) N=16 | 11.6% | 10.8% | 3.6e-02 | 45% of 300 | median 10.6% / 10.3%, reach 100%, regions 1.00, checker 100% |
+| PCA E6 self-trained N=1 | 19.8% | 29.9% | 1.2e-09 | 64% of 300 | median 17.0% / 20.1%, reach 100%, regions 1.01, checker 100% |
+| PCA E6 self-trained N=4 | 13.8% | 15.4% | 5.6e-04 | 60% of 300 | median 12.6% / 13.8%, reach 100%, regions 1.01, checker 100% |
+| PCA E6 self-trained N=16 | 11.3% | 11.1% | 2.9e-01 | 50% of 300 | median 10.9% / 10.1%, reach 100%, regions 1.01, checker 100% |
+| PCA E6 self-trained N=64 | 9.8% | 9.0% | 6.5e-06 | 38% of 300 | median 9.2% / 8.4%, reach 100%, regions 1.01, checker 100% |
+| E16 caves before self-training N=1 | 24.5% | 50.1% | 3.4e-06 | 57% of 300 | median 8.4% / 10.4%, reach 100%, regions 1.00, checker 100% |
+| E16 caves before self-training N=16 | 4.1% | 3.6% | 4.7e-01 | 52% of 300 | median 3.4% / 3.4%, reach 100%, regions 1.00, checker 100% |
+| E16 caves self-trained N=1 | 22.8% | 55.1% | 1.8e-10 | 65% of 300 | median 6.1% / 8.9%, reach 100%, regions 1.00, checker 100% |
+| E16 caves self-trained N=16 | 4.4% | 3.3% | 4.9e-01 | 56% of 300 | median 2.9% / 3.1%, reach 100%, regions 1.00, checker 100% |
+| E16 towers before self-training N=1 | 11.5% | 38.3% | 1.6e-32 | 84% of 300 | median 4.5% / 27.1%, reach 100%, regions 1.06, checker 100% |
+| E16 towers before self-training N=16 | 4.3% | 5.4% | 9.4e-13 | 75% of 300 | median 2.0% / 3.9%, reach 100%, regions 1.06, checker 100% |
+| E16 towers self-trained N=1 | 9.5% | 38.3% | 8.0e-36 | 87% of 300 | median 2.9% / 29.5%, reach 100%, regions 1.03, checker 100% |
+| E16 towers self-trained N=16 | 3.9% | 4.6% | 2.7e-14 | 75% of 300 | median 1.9% / 3.6%, reach 100%, regions 1.03, checker 100% |
 
 ## E8 objects (best of 16, 300 levels)
 - doors necessary after: 278 / 278; before: 213; dropped: 11
@@ -115,6 +133,78 @@
 | after_model_N16 | 0.912 | 0.642 | 0.408 | 0.000 | 0.335 |
 | after_model_N64 | 0.904 | 0.627 | 0.420 | 0.000 | 0.336 |
 | after_null_N16 | 0.918 | 0.618 | 0.238 | nan | nan |
+
+## E6 variety, PCA version (self-trained)
+| Row | variety | 1-NNA | TPKL | copy rate | NN IoU median |
+|---|---|---|---|---|---|
+| pca_model_N1 | 0.941 | 0.610 | 0.363 | 0.000 | 0.311 |
+| pca_model_N4 | 0.930 | 0.602 | 0.389 | 0.000 | 0.330 |
+| pca_model_N16 | 0.922 | 0.617 | 0.395 | 0.000 | 0.337 |
+| pca_model_N64 | 0.917 | 0.640 | 0.403 | 0.000 | 0.335 |
+| pca_null_N16 | 0.919 | 0.610 | 0.240 | nan | nan |
+
+## E16 environments
+| Env | air | stairs | IoU@128 dungeon basis | IoU@128 own basis | real share | Row | variety | 1-NNA | TPKL | copy |
+|---|---|---|---|---|---|---|---|---|---|---|
+| v2 | 0.027 | 0.0005 | 0.579 | nan | 0.41% | real_heldout | 0.945 | 0.485 | 0.001 | nan |
+| caves | 0.055 | 0.0000 | 0.185 | 0.587 | 2.18% | real_heldout | 0.926 | 0.530 | 0.000 | nan |
+| caves | 0.055 | 0.0000 | 0.185 | 0.587 | 2.18% | model_N1 | 0.924 | 0.632 | 0.159 | 0.000 |
+| caves | 0.055 | 0.0000 | 0.185 | 0.587 | 2.18% | model_N16 | 0.888 | 0.590 | 0.174 | 0.000 |
+| caves | 0.055 | 0.0000 | 0.185 | 0.587 | 2.18% | null_N16 | 0.877 | 0.627 | 0.075 | nan |
+| towers | 0.064 | 0.0007 | 0.393 | 0.930 | 1.87% | real_heldout | 0.881 | 0.510 | 0.001 | nan |
+| towers | 0.064 | 0.0007 | 0.393 | 0.930 | 1.87% | model_N1 | 0.871 | 0.565 | 0.154 | 0.007 |
+| towers | 0.064 | 0.0007 | 0.393 | 0.930 | 1.87% | model_N16 | 0.836 | 0.580 | 0.155 | 0.023 |
+| towers | 0.064 | 0.0007 | 0.393 | 0.930 | 1.87% | null_N16 | 0.839 | 0.583 | 0.063 | nan |
+
+## e15_timing (median / p95 ms; GPU temperature at start)
+| Row | tokens | decode | guarantee | total | levels/s | start C | peak GPU MB |
+|---|---|---|---|---|---|---|---|
+| TT_gpu_N1 | 70.8 / 72.8 | 1.5 / 1.7 | 26.4 / 95.9 | 99.1 / 168.6 |  | 49 | 255 |
+| TT_gpu_N16 | 99.2 / 101.6 | 1.8 / 2.0 | 94.4 / 250.4 | 195.1 / 353.2 |  | 52 | 369 |
+| TT_gpu_batch500 |  |  |  |  | 545.1 | 58 | 3783 |
+| TT_cpu_N1 | 680.6 / 721.4 | 12.9 / 14.4 | 22.9 / 92.5 | 719.5 / 803.5 |  | 54 | 264 |
+| TT_cpu_N16 | 1189.3 / 1226.6 | 57.5 / 62.7 | 95.4 / 235.1 | 1346.2 / 1479.3 |  | 49 | 264 |
+| PCA_gpu_N1 | 70.8 / 72.8 | 0.9 / 1.2 | 23.1 / 93.8 | 95.1 / 166.4 |  | 46 | 111 |
+| PCA_gpu_N16 | 99.0 / 101.5 | 1.2 / 1.5 | 80.5 / 249.0 | 181.4 / 349.8 |  | 51 | 174 |
+| PCA_gpu_batch500 |  |  |  |  | 548.2 | 57 | 1898 |
+| PCA_cpu_N1 | 672.5 / 694.4 | 5.0 / 5.7 | 22.3 / 105.8 | 700.8 / 783.8 |  | 54 | 124 |
+| PCA_cpu_N16 | 1157.5 / 1195.3 | 20.4 / 22.5 | 73.9 / 296.0 | 1256.4 / 1476.4 |  | 49 | 124 |
+| TT_chunk_N16 | 99.2 / 101.7 | 2.0 / 2.2 | 102.9 / 250.9 | 204.5 / 352.6 |  | 52 | 418 |
+- TT_gpu_N1 guarantee steps (median ms per candidate): route 0.6, cleanup 1.7, repair 0.5, lock 0.0, objects 1.1, seal 2.4, door_drop 1.1, chest_recheck 0.8, dead_space 10.2, hazard_drop 1.2, witness 2.2, checker 0.1, record 0.1
+- TT_gpu_N16 guarantee steps (median ms per candidate): route 0.9, cleanup 3.0, repair 0.8, lock 0.1, objects 1.9, seal 3.8, door_drop 1.6, chest_recheck 1.4, dead_space 16.3, hazard_drop 1.8, witness 3.0, checker 0.1, record 0.1
+- TT_cpu_N1 guarantee steps (median ms per candidate): route 0.6, cleanup 1.6, repair 0.6, lock 0.0, objects 1.1, seal 1.8, door_drop 0.8, chest_recheck 0.8, dead_space 9.2, hazard_drop 1.2, witness 1.8, checker 0.1, record 0.1
+- TT_cpu_N16 guarantee steps (median ms per candidate): route 0.9, cleanup 3.0, repair 0.7, lock 0.1, objects 1.8, seal 3.7, door_drop 1.5, chest_recheck 1.3, dead_space 16.0, hazard_drop 1.8, witness 3.0, checker 0.1, record 0.1
+- PCA_gpu_N1 guarantee steps (median ms per candidate): route 0.6, cleanup 1.7, repair 0.3, lock 0.0, objects 1.1, seal 2.2, door_drop 1.0, chest_recheck 0.8, dead_space 7.6, hazard_drop 1.1, witness 1.9, checker 0.1, record 0.1
+- PCA_gpu_N16 guarantee steps (median ms per candidate): route 0.9, cleanup 3.0, repair 0.6, lock 0.1, objects 1.8, seal 3.4, door_drop 1.4, chest_recheck 1.3, dead_space 13.1, hazard_drop 1.7, witness 2.6, checker 0.1, record 0.1
+- PCA_cpu_N1 guarantee steps (median ms per candidate): route 0.6, cleanup 1.6, repair 0.5, lock 0.0, objects 1.1, seal 2.0, door_drop 0.9, chest_recheck 0.9, dead_space 8.6, hazard_drop 1.1, witness 1.8, checker 0.1, record 0.1
+- PCA_cpu_N16 guarantee steps (median ms per candidate): route 0.9, cleanup 2.9, repair 0.4, lock 0.1, objects 1.8, seal 2.8, door_drop 1.2, chest_recheck 1.3, dead_space 12.1, hazard_drop 1.6, witness 2.5, checker 0.1, record 0.1
+- TT_chunk_N16 guarantee steps (median ms per candidate): route 0.8, cleanup 3.3, repair 0.7, lock 0.1, objects 1.2, seal 1.9, door_drop 0.9, chest_recheck 0.9, dead_space 24.2, hazard_drop 1.5, witness 2.7, checker 0.2, record 0.1
+- TT_basis: 5.25M numbers, 20.0 MB (fp32), 512 columns
+- PCA_basis: 12.58M numbers, 48.0 MB (fp32), 128 columns
+
+## e16_timing (median / p95 ms; GPU temperature at start)
+| Row | tokens | decode | guarantee | total | levels/s | start C | peak GPU MB |
+|---|---|---|---|---|---|---|---|
+| caves_gpu_N1 | 71.0 / 73.0 | 1.5 / 1.7 | 14.7 / 57.2 | 87.5 / 130.0 |  | 54 | 255 |
+| caves_gpu_N16 | 99.5 / 101.8 | 1.8 / 2.0 | 50.6 / 178.8 | 151.9 / 282.2 |  | 54 | 369 |
+| caves_gpu_batch500 |  |  |  |  | 544.8 | 58 | 3783 |
+| caves_cpu_N1 | 686.1 / 707.9 | 12.9 / 14.4 | 15.9 / 63.3 | 717.3 / 767.3 |  | 55 | 264 |
+| caves_cpu_N16 | 1188.1 / 1233.1 | 55.9 / 61.2 | 51.6 / 201.6 | 1302.2 / 1442.6 |  | 49 | 264 |
+| towers_gpu_N1 | 70.8 / 72.8 | 1.5 / 1.7 | 53.9 / 261.0 | 126.9 / 334.2 |  | 56 | 280 |
+| towers_gpu_N16 | 99.1 / 101.6 | 1.8 / 2.0 | 170.0 / 664.6 | 270.7 / 765.0 |  | 51 | 393 |
+| towers_gpu_batch500 |  |  |  |  | 542.5 | 57 | 3807 |
+| towers_cpu_N1 | 676.9 / 698.8 | 12.8 / 14.3 | 51.7 / 263.4 | 747.0 / 959.4 |  | 54 | 289 |
+| towers_cpu_N16 | 1192.7 / 1224.9 | 56.1 / 61.1 | 193.5 / 761.7 | 1444.9 / 2007.0 |  | 48 | 289 |
+- caves_gpu_N1 guarantee steps (median ms per candidate): route 0.6, cleanup 1.4, repair 0.3, lock 0.0, objects 1.2, seal 0.0, door_drop 0.0, chest_recheck 0.9, dead_space 6.8, hazard_drop 1.0, witness 0.7, checker 0.1, record 0.1
+- caves_gpu_N16 guarantee steps (median ms per candidate): route 0.9, cleanup 2.5, repair 0.5, lock 0.0, objects 1.9, seal 0.0, door_drop 0.0, chest_recheck 1.4, dead_space 11.6, hazard_drop 1.5, witness 1.1, checker 0.1, record 0.1
+- caves_cpu_N1 guarantee steps (median ms per candidate): route 0.6, cleanup 1.4, repair 0.3, lock 0.0, objects 1.2, seal 0.0, door_drop 0.0, chest_recheck 0.9, dead_space 7.1, hazard_drop 1.0, witness 0.7, checker 0.1, record 0.1
+- caves_cpu_N16 guarantee steps (median ms per candidate): route 0.9, cleanup 2.5, repair 0.6, lock 0.0, objects 1.9, seal 0.0, door_drop 0.0, chest_recheck 1.4, dead_space 11.7, hazard_drop 1.5, witness 1.1, checker 0.1, record 0.1
+- towers_gpu_N1 guarantee steps (median ms per candidate): route 1.0, cleanup 1.2, repair 1.2, lock 0.0, objects 2.7, seal 4.8, door_drop 2.1, chest_recheck 2.1, dead_space 17.7, hazard_drop 2.6, witness 4.1, checker 0.1, record 0.1
+- towers_gpu_N16 guarantee steps (median ms per candidate): route 1.6, cleanup 2.5, repair 1.8, lock 0.1, objects 4.6, seal 8.0, door_drop 3.3, chest_recheck 3.6, dead_space 28.4, hazard_drop 4.1, witness 5.8, checker 0.1, record 0.1
+- towers_cpu_N1 guarantee steps (median ms per candidate): route 1.0, cleanup 1.2, repair 1.5, lock 0.0, objects 2.6, seal 4.3, door_drop 2.1, chest_recheck 2.2, dead_space 18.6, hazard_drop 2.7, witness 3.9, checker 0.1, record 0.1
+- towers_cpu_N16 guarantee steps (median ms per candidate): route 1.5, cleanup 2.4, repair 1.5, lock 0.1, objects 4.6, seal 9.3, door_drop 4.0, chest_recheck 3.5, dead_space 29.6, hazard_drop 4.1, witness 6.3, checker 0.1, record 0.1
+- caves_basis: 5.25M numbers, 20.0 MB (fp32), 512 columns
+- towers_basis: 5.25M numbers, 20.0 MB (fp32), 512 columns
 
 ## E7 fuzz: 100000 cases, 0 failures, ms median 44, p95 1089
 

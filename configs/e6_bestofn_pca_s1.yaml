@@ -1,0 +1,26 @@
+# Task 1: the version without TT (E5 B4, PCA tokenizer, 128 columns) self-trained exactly like E3l, then E3l-style eval.
+# The null is random real TT detail (all 512 tokens), the same null as the TT model.
+exp: e6_bestofn_pca_s1
+tokenizer: pca
+pca_basis: data/basis_v2_pca128_fit4000.pt
+R: 512
+Mb: 512
+M: 128
+NW: 32
+size: M
+steps: 8000
+lr: 0.0006
+batch: 48
+cosine: true
+clip: 1.0
+bf16: true
+seeds: [1]
+T: 1.0
+n_routes: 100
+Ns: [1, 4, 16, 64]
+n_quality: 60
+n_export: 12
+eval_chunk: 5
+cpu_workers: 12
+load_map: {1: "results/pca_selftrain_s1/20261129-040941/model_seed1_selftrain.pt"}
+evals: [{name: connect_k128, select: share, keep: 128, save_levels: true, e8: true, cleanup: {specks: true, debris: true, prune: true, connect: true}}]

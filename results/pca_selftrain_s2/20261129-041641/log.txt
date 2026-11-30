@@ -1,0 +1,22 @@
+[      3s] v2 data 20000 1000
+[      3s] basis numbers 12.582912 M
+[     17s] sequences: 19796 of 20000 (NW=32), length 276
+[     20s] seed 2: 2.75M params
+[     20s] loaded D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results/e5_ladder/20261122-230124/model_B4_pca_seed2.pt
+[     21s] model ready in 0s, val loss 1.221
+[     99s] seed2_base_connect_k128 paired {"N1": {"mean_diff": -0.03648, "model_better": 0.46, "null_better": 0.54, "p_wilcoxon": 0.53825}, "N16": {"mean_diff": 0.02408, "model_better": 0.25, "null_better": 0.75, "p_wilcoxon": 0.0}}
+[    100s] seed2_base_connect_k128 {"model_N1": [0.2488, 1.0, 1.0], "model_N16": [0.1321, 1.0, 1.0], "null_N1": [0.2853, 1.0, 1.0], "null_N16": [0.1081, 1.0, 1.0]}
+[    100s] seed2_base_connect_k128 quality {"air_frac": 0.0282, "walk_frac": 0.0106, "air_components": 1.0, "air_specks": 0.0, "floating_solid": 0.0, "reach_frac": 1.0, "junctions": 0.7007, "dead_ends": 0.024, "feature_gap": 1.0457}
+[    126s]   self-train sampling 32 routes (13s)
+[    212s]   self-train sampling 672 routes (99s)
+[    333s]   self-train sampling 1312 routes (221s)
+[    397s] self-train: kept 801 of 1600 (score <= 0.128; kept: violation rate 0.493, extra pockets 0.00; all picked: 0.513, 0.00)
+[    419s]   step 500 loss 0.872 (17s)
+[    438s]   step 1000 loss 0.579 (35s)
+[    456s]   step 1500 loss 0.389 (54s)
+[    475s]   step 2000 loss 0.369 (73s)
+[    476s] self-training done in 6.0 min, val loss 3.874
+[    527s] seed2_connect_k128 paired {"N1": {"mean_diff": -0.14092, "model_better": 0.63, "null_better": 0.37, "p_wilcoxon": 2e-05}, "N16": {"mean_diff": 0.00948, "model_better": 0.43, "null_better": 0.57, "p_wilcoxon": 0.08941}}
+[    527s] seed2_connect_k128 {"model_N1": [0.194, 1.0, 1.0], "model_N16": [0.1175, 1.0, 1.0], "null_N1": [0.3349, 1.0, 1.0], "null_N16": [0.108, 1.0, 1.0]}
+[    527s] seed2_connect_k128 quality {"air_frac": 0.0285, "walk_frac": 0.0105, "air_components": 1.0, "air_specks": 0.0, "floating_solid": 0.0, "reach_frac": 1.0, "junctions": 0.7155, "dead_ends": 0.0235, "feature_gap": 1.0276}
+[    534s] done D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\pca_selftrain_s2\20261129-041641

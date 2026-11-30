@@ -1,0 +1,12 @@
+# E16 timing rows (task-2 protocol) for the environment models, seed 0.
+exp: e16_timing
+n_levels: 500
+repeats: 3
+cpu_levels: 100
+cpu_repeats: 3
+cpu_workers: 12
+start_below_C: 60
+max_wait_min: 20
+versions:
+  - {name: caves, data: caves, basis: data/basis_caves_R512_M512.pt, model: results/e16_caves_s0/20261129-052827/model_seed0_selftrain.pt}
+  - {name: towers, data: towers, basis: data/basis_towers_R512_M512.pt, model: results/e16_towers_s0/20261129-063759/model_seed0_selftrain.pt}

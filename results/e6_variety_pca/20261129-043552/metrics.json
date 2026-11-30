@@ -1,0 +1,111 @@
+{
+ "rows": [
+  {
+   "name": "real_test_heldout",
+   "n": 300,
+   "variety": 0.945494532585144,
+   "one_nna": 0.48500001430511475,
+   "tpkl": 0.0009445671457797289,
+   "feature_gap": 0.06519156478071508,
+   "copy_rate": 0.0,
+   "nn_iou_median": 0.29879191517829895,
+   "nn_iou_p95": 0.36855815052986146
+  },
+  {
+   "name": "fixture_all_rock",
+   "n": 300,
+   "variety": 0.0,
+   "one_nna": 1.0,
+   "tpkl": Infinity,
+   "feature_gap": 6.014453655273126
+  },
+  {
+   "name": "fixture_noise",
+   "n": 300,
+   "variety": 0.984779417514801,
+   "one_nna": 0.9016667008399963,
+   "tpkl": 4.823338031768799,
+   "feature_gap": 1505.769651554673,
+   "copy_rate": 0.0,
+   "nn_iou_median": 0.0251064021140337,
+   "nn_iou_p95": 0.027529541030526163
+  },
+  {
+   "name": "fixture_smooth",
+   "n": 300,
+   "variety": 0.9740057587623596,
+   "one_nna": 0.9566667079925537,
+   "tpkl": 1.0707111358642578,
+   "feature_gap": 52.620603381087825,
+   "copy_rate": 0.0,
+   "nn_iou_median": 0.08797667920589447,
+   "nn_iou_p95": 0.13157017752528194
+  },
+  {
+   "name": "pca_model_N1",
+   "n": 300,
+   "variety": 0.9411178231239319,
+   "one_nna": 0.6100000143051147,
+   "tpkl": 0.36338937282562256,
+   "feature_gap": 1.2058163116439211,
+   "unique_routes": 1.0,
+   "copy_rate": 0.0,
+   "nn_iou_median": 0.3110603839159012,
+   "nn_iou_p95": 0.4117647111415863
+  },
+  {
+   "name": "pca_model_N4",
+   "n": 300,
+   "variety": 0.9302802681922913,
+   "one_nna": 0.6016666889190674,
+   "tpkl": 0.3890637755393982,
+   "feature_gap": 1.1477335263229553,
+   "unique_routes": 1.0,
+   "copy_rate": 0.0,
+   "nn_iou_median": 0.330352783203125,
+   "nn_iou_p95": 0.40824415534734726
+  },
+  {
+   "name": "pca_model_N16",
+   "n": 300,
+   "variety": 0.9223542213439941,
+   "one_nna": 0.6166666746139526,
+   "tpkl": 0.39490485191345215,
+   "feature_gap": 1.1799960637104787,
+   "unique_routes": 1.0,
+   "copy_rate": 0.0,
+   "nn_iou_median": 0.3367828279733658,
+   "nn_iou_p95": 0.4218566954135895
+  },
+  {
+   "name": "pca_model_N64",
+   "n": 300,
+   "variety": 0.9170584678649902,
+   "one_nna": 0.6399999856948853,
+   "tpkl": 0.40279269218444824,
+   "feature_gap": 1.1845872155049944,
+   "unique_routes": 1.0,
+   "copy_rate": 0.0,
+   "nn_iou_median": 0.33501124382019043,
+   "nn_iou_p95": 0.41704370826482773
+  },
+  {
+   "name": "pca_null_N16",
+   "n": 300,
+   "variety": 0.9190713763237,
+   "one_nna": 0.6100000143051147,
+   "tpkl": 0.24030831456184387,
+   "feature_gap": 0.9130918874940788
+  }
+ ],
+ "sanity_all_rock_worst": {
+  "one_nna": true,
+  "tpkl": true,
+  "feature_gap": false
+ },
+ "run_id": "20261129-043552",
+ "git": "ffc650d-dirty",
+ "wall_s": 89.9099931716919,
+ "torch": "2.5.1+cu121",
+ "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU"
+}

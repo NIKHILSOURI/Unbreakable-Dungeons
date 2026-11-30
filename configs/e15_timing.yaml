@@ -1,0 +1,13 @@
+# E15 timing protocol (task 2): TT (final E3l model, seed 0) and PCA (self-trained PCA model, seed 0), plus one endless chunk.
+exp: e15_timing
+n_levels: 500        # per repeat, GPU rows and the endless chunk row
+repeats: 3
+cpu_levels: 100      # CPU rows are about 10x slower: 100 levels x 3 repeats (shortcut: not 500, to fit the run in a morning)
+cpu_repeats: 3
+cpu_workers: 12
+start_below_C: 60
+max_wait_min: 20
+versions:
+  - {name: TT, tokenizer: tt, model: results/e3l_keep_selftrain_s0/20261122-213321/model_seed0_selftrain.pt}
+  - {name: PCA, tokenizer: pca, pca_basis: data/basis_v2_pca128_fit4000.pt, M: 128, model: results/pca_selftrain_s0/20261129-040344/model_seed0_selftrain.pt}
+chunk_model: results/e9_chunks_long/20261123-115403/model_chunk.pt

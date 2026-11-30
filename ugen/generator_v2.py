@@ -58,9 +58,16 @@ def make_dungeon_v2(rng, D=32, pairs_p=(0.3, 0.4, 0.3), max_chests=3, max_hazard
     last_rooms = rooms[floors[-1]][1:] or rooms[floors[-1]]
     last = [c for r in last_rooms for c in _room_cells(g, floors[-1], r, w0)]
     if not first or not last: return None
+    allroom = [c for f in floors for r in rooms[f] for c in _room_cells(g, f, r, w0)]
+    return place_objects(rng, g, first, last, allroom, len(floors), D, pairs_p, max_chests, max_hazards)
+
+
+def place_objects(rng, g, first, last, allroom, nfloors, D=32, pairs_p=(0.3, 0.4, 0.3), max_chests=3, max_hazards=4, min_path=20):
+    """Start in `first`, goal in `last`, keys/doors at chokepoints of the shortest walk, chests and hazards on `allroom`
+    cells (shared by every environment generator; same random draws as before the split)."""
     s = first[int(rng.integers(len(first)))]; t = last[int(rng.integers(len(last)))]
     obj = Objects(); path = shortest_path(g, obj, s, t)
-    if path is None or len(path) < 20: return None
+    if path is None or len(path) < min_path: return None
     # ---- keys and doors at chokepoints of the shortest walk ----
     npairs = int(rng.choice(3, p=pairs_p)); doors = []
     if npairs:
@@ -90,7 +97,6 @@ def make_dungeon_v2(rng, D=32, pairs_p=(0.3, 0.4, 0.3), max_chests=3, max_hazard
         if not door_necessary(g, obj, s, t, i): return None
     walk = shortest_path(g, obj, s, t); on_walk = set(walk)
     # ---- chests: room floor cells next to a wall, off the walk, reachable ----
-    allroom = [c for f in floors for r in rooms[f] for c in _room_cells(g, f, r, w0)]
     def by_wall(c):
         z, y, x = c
         return any(0 <= y + dy < D and 0 <= x + dx < D and g[z, y + dy, x + dx] != AIR for dy, dx in HORIZ)
@@ -111,7 +117,7 @@ def make_dungeon_v2(rng, D=32, pairs_p=(0.3, 0.4, 0.3), max_chests=3, max_hazard
             if playable(g, trial, s, t) and all(chest_reachable(g, trial, s, cc) for cc in trial.chests):
                 obj = trial; taken |= zone; break
     walk = shortest_path(g, obj, s, t)
-    return dict(grid=g, start=tuple(s), goal=tuple(t), obj=obj, walk=walk, floors=len(floors))
+    return dict(grid=g, start=tuple(s), goal=tuple(t), obj=obj, walk=walk, floors=nfloors)
 
 
 def chest_reachable(g, obj, s, c):

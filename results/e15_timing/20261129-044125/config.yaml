@@ -1,0 +1,18 @@
+chunk_model: results/e9_chunks_long/20261123-115403/model_chunk.pt
+cpu_levels: 100
+cpu_repeats: 3
+cpu_workers: 12
+exp: e15_timing
+max_wait_min: 20
+n_levels: 500
+repeats: 3
+start_below_C: 60
+versions:
+- model: results/e3l_keep_selftrain_s0/20261122-213321/model_seed0_selftrain.pt
+  name: TT
+  tokenizer: tt
+- M: 128
+  model: results/pca_selftrain_s0/20261129-040344/model_seed0_selftrain.pt
+  name: PCA
+  pca_basis: data/basis_v2_pca128_fit4000.pt
+  tokenizer: pca

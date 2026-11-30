@@ -1,0 +1,10 @@
+[      2s] v2 data 20000 1000
+[      2s] basis numbers 12.582912 M
+[      8s] sequences: 19796 of 20000 (NW=32), length 276
+[     10s] seed 2: 2.75M params
+[     10s] loaded D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results/pca_selftrain_s2/20261129-041641/model_seed2_selftrain.pt
+[     10s] model ready in 0s, val loss 3.874
+[     45s] seed2_connect_k128 paired {"N1": {"mean_diff": -0.10659, "model_better": 0.72, "null_better": 0.28, "p_wilcoxon": 0.0}, "N16": {"mean_diff": 0.00669, "model_better": 0.46, "null_better": 0.54, "p_wilcoxon": 0.38813}}
+[     46s] seed2_connect_k128 {"model_N1": [0.2232, 1.0, 1.0], "model_N16": [0.1165, 1.0, 1.0], "null_N1": [0.3297, 1.0, 1.0], "null_N16": [0.1098, 1.0, 1.0]}
+[     46s] seed2_connect_k128 quality {"air_frac": 0.0282, "walk_frac": 0.0104, "air_components": 1.0, "air_specks": 0.0, "floating_solid": 0.0, "reach_frac": 1.0, "junctions": 0.723, "dead_ends": 0.0236, "feature_gap": 1.049}
+[     53s] done D:\STUDY\RESEARCH WORKS\IEEE PAPERS\FDG 2027\unbreakable\results\pca_e3n_s2\20261129-043235
