@@ -461,3 +461,169 @@ silently once (hot GPU, 87 C) and were rerun; every step's log ends with "done".
 - **E7:** 100,000 cases, 0 failures. **E11:** 110 ms (N=1), 237 ms (best of 16 by share), 473 levels/s batched; CPU
   1.08 s / 1.91 s.
 - Viewer artifact NCWJJ1iwoGuaqskhuQbwdT version 9 and the one-dungeon viewer show dungeons from the final guarantee.
+
+## Task 1: the version without TT (PCA tokenizer) self-trained, 29 Nov 04:03-04:37 (unattended run)
+The E5 B4 PCA models (`results/e5_ladder/20261122-230124/model_B4_pca_seed{0,1,2}.pt`, 128 dense PCA columns,
+`data/basis_v2_pca128_fit4000.pt`) were self-trained with the E3l recipe (1,600 routes, best of 16 by real share, keep the
+better half, 2,000 steps) and evaluated like the TT model. New option in `scripts/e3_v2.py`: `tokenizer: pca` (model on
+PCA codes, quantiser fitted on the PCA training codes as in E5); the **null stays random real TT detail with all 512
+tokens**, the same null as the TT rows. Configs `pca_selftrain_s*`, `pca_e3n_s*`, `e6_bestofn_pca_s*`; chain
+`scripts/run_task1.sh`; variety `python -u e6_variety.py pca` (run `e6_variety_pca`). E6 seed 0 stopped silently once
+right after loading the model (GPU 61 C, so not heat) and passed on the automatic rerun; every log ends with "done".
+Routes are written by each model, so TT and PCA rows are compared through their own paired null, not route by route.
+
+| Condition (connect, 128 tokens, 300 routes) | TT model / null (p) | PCA model / null (p) |
+|---|---|---|
+| Before self-training, N=1 | 27.0% / 33.0% (E6 before) | 25.4% / 32.3% (3e-3) |
+| Before self-training, N=16 | 13.0% / 11.5% (E6 before) | 13.3% / 11.4% (null better, 1e-14) |
+| Self-trained, E3l routes, N=1 | 21.1% / 31.0% (1e-10) | **19.9% / 33.5%** (9e-11) |
+| Self-trained, E3l routes, N=16 | 10.6% / 11.0% (0.04) | 11.2% / 10.9% (0.59) |
+| Self-trained, fresh routes (E3n), N=1 | 21.3% / 31.3% (4e-10) | 21.1% / 29.9% (3e-10) |
+| Self-trained, fresh routes (E3n), N=16 | **10.3% / 11.2%** (2e-6) | 11.6% / 10.8% (null better, 0.04) |
+| E6 N=1 | 20.0% / 32.3% (9e-12) | 19.8% / 29.9% (1e-9) |
+| E6 N=4 | 13.3% / 15.7% (8e-8) | 13.8% / 15.4% (6e-4) |
+| E6 N=16 | 10.4% / 10.9% (3e-3) | 11.3% / 11.1% (0.29) |
+| E6 N=64 | 8.8% / 8.8% (0.62) | 9.8% / 9.0% (null better, 7e-6) |
+- Per seed, PCA E3l N=16 p = 0.78, 0.20, 0.09; E3n N=16 p = 0.29, 0.11, 0.39; E6 N=64 null better on every seed.
+- Variety (300 levels per row, `e6_variety_pca`): copies 0%, variety 0.92-0.94, 1-NNA 0.60-0.64, TPKL 0.36-0.40, nearest
+  training IoU median 0.31-0.34. TT (E6 after): copies 0%, variety 0.90-0.94, 1-NNA 0.59-0.64, TPKL 0.38-0.42. Same.
+- Reading: self-training helps both versions the same way and they tie at N=1 and N=4. At N >= 16 the TT model keeps a
+  small edge over the null that the PCA model does not (PCA ties at N=16 and loses at N=64; TT ties at N=64). This is a
+  small difference, not a claim that TT tokens generate better; the paper claim stays "tie on quality, TT is smaller
+  (E2: 5.25M numbers at 512 columns vs 12.58M for 128 PCA columns) and scales (E12)".
+- Validation loss after self-training rises to 3.9 (from 1.22) for PCA, as it rises for TT (to 2.3): the model moves
+  toward its own best levels.
+
+## Task 2: E15 timing protocol, 29 Nov 04:41-05:28 (unattended run)
+New `scripts/e15_timing.py` (config `configs/e15_timing.yaml`, run `results/e15_timing/20261129-044125`). Every guarantee
+step is timed by `ugen/guarantee_timed.py`, a copy of the guarantee built at import time from the unchanged
+`ugen/guarantee_v2.py` source with timers before marker lines (the import fails if a marker is missing);
+`tests/test_guarantee_timed.py` checks the copy gives exactly the guarantee's output. Protocol: idle machine, one GPU job,
+warm-up and CUDA graphs before timing, each row started below 60 C (it started at 46-58 C), nvidia-smi before and after
+each row, 500 levels x 3 repeats per GPU row and for the endless chunk, **100 levels x 3 repeats per CPU row** (shortcut to
+fit the run in a morning; per-repeat medians agree within 1%), best of N ranked by real share on 12 CPU workers. Models:
+TT = E3l seed 0, PCA = self-trained PCA seed 0 (task 1), chunk = E9 cut-chunk model. Checker ok 100% in every row.
+
+| Row (median / p95 ms) | tokens | decode | guarantee | total |
+|---|---|---|---|---|
+| TT GPU N=1 | 70.8 / 72.8 | 1.5 / 1.7 | 26.4 / 95.9 | **99.1 / 168.6** |
+| PCA GPU N=1 | 70.8 / 72.8 | 0.9 / 1.2 | 23.1 / 93.8 | **95.1 / 166.4** |
+| TT GPU best of 16 | 99.2 / 101.6 | 1.8 / 2.0 | 94.4 / 250.4 (pool) | **195.1 / 353.2** |
+| PCA GPU best of 16 | 99.0 / 101.5 | 1.2 / 1.5 | 80.5 / 249.0 (pool) | **181.4 / 349.8** |
+| TT CPU (2 threads) N=1 | 680.6 / 721.4 | 12.9 / 14.4 | 22.9 / 92.5 | 719.5 / 803.5 |
+| PCA CPU N=1 | 672.5 / 694.4 | 5.0 / 5.7 | 22.3 / 105.8 | 700.8 / 783.8 |
+| TT CPU best of 16 | 1189 / 1227 | 57.5 / 62.7 | 95.4 / 235.1 | 1346 / 1479 |
+| PCA CPU best of 16 | 1158 / 1195 | 20.4 / 22.5 | 73.9 / 296.0 | 1256 / 1476 |
+| TT endless chunk, best of 16 (decode includes stitch) | 99.2 / 101.7 | 2.0 / 2.2 | 102.9 / 250.9 | **204.5 / 352.6** |
+- Batch of 500 (tokens only): TT 545 levels/s, PCA 548 levels/s; decode of 500 levels 18 ms (TT) / 16 ms (PCA).
+- Guarantee steps, median (p95) ms per candidate, TT GPU N=1: route 0.6, cleanup 1.7, repair 0.5, lock 0.0, objects
+  1.1, seal 2.4 (40), door drop 1.1, chest re-check 0.8, **dead space 10.2 (49)**, hazard drop 1.2, witness 2.2, checker
+  0.1. Dead space is the slowest step and sealing the most variable; the checker replay is negligible.
+- Memory: basis TT 5.25M numbers (20.0 MB fp32), PCA 12.58M (48.0 MB). Peak GPU: TT 255 MB (N=1), 369 MB (N=16), 3.78 GB
+  (batch 500); PCA 111, 174, 1898 MB; chunk 418 MB. Process RSS 1.2-1.6 GB (includes the training set loaded for the
+  quantiser).
+- Reading: token sampling dominates (71 ms of 99 ms at N=1); the tokenizer barely matters for time on the GPU. TT and
+  PCA time the same (PCA's 128-column sequence ends at the same token as TT's 128 kept tokens). On the CPU the TT decode
+  costs 13 ms vs 5 ms because the dense TT basis has 512 columns. The earlier E11 numbers (110 / 237 ms) were on a warm
+  GPU; this run is the cool-GPU reference. The batch row heats the GPU from 58 C to 85 C in seconds.
+- Found while testing: `fix_dead_space` stops joining regions after a 0.15 s budget, so the guarantee's output can
+  depend on CPU speed and load (17 of 30 random-noise cases differed between two runs on a loaded machine). Real and
+  generated levels are much faster than noise, so this rarely triggers, but results are not bit-reproducible across
+  machines. Not changed (a change would force a full rerun); worth a sentence in the paper or a fixed iteration budget
+  before the camera-ready rerun.
+
+## Task 3: E16 environments (caves and towers), 29 Nov 04:10-08:50 (unattended run)
+**Generators** (`ugen/generator_env.py`, same voxel format, route and object table; objects placed by the shared
+`place_objects`, split out of `generator_v2.make_dungeon_v2` with byte-identical dungeon output, checked by hash):
+- *Caves*: 3 to 6 chambers with lumpy outlines on 2 or 3 height tiers, uneven floors (smooth noise height map),
+  ceilings 4 to 7 high, joined by winding 1- or 2-wide tunnels that slope between floor heights; no rooms, no STAIR.
+- *Towers* (chosen over mazes: it shows the 3D side): 1 or 2 towers of 4 to 7 floors (spacing 4), one straight STAIR
+  flight per floor, optional inner wall with a gap, a bridge corridor between two towers; start on the bottom floor,
+  goal on the top floor.
+- Both reject levels whose route needs more than 32 waypoints (the format's limit), so every level is usable.
+- Data: `python -u make_v2_data.py {train 20000, val 1000, test 1000} {caves,towers}` (fixed seeds, `ENV_SEED`).
+**Recipe**: E3d + E3l unchanged (base model 8,000 steps from scratch, one round of self-training, 128 detail tokens,
+connect, best of N by real share), own TT basis per environment (R=512, fitted in 13 s on the 20,000 training levels),
+3 seeds x 100 routes. `scripts/e3_v2.py` got a `data:` option; configs `e16_{caves,towers}_s*`; chain
+`scripts/run_task3.sh`; summary `scripts/e16_env.py` (run `e16_env`); timing `configs/e16_timing.yaml` (run
+`e16_timing`). Every log ends with "done"; no retries were needed.
+
+| Environment (connect, 300 routes) | N=1 model / null, median (p) | N=16 model / null, median (p) |
+|---|---|---|
+| Dungeons (E3l, reference) | 21.1% / 31.0% (1e-10) | 10.6% / 11.0% (0.04) |
+| Caves, before self-training | 24.5% / 50.1%, med 8.4 / 10.4% (3e-6) | 4.1% / 3.6%, med 3.4 / 3.4% (0.47) |
+| **Caves, self-trained** | **22.8% / 55.1%, med 6.1 / 8.9% (2e-10)** | 4.4% / 3.3%, med 2.9 / 3.1% (0.49, tie) |
+| Towers, before self-training | 11.5% / 38.3%, med 4.5 / 27.1% (2e-32) | 4.3% / 5.4%, med 2.0 / 3.9% (9e-13) |
+| **Towers, self-trained** | **9.5% / 38.3%, med 2.9 / 29.5% (8e-36)** | **3.9% / 4.6%, med 1.9 / 3.6% (3e-14)** |
+- Per seed, N=16: caves p = 0.010, 0.38, 0.73 (the model wins on 56% of routes but a few bad routes raise its mean);
+  towers p < 1e-4 on every seed.
+- Means are heavy-tailed in caves (one seed's null N=1 mean is 85%: random real cave detail can leave almost no open
+  cell near the route, so the guarantee changes more cells than the level keeps open). Report medians beside means.
+- Playable and checker-verified 100%; floor reachable 100%; doors necessary 117/117 (caves), 232/232 (towers); chests
+  reachable 427/427 and 439/439 (best of 16, 3 seeds).
+
+| Measure (`e16_env`) | Dungeons | Caves | Towers |
+|---|---|---|---|
+| Air fraction; STAIR cells per level | 2.7%; 18 | 5.5%; 0 | 6.4%; 21 |
+| Air IoU at 128 TT tokens, dungeon basis | 0.58 | 0.19 | 0.39 |
+| Air IoU at 128 TT tokens, own basis | | **0.59** | **0.93** |
+| Real test levels through the guarantee: share, checker ok | 0.41%, 100% | 2.18%, 100% | 1.87%, 100% |
+| 1-NNA vs real (held-out real / model N=1 / N=16 / null N=16) | 0.49 / 0.59-0.64 (E6) | 0.53 / 0.63 / 0.59 / 0.63 | 0.51 / 0.57 / 0.58 / 0.58 |
+| TPKL vs real (model N=1 / N=16 / null N=16) | 0.38-0.42 / 0.24 (E6) | 0.16 / 0.17 / 0.08 | 0.15 / 0.16 / 0.06 |
+| Variety (held-out real / model N=16) | 0.95 / 0.90-0.94 | 0.93 / 0.89 | 0.88 / 0.84 |
+| Copies of a training level (IoU >= 0.95), model N=1 / N=16 | 0% | 0% / 0% | **0.7% / 2.3%** |
+
+| Timing (task-2 protocol, median ms; p95) | Caves | Towers |
+|---|---|---|
+| GPU N=1 total (tokens / guarantee) | 87.5 (130); 71.0 / 14.7 | 126.9 (334); 70.8 / 53.9 |
+| GPU best of 16 total (guarantee pool) | 151.9 (282); 50.6 | 270.7 (765); 170.0 |
+| Batch of 500 | 545 levels/s | 543 levels/s |
+| CPU 2 threads, N=1 / best of 16 | 0.72 s / 1.30 s | 0.75 s / 1.44 s |
+- Readings: the pipeline carries over unchanged (no guarantee or checker change). The model beats random real detail by
+  a wide margin at N=1 in both environments and at N=16 in towers; in caves N=16 is a tie. The dungeon basis does not
+  transfer (caves IoU 0.19), so each environment needs its own basis (13 s fit). Realism by 1-NNA is near the null;
+  by TPKL the null (real detail) is closer to real tiles, as for dungeons. Towers: 7 of 300 levels at N=16 nearly copy
+  a training level (stacked rectangular floors are simple); dungeons and caves 0. Towers cost more guarantee time
+  (stairs and sealing), still under 0.3 s for best of 16.
+- Not done: PCA versions of the environments ("if time allows"), the optional mixed model with an environment token.
+- Grid figures: `results/e16_{caves,towers}_s0/*/gallery_seed0_connect_k128.png` (generated) and
+  `results/e16_{caves,towers}_examples.png` (real); viewer files `generated_seed0_connect_k128.npz`.
+
+## Task 4: E17 Dream-Cubed (real human-built levels), 29 Nov 09:14-16:25
+Data `data/dreamcubed_f{0..5}_{train,test}.npz` (leave-one-map-out; never commit). Chain `scripts/run_task4.sh`, logs
+`results/task4_*.out`, summary `results/e17_summary/` (latest). Runs `e17_tt_f*`, `e17_pca_f*`, `e17_rd_f0`, `e17_timing`.
+- Pooled 600 routes, median share model / null: TT N=1 0.61% / 19.2%, N=16 0.00% / 0.15%; PCA N=1 0.06% / 18.7%,
+  N=16 0.00% / 0.15%. Per-route wins at N=16: TT 68% / 21% (p 4e-15), PCA 62% / 25% (p 3e-7). Means are heavy-tailed:
+  N=1 null mean 58-128% per fold (random real detail that decodes to near-solid rock), and at N=16 the model's mean is
+  above the null's (TT 1.17% vs 0.76%) because about 8% of routes still need more than 5% changed. Checker 100%.
+- Realism N=16: 1-NNA 0.44-0.70 (real held-out 0.47-0.54), TPKL 0.11-0.21. Near-copies (air IoU >= 0.95 to a training
+  chunk) 38-89% per fold, real held-out 29-32%: generated chunks lean to common open shapes.
+- Dungeon basis does not transfer (air IoU 0.26-0.28 at 128 tokens; own basis 0.91-0.94).
+- E2 fold 0: TT 0.38M numbers vs PCA 12.58M at the same IoU (0.931 / 0.930, 128 columns).
+- Timing (fold 0, cool GPU) N=1 / N=16 median ms: TT 131 / 428, PCA 112 / 345.
+- Two bugs found and fixed: `ugen/e8.py` crashed when a route ends on its start cell (fold 2 PCA stopped in its final
+  evaluation; rerun 15:58-16:21); the chain's log check matched "self-training done" and reported that crash as OK (now
+  greps `"] done "`). The chain's inline PCA fit lacked `sys.path` (bases had been fitted beforehand; fixed).
+
+## Tasks 5 and 6: E18 real-time endless PC demo and its video, 29 Nov 16:20-17:20
+`demo/server.py`, `demo/endless_fps.html`, `demo/e18_report.py`; runs in `results/e18_demo/` (see `docs/RESULTS.md` 6b).
+- 30-minute auto walk (`20261129-163100`): 132 chunks, 0 stalls, 165 fps median (min 139), generation 472 ms median
+  (p95 643) with the GPU also rendering, request to mesh 497 ms, 100% playable, every chunk reloads exactly.
+- Storage per chunk (one zlib blob: tokens, route, objects, guarantee diff with delta-coded indices): 310 bytes median,
+  vs 465 for the same blob with voxels and 32,768 raw. A first version with plain npz files was 1.9 KB (larger than
+  compressed voxels), hence the blob.
+- Video run (`20261129-170458`): 160 s at 1080p60 recorded from the page (canvas plus HUD drawn on a 2D canvas),
+  walk-back of 7 chunks; 0 stalls; disk rebuild 17 ms median (10 chunks). `demo_e18.mp4` (68 MB, not in git).
+- Bugs found and fixed while testing: floors lit as ceilings (face winding), HUD missing from the recording, stall
+  count at chunk borders, per-chunk metadata written over the stored blob (file name still built from ".npz"; the
+  30-minute run's files are unusable, its sizes and reload checks were taken before the overwrite), report waited on
+  chunks not yet generated.
+
+## Generation video (main demo video), 29 Nov 17:40-18:30
+Nikhil asked for a video of the generation instead of play. `demo/gen_video_data.py` exports one real run of the final
+model (E3l seed 0, synthetic dungeons; seed 2, candidate 11 of 16): route and object table as written, the model's own
+detail codes decoded with only the first k tokens (k = 1..32, then every 4 to 128; open-space score shown as blobs, not
+the finished level re-encoded as the 3D viewer's blob stage does), the 16 candidates' raw floors and shares (9.5% to
+48.8%), the guarantee's changes (109 carved, 5 filled) and the final level in the viewer's tile style.
+`demo/gen_video.html` plays it as 7 captioned stages and records itself (84 s, 1080p60):
+`results/gen_video/20261129-181837/generation_video.mp4` (34 MB) and a 720p copy (4 MB); not in git.

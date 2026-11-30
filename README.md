@@ -10,13 +10,14 @@ level in an independent checker. Best of 16 picks the version the guarantee had 
 
 ![One dungeon, every stage](results/one_dungeon/one_dungeon.png)
 
-## Where things stand (23 Nov 2026)
+## Where things stand (28 Nov 2026)
 
 | Status | Item |
 |---|---|
-| Done | E2, E4 to E12 (all experiments in the spec except E13/E14), chest, door and dead-space fixes with every guarantee experiment rerun, fresh-route check, endless mode with chunks cut from long dungeons, figures F3 to F10 |
-| Remaining | Dream-Cubed (real human-built data), E13 IBM quantum hardware run, E14 Godot demo (Tarun), writing the paper |
-| Dropped | Human study (stated as a limitation), exit-face masking (not needed) |
+| Done | E2, E4 to E12, chest, door and dead-space fixes with every guarantee experiment rerun, fresh-route check, endless mode with chunks cut from long dungeons, figures F3 to F10 |
+| Done 29 Nov | Version without TT (PCA tokens) self-trained (7a), timing protocol E15 (5b), caves and towers E16 (7b), Dream-Cubed real human-built levels E17 (7c), real-time endless PC demo E18 and its video (6b) |
+| Remaining | Writing the paper |
+| Dropped | Human study (stated as a limitation), E13 IBM quantum hardware run, E14 Godot demo (replaced by E18), VQ-VAE baseline, full pipeline above 32³, exit-face masking |
 
 Details: [`docs/STATUS.md`](docs/STATUS.md) (what is left and how to do it) and [`docs/RESULTS.md`](docs/RESULTS.md)
 (final numbers for the paper). [`results/summary.md`](results/summary.md) is the full lab notebook, in time order; later
@@ -42,7 +43,8 @@ python -u show_one.py 2                  # one fresh dungeon, every stage -> res
 python -u make_figures.py                # redraw F3-F10 from the logged results -> results/figures/
 ```
 
-Open `demo/dungeon_viewer.html` in a browser for a 3D viewer of generated dungeons.
+Open `demo/dungeon_viewer.html` in a browser for a 3D viewer of generated dungeons. For the real-time endless dungeon
+(E18), run `python -u demo/server.py --port 8766` and open `http://localhost:8766/` (WASD and mouse, or Auto walk).
 
 ## Data and access
 
@@ -84,8 +86,8 @@ Load with `d = dict(np.load(path, allow_pickle=True))` (indexing a lazy `.npz` i
 | `configs/` | YAML configs for `e3_v2.py`; paths are relative to the repo root |
 | `data/` | Datasets (fixed seeds), the training TT basis `basis_v2_R512_M512.pt` and quantiser `quantizer_v2_M512.npz` |
 | `results/` | One folder per run (`results/<experiment>/<timestamp>/` with `config.yaml`, `log.txt`, `metrics.json`); final models; `figures/`; `summary.md` |
-| `demo/` | 3D web viewer (`viewer_template.html`, `build_viewer.py`, built `dungeon_viewer.html`) |
-| `quantum/` | E13 quantum hardware scripts (Qiskit) |
+| `demo/` | 3D web viewer (`viewer_template.html`, `build_viewer.py`, built `dungeon_viewer.html`); E18 endless demo (`server.py`, `endless_fps.html`, `e18_report.py`) |
+| `quantum/` | Pilot Qiskit scripts for an IBM hardware run (E13, dropped; kept as reference) |
 | `pilot_code/` | The original CPU pilot, kept unchanged as a reference |
 | `derisk_pilot/` | The 21 Nov GPU de-risk script and logs |
 | `paper/` | Bibliography additions (`refs_missing.bib`); the paper itself is not started |
