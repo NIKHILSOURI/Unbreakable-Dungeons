@@ -1,0 +1,45 @@
+{
+  "weight": 1.0,
+  "scores": [
+    {
+      "weight": 1.0,
+      "completed": 32,
+      "attempts": 32,
+      "air_gap": 1793.5
+    },
+    {
+      "weight": 0.25,
+      "completed": 32,
+      "attempts": 32,
+      "air_gap": 3760.5
+    },
+    {
+      "weight": 0.0625,
+      "completed": 32,
+      "attempts": 32,
+      "air_gap": 6900.0
+    }
+  ],
+  "seed": 0,
+  "max_checks": 8000000,
+  "train_sha256": "144dbd502d922c2a78ca25b1a54b513ba2551a6885c3631ba6b0255e13285739",
+  "validation_sha256": "fd9cccce4df427ca6e05a54ef1fd0ae846a38c7dcaaec7a6ee16e20fe12d3f67",
+  "validation_routes": [
+    301,
+    623,
+    499,
+    39,
+    727,
+    601,
+    806,
+    908,
+    835,
+    73,
+    969,
+    264,
+    497,
+    16,
+    171,
+    642
+  ]
+}

@@ -13,6 +13,7 @@ results/*_stdout.txt
 results/run_*.out
 results/PAUSED_0830
 results/*.bak
+results/**/run.lock
 
 # Final models are kept (about 11 MB each)
 !results/e3d_m512/**/model_seed*.pt

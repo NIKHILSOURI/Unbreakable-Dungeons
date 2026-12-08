@@ -1,0 +1,18 @@
+seed: 0
+routes: 100
+attempts: 16
+library: 1000
+cpu_workers: 6
+cpu_threads: 2
+wfc:
+  max_checks: 8000000
+  tune_routes: 16
+world_gan:
+  width: 64
+  steps: 4000
+  inner_steps: 3
+  embedding_steps: 500
+tt_v2:
+  - results/e3l_keep_selftrain_s0/20261122-213321/model_seed0_selftrain.pt
+  - results/e3l_keep_selftrain_s1/20261122-214727/model_seed1_selftrain.pt
+  - results/e3l_keep_selftrain_s2/20261122-220037/model_seed2_selftrain.pt
