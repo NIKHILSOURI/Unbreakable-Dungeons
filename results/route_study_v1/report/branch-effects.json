@@ -1,0 +1,421 @@
+{
+  "rows_sha256": "78b30ae0ec59f5f3a5b1007348d90467aceeeb937a9b6395b08b1abe83e5c47e",
+  "gated_routes": 77,
+  "by_method": {
+    "tt": {
+      "full_minus_carve_percentage_points": {
+        "routes": 77,
+        "mean": 28.571428571428573,
+        "seed_means": [
+          22.07792207792208,
+          32.467532467532465,
+          31.16883116883117
+        ],
+        "lower": 0,
+        "ties": 43,
+        "higher": 34,
+        "interval95": [
+          20.77922077922078,
+          36.79653679653679
+        ]
+      },
+      "carved_histogram": [
+        8,
+        16,
+        10,
+        43
+      ],
+      "full_histogram": [
+        0,
+        0,
+        0,
+        77
+      ],
+      "gained": 66,
+      "lost": 0
+    },
+    "tt_base": {
+      "full_minus_carve_percentage_points": {
+        "routes": 77,
+        "mean": 21.212121212121215,
+        "seed_means": [
+          15.584415584415584,
+          27.272727272727273,
+          20.77922077922078
+        ],
+        "lower": 0,
+        "ties": 44,
+        "higher": 33,
+        "interval95": [
+          15.151515151515152,
+          27.70562770562771
+        ]
+      },
+      "carved_histogram": [
+        3,
+        10,
+        20,
+        44
+      ],
+      "full_histogram": [
+        0,
+        0,
+        0,
+        77
+      ],
+      "gained": 49,
+      "lost": 0
+    },
+    "tt_mismatch": {
+      "full_minus_carve_percentage_points": {
+        "routes": 77,
+        "mean": 7.792207792207794,
+        "seed_means": [
+          7.792207792207792,
+          3.896103896103896,
+          11.688311688311689
+        ],
+        "lower": 0,
+        "ties": 63,
+        "higher": 14
+      },
+      "carved_histogram": [
+        1,
+        2,
+        11,
+        63
+      ],
+      "full_histogram": [
+        0,
+        0,
+        0,
+        77
+      ],
+      "gained": 18,
+      "lost": 0
+    },
+    "random_tt128": {
+      "full_minus_carve_percentage_points": {
+        "routes": 77,
+        "mean": 7.792207792207792,
+        "seed_means": [
+          5.194805194805195,
+          7.792207792207792,
+          10.38961038961039
+        ],
+        "lower": 0,
+        "ties": 63,
+        "higher": 14,
+        "interval95": [
+          3.896103896103896,
+          11.688311688311689
+        ]
+      },
+      "carved_histogram": [
+        0,
+        4,
+        10,
+        63
+      ],
+      "full_histogram": [
+        0,
+        0,
+        0,
+        77
+      ],
+      "gained": 18,
+      "lost": 0
+    },
+    "random_tt": {
+      "full_minus_carve_percentage_points": {
+        "routes": 77,
+        "mean": 12.121212121212121,
+        "seed_means": [
+          11.688311688311689,
+          11.688311688311689,
+          12.987012987012987
+        ],
+        "lower": 0,
+        "ties": 59,
+        "higher": 18,
+        "interval95": [
+          6.926406926406927,
+          17.74891774891775
+        ]
+      },
+      "carved_histogram": [
+        2,
+        6,
+        10,
+        59
+      ],
+      "full_histogram": [
+        0,
+        0,
+        0,
+        77
+      ],
+      "gained": 28,
+      "lost": 0
+    },
+    "random_raw": {
+      "full_minus_carve_percentage_points": {
+        "routes": 77,
+        "mean": 28.138528138528148,
+        "seed_means": [
+          32.467532467532465,
+          27.272727272727273,
+          24.675324675324674
+        ],
+        "lower": 0,
+        "ties": 30,
+        "higher": 47,
+        "interval95": [
+          22.07792207792208,
+          34.63203463203463
+        ]
+      },
+      "carved_histogram": [
+        4,
+        10,
+        33,
+        30
+      ],
+      "full_histogram": [
+        0,
+        0,
+        0,
+        77
+      ],
+      "gained": 65,
+      "lost": 0
+    },
+    "retrieval_16": {
+      "full_minus_carve_percentage_points": {
+        "routes": 77,
+        "mean": 67.09956709956711,
+        "seed_means": [
+          68.83116883116882,
+          66.23376623376623,
+          66.23376623376623
+        ],
+        "lower": 0,
+        "ties": 5,
+        "higher": 72,
+        "interval95": [
+          59.74025974025974,
+          74.02597402597404
+        ]
+      },
+      "carved_histogram": [
+        31,
+        21,
+        20,
+        5
+      ],
+      "full_histogram": [
+        0,
+        0,
+        0,
+        77
+      ],
+      "gained": 155,
+      "lost": 0
+    },
+    "retrieval": {
+      "full_minus_carve_percentage_points": {
+        "routes": 77,
+        "mean": 61.03896103896104,
+        "seed_means": [
+          58.44155844155844,
+          67.53246753246754,
+          57.142857142857146
+        ],
+        "lower": 0,
+        "ties": 8,
+        "higher": 69,
+        "interval95": [
+          53.679653679653676,
+          68.3982683982684
+        ]
+      },
+      "carved_histogram": [
+        25,
+        22,
+        22,
+        8
+      ],
+      "full_histogram": [
+        0,
+        0,
+        0,
+        77
+      ],
+      "gained": 141,
+      "lost": 0
+    },
+    "route_only": {
+      "full_minus_carve_percentage_points": {
+        "routes": 77,
+        "mean": 0.0,
+        "seed_means": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "lower": 0,
+        "ties": 77,
+        "higher": 0,
+        "interval95": [
+          0.0,
+          0.0
+        ]
+      },
+      "carved_histogram": [
+        0,
+        0,
+        0,
+        77
+      ],
+      "full_histogram": [
+        0,
+        0,
+        0,
+        77
+      ],
+      "gained": 0,
+      "lost": 0
+    },
+    "real_pair": {
+      "full_minus_carve_percentage_points": {
+        "routes": 77,
+        "mean": 0.0,
+        "seed_means": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "lower": 0,
+        "ties": 77,
+        "higher": 0,
+        "interval95": [
+          0.0,
+          0.0
+        ]
+      },
+      "carved_histogram": [
+        0,
+        0,
+        0,
+        77
+      ],
+      "full_histogram": [
+        0,
+        0,
+        0,
+        77
+      ],
+      "gained": 0,
+      "lost": 0
+    },
+    "world_gan": {
+      "full_minus_carve_percentage_points": {
+        "routes": 77,
+        "mean": 2.5974025974025974,
+        "seed_means": [
+          0.0,
+          0.0,
+          7.792207792207792
+        ],
+        "lower": 0,
+        "ties": 71,
+        "higher": 6,
+        "interval95": [
+          0.8658008658008659,
+          4.761904761904762
+        ]
+      },
+      "carved_histogram": [
+        0,
+        0,
+        8,
+        69
+      ],
+      "full_histogram": [
+        0,
+        0,
+        2,
+        75
+      ],
+      "gained": 6,
+      "lost": 0
+    },
+    "wfc_route": {
+      "full_minus_carve_percentage_points": {
+        "routes": 77,
+        "mean": 67.53246753246755,
+        "seed_means": [
+          72.72727272727273,
+          63.63636363636363,
+          66.23376623376623
+        ],
+        "lower": 0,
+        "ties": 11,
+        "higher": 66,
+        "interval95": [
+          59.30735930735931,
+          75.32467532467534
+        ]
+      },
+      "carved_histogram": [
+        39,
+        15,
+        12,
+        11
+      ],
+      "full_histogram": [
+        0,
+        0,
+        3,
+        74
+      ],
+      "gained": 156,
+      "lost": 0
+    },
+    "wfc": {
+      "full_minus_carve_percentage_points": {
+        "routes": 77,
+        "mean": 3.4632034632034636,
+        "seed_means": [
+          3.896103896103896,
+          5.194805194805195,
+          1.2987012987012987
+        ],
+        "lower": 0,
+        "ties": 70,
+        "higher": 7,
+        "interval95": [
+          1.2987012987012987,
+          6.4935064935064934
+        ]
+      },
+      "carved_histogram": [
+        0,
+        1,
+        6,
+        70
+      ],
+      "full_histogram": [
+        0,
+        0,
+        0,
+        77
+      ],
+      "gained": 8,
+      "lost": 0
+    },
+    "wfc_one_example": {
+      "status": "missing gated outputs; no complete-cohort estimate"
+    }
+  }
+}

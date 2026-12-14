@@ -1,7 +1,10 @@
 """Skeleton tools: extract start->goal path, compress to waypoints, rebuild, lock into a grid."""
 import os, numpy as np
 os.environ["DSIZE"] = "32"
-from common import *
+if __package__:
+    from .common import *
+else:  # Legacy pilot scripts execute from this directory.
+    from common import *
 from collections import deque
 
 def shortest_path(g, s, t):

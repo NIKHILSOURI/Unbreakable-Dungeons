@@ -15,8 +15,11 @@ def _cfn(ck):
 
 
 def full(args):
-    raw, wps, T, D, ck = args
-    return guarantee_v2(raw, wps, T, D, cleanup_fn=_cfn(ck))
+    raw, wps, T, D, ck, *budget = args
+    if len(budget) > 1:
+        raise ValueError("Expected at most one dead-space join budget")
+    return guarantee_v2(raw, wps, T, D, cleanup_fn=_cfn(ck),
+                        join_attempts=budget[0] if budget else None)
 
 
 def share(args):

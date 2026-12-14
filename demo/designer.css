@@ -1,0 +1,42 @@
+#start { --gold:#e7bf79; --rule:#39362d; --paper:#181918; place-items:stretch start; z-index:3; background:linear-gradient(90deg,#08090666,transparent 65%); pointer-events:none }
+#start .box { width:min(342px,88vw); max-width:none; height:100dvh; display:flex; flex-direction:column; background:var(--paper); border-right:1px solid #89754d; padding:0; box-shadow:8px 0 30px #0005; border-radius:0; pointer-events:auto }
+#start header { display:flex; align-items:center; gap:14px; padding:22px 24px; background:#111312; border-bottom:1px solid var(--rule); color:var(--gold) }
+#start h1 { margin:0; font:normal 32px/1 Georgia,serif; color:#fff1d6; letter-spacing:.02em }
+#start h1 small { display:block; font:600 10px/1.6 system-ui; text-transform:uppercase; letter-spacing:.31em; color:var(--gold) }
+#start .scroll { padding:0 22px 12px; overflow:auto; scrollbar-width:thin; scrollbar-color:#5d533f transparent; flex:1 }
+#themes,#actions,.tools { display:flex; gap:8px }
+#themes { display:grid; grid-template-columns:repeat(3,1fr); padding:12px 0 }
+#themes label,#actions button,.tools button { flex:1 }
+#themes input { position:absolute; opacity:0 }
+#themes span { display:grid; justify-items:center; gap:4px; border:1px solid var(--rule); padding:7px; cursor:pointer; background:#211f1c; color:#c9c3b6 }
+#themes svg { width:44px; color:#e4b57a }
+#themes input[value=cave]+span svg { color:#91cbb5 }
+#themes input[value=tower]+span svg { color:#c3a1cc }
+#themes input[value=forge]+span svg { color:#ff8655 }
+#themes input[value=crypt]+span svg { color:#b8a3e4 }
+#themes input[value=reef]+span svg { color:#76c7ed }
+#themes input:checked+span { background:#362d1f; color:#ffdea2; border-color:var(--gold) }
+#themes input:focus-visible+span { outline:2px solid white }
+#options { margin:0 0 13px; display:grid; gap:10px; grid-template-columns:1fr 1fr }
+#start label { font-size:12px; color:#c8c4b9; min-width:0 }
+#start select,#start input[type=number] { display:block; box-sizing:border-box; width:100%; min-width:0; font:12px system-ui; color:#ffefda; background:#232421; border:1px solid #46443c; border-radius:2px; padding:7px 4px; margin-top:4px; color-scheme:dark }
+#ranges { border-block:1px solid var(--rule); padding:9px 0 }
+#ranges label { display:grid; grid-template-columns:108px 1fr 24px; align-items:center; min-height:clamp(24px,3.45vh,38px) }
+#ranges input { cursor:pointer; appearance:none; width:100%; height:18px; background:linear-gradient(to right,var(--gold) var(--fill),#504d43 var(--fill)) center/100% 2px no-repeat }
+#ranges input::-webkit-slider-thumb { appearance:none; width:10px; height:10px; background:var(--gold); transform:rotate(45deg); border:1px solid #ffe3a7 }
+#ranges output { color:var(--gold); text-align:right; font:13px monospace }
+#fork { display:flex; align-items:center; justify-content:space-between; margin-top:8px }
+#fork select { width:56% }
+#start footer { border-top:1px solid var(--rule); padding:12px 22px 22px; background:#121412 }
+#start button { padding:7px; border-radius:2px; margin:0; background:#24231f; color:#e9d7b5; border:1px solid #514734; font:600 12px system-ui }
+#start button:hover:enabled,#themes span:hover { border-color:#ffe0a2; filter:brightness(1.16) }
+#start button:disabled { opacity:.45; cursor:default }
+#info { font:12px/1.4 system-ui; margin:11px 0; color:#c3b9a7; text-align:center }
+#actions button { padding:10px; font:600 14px system-ui }
+#actions #play { background:var(--gold); color:#1e1c17; border-color:#ffdfa0; flex:1.3 }
+#guide { position:fixed; bottom:20px; left:calc(50% + 171px); transform:translateX(-50%); font-size:12px; padding:9px 15px; color:#ded8c9; background:#121412de; white-space:nowrap }
+#guide kbd { color:#ffd898 }
+#plan { position:fixed; right:24px; top:24px; width:min(21vw,222px); height:auto; border:1px solid #c39f61; outline:4px solid #121412bb; pointer-events:none }
+#hud { font:13px/1.65 monospace; padding:12px 16px; background:#121412db; border-left:2px solid #e7bf79; border-radius:0 }
+@media (max-height:875px) { #start header {padding:10px 20px} #themes {padding:10px 0} #start footer {padding:10px 22px} #info {margin:7px 0} #ranges label {min-height:24px} }
+@media (max-width:850px) { #guide {display:none} #hud {font-size:10px;padding:5px} }

@@ -1,0 +1,28 @@
+# Frozen test design. The prior 12-route pilot and the first 100 eligible E5
+# routes are excluded, as are exact path/air-mask matches to train/validation.
+seed: 0
+cohort_seed: 20261212
+routes: 100
+tt_batch: 10
+library: 1000
+join_attempts: 4
+wfc_weight: 1.0
+wfc_max_checks: 8000000
+pilot_ids: [313, 322, 588, 619, 457, 191, 969, 693, 163, 388, 51, 634]
+splits_sha256:
+  - 144dbd502d922c2a78ca25b1a54b513ba2551a6885c3631ba6b0255e13285739
+  - fd9cccce4df427ca6e05a54ef1fd0ae846a38c7dcaaec7a6ee16e20fe12d3f67
+  - 0659db3177a661ec3168a492b33e004297309a550a4c76d845c780da3fd35c53
+world_gan:
+  width: 8
+  steps: 64
+  inner_steps: 1
+  embedding_steps: 500
+tt_v2:
+  - results/e3l_keep_selftrain_s0/20261122-213321/model_seed0_selftrain.pt
+  - results/e3l_keep_selftrain_s1/20261122-214727/model_seed1_selftrain.pt
+  - results/e3l_keep_selftrain_s2/20261122-220037/model_seed2_selftrain.pt
+tt_base:
+  - results/e3d_m512/20261121-182303/model_seed0.pt
+  - results/e3d_m512/20261121-201315/model_seed1.pt
+  - results/e3d_m512/20261121-201315/model_seed2.pt

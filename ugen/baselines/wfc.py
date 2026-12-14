@@ -190,3 +190,17 @@ def _worker_model(counts, weight):
 def sample_task(job):
     counts, weight, seed, requirements, max_checks = job
     return _worker_model(counts, weight).sample(32, np.random.default_rng(seed), requirements, max_checks)
+
+
+def evaluate_single_job(payload):
+    """Evaluate one N=1 route locally; allow independent routes to run concurrently."""
+    from .benchmark import Draft, route_result
+    key, job, waypoints, objects, *budget = payload
+    def propose(begin, end):
+        assert (begin, end) == (0, 1)
+        grid, status = sample_task(job)
+        return [Draft(grid, status)]
+    # The parent owns the training-copy index; it fills the two copy flags.
+    result, samples = route_result(propose, waypoints, objects, 1, set(),
+                                   join_attempts=budget[0] if budget else None)
+    return key, result, samples

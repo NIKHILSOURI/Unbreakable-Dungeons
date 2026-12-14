@@ -15,60 +15,6 @@ Claude do everything below.
 5. A real-time endless dungeon you walk through on a PC, with chunks generated ahead of the player and stored on disk
    (task 5), shown in a video (task 6).
 
-## Paired baseline benchmark
-
-Run from the repository root. The smoke run uses two validation routes and one training step at each World-GAN scale.
-Use it to check setup and replay. Its scores are only a pipeline check.
-
-```bash
-python -m pytest -q tests/test_baselines.py
-python -u scripts/e_baselines.py --smoke --out results/smoke_baselines
-python -u scripts/e_baselines.py --dataset v2 --device cuda --out results/baselines_v2
-```
-
-For a full paired CPU comparison of retrieval and the bundled TT checkpoints, run the following command.
-
-```bash
-python -u scripts/e_baselines.py --dataset v2 --device cpu \
-  --methods tt random_tt random_raw retrieval route_only real_pair --out results/baselines_v2_cpu
-```
-
-For Dream-Cubed, follow the E17 data setup below. Build the six folds with
-`python -u scripts/make_dreamcubed_data.py 1500`. Restore each fold's TT basis and self-trained checkpoint from its
-matching E17 run or rerun the six TT configs on CUDA.
-
-```bash
-for fold in 0 1 2 3 4 5; do
-  python -u scripts/e3_v2.py "configs/e17_tt_f${fold}.yaml" || break
-done
-python -u scripts/e_baselines.py --dataset dreamcubed --device cuda --out results/baselines_dreamcubed
-```
-
-Rerun the same command and output directory to reuse completed route files and resume World-GAN at its last completed
-scale. Use a new output directory when changing the experiment settings. Keep Dream-Cubed source data, generated grids,
-and fit checkpoints local. Each fold records the source of its five training exemplars and gives each 20 of its 100
-held-out routes. The v2 run uses 100 fixed test routes across the three bundled TT seeds.
-
-The default WFC weight is frozen in `configs/baselines_wfc_selection.json`. Reproduce the validation sweep with
-`python -u scripts/e_baselines.py --tune-wfc --out results/baselines_wfc_tuning`. To use the resulting file, pass it
-via `--wfc-selection` with a fresh run directory.
-
-The results record attempt and replay failures, repair share and absolute edits, open volume, exact air-mask matches
-against the training split, and per-method timing. The copy metric here checks exact air-mask matches, while the E17
-copy metric allows shifts and partial overlap. Index scans are recorded in both draft time and the retrieval search
-column. Each comparison with TT uses the routes that passed for both methods, with the pair count and overall
-completion alongside it. An all-solid draft and the held-out geometry serve as single-attempt references.
-
-During drafting, TT gets the route and objects. Retrieval and route-constrained WFC get the route's air and support
-requirements. Random draws, free WFC, and World-GAN use geometry alone. Every method gets the same route and
-objects for repair and replay.
-
-World-GAN uses the paper's coarse-to-fine residual generator, adversarial and reconstruction losses, and weighted
-skip-gram embeddings. The port uses a 26-neighbor context on our converted voxel classes, direct 3D interpolation of
-the embeddings, and local checkpoints. The benchmark also runs WFC on the exact same exemplars. See the
-[World-GAN paper](https://arxiv.org/abs/2106.10155) and
-[source revision](https://github.com/Mawiszus/World-GAN/tree/6e09278c5cef5d40f4faae37e22f92899c88113f).
-
 ## Remaining work, in order
 | # | Task | Time | Target |
 |---|---|---|---|

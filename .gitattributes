@@ -1,0 +1,8 @@
+# The route study verifies the exact bytes of its inputs, including on Windows.
+scripts/*.py -text
+ugen/**/*.py -text
+results/**/metrics.json -text
+results/e18_demo/**/report.json -text
+results/route_study_v1/**/*.json -text
+results/route_study_v1/report/rows.csv -text
+results/paired_cpu_20261209_report/paired-rows.csv -text whitespace=cr-at-eol

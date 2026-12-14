@@ -113,3 +113,60 @@ def test_world_gan_checkpoint_round_trip(tmp_path, monkeypatch):
             WorldGAN.fit(grid, path, 6, "cpu", options)
     finally:
         torch.set_num_threads(previous_threads)
+
+
+def test_cpu_random_training_codes_keep_order_and_reuse_duplicates(monkeypatch):
+    import sys
+    from pathlib import Path
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / 'scripts'))
+    from e_baselines import TTDrafts
+    from types import SimpleNamespace
+    seen = []
+    def encode(grids):
+        seen.extend(grids.tolist())
+        return grids[:, None] * 2
+    sampler = TTDrafts.__new__(TTDrafts)
+    sampler._null_grids = np.array([8, 5, 1, 3])
+    sampler._null_rows = np.array([3, 1, 2])
+    sampler._null_cache = {}
+    sampler.basis = SimpleNamespace(encode=encode)
+    sampler.quantizer = SimpleNamespace(q=lambda x:x+1)
+    np.testing.assert_equal(sampler.null_codes([1, 1, 0]).ravel(), [11, 11, 7])
+    np.testing.assert_equal(sampler.null_codes([0, 2, 1]).ravel(), [7, 3, 11])
+    assert seen == [3, 5, 1]
+
+
+def test_parallel_wfc_single_route_matches_first_slot():
+    from ugen.baselines.wfc import evaluate_single_job, sample_task
+    # One observed pattern gives a deterministic draft; compare all non-timing fields.
+    grid=np.full((1,3,3,3),SOLID,dtype=np.int8)
+    job=(pattern_counts(grid).tobytes(), 1., 123, None, 8_000_000)
+    waypoints=[(1,5,5),(1,5,10)]
+    objects=np.full((11,6),-1,dtype=np.int16);objects[:,0]=0
+    ix,row,samples=evaluate_single_job((71,job,waypoints,objects))
+    def propose(begin,end):
+        raw,status=sample_task(job)
+        return [Draft(raw,status)]
+    direct,expected=route_result(propose,waypoints,objects,1,set())
+    assert ix==71
+    for k in ('attempt','checker_ok','raw_playable','edits','repair_share','final_air','doors_dropped'):
+        assert row['selected']['1'][k]==direct['selected']['1'][k]
+    for k in expected:np.testing.assert_array_equal(samples[k],expected[k])
+
+
+def test_summary_pairs_same_route_and_seed_and_bootstraps_by_route(monkeypatch):
+    from pathlib import Path
+    import sys
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / 'scripts'))
+    from report_paired_baselines import aggregates
+    rows=[]
+    for s in (0,1,2):
+        for r in (1,2):
+            for label,share in [('tt',0.2),('other',0.4 if r==1 else 0.1)]:
+                rows.append(dict(method=label,seed=s,route=r,budget=1,passed=True,
+                    repair_share=share,raw_reachable_attempts=0,generated=1,edited_voxels=10,
+                    raw_air=10,final_air=20,doors_dropped=0))
+    out=aggregates(rows)['other']['1']['paired_difference_pp']
+    assert out['route_clusters']==2 and out['complete_seed_pairs']==6
+    assert out['method_minus_tt']==pytest.approx(5)
+    assert out['bootstrap_95']==pytest.approx([-10,20])

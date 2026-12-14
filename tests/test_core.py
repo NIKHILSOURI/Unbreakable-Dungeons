@@ -8,9 +8,8 @@ DEV = "cuda" if torch.cuda.is_available() else "cpu"
 
 
 def pilot():
-    os.environ["DSIZE"] = "32"; p = os.path.join(ROOT, "pilot_code")
-    if p not in sys.path: sys.path.insert(0, p)
-    return importlib.import_module("skel")
+    os.environ["DSIZE"] = "32"
+    return importlib.import_module("pilot_code.skel")
 
 
 def noise_grid(rng, D=32, p_air=0.55):

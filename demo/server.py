@@ -7,6 +7,7 @@ object table and the cells the guarantee changed (a sparse diff against the deco
 exactly. The server keeps only the last `keep` chunks in memory; older ones are rebuilt from disk when the player walks
 back. The world is deterministic for a given seed.
 
+python -u demo/server.py --design    # 32, 64 or 128 cubed, CPU or CUDA, no recordings
 python -u demo/server.py [--port 8765] [--seed 0] [--ahead 3] [--keep 6] [--no-world]
 Open http://localhost:8765/ ; results/e18_demo/<timestamp>/ gets metrics.json (server), client.jsonl (browser
 measurements) and any recorded video. The world store is demo/world/seed<seed>/ (not in git)."""
@@ -170,18 +171,43 @@ def unpack(b):
     out[1] = out[1].reshape(-1, 3); return out                   # object table stays flat (its width is SeqV2's)
 
 
-def handler(world, run):
+LIB_DIR = os.getenv("DEMO_THREE_DIR", os.path.join(ROOT, "results", "route_study_v1", "browser-deps"))
+LIBS = {"three.min.js": "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/",
+        "PointerLockControls.js": "https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/"}
+
+
+def handler(world, run, designer=None, seed=0):
     class H(SimpleHTTPRequestHandler):
         def __init__(self, *a, **kw): super().__init__(*a, directory=os.path.join(ROOT, "demo"), **kw)
 
         def log_message(self, *a): pass
 
         def send_json(self, obj, code=200):
-            b = json.dumps(obj).encode(); self.send_response(code); self.send_header("Content-Type", "application/json")
+            self.send_bytes(json.dumps(obj).encode(), "application/json", code)
+
+        def send_bytes(self, b, content_type, code=200):
+            self.send_response(code); self.send_header("Content-Type", content_type)
             self.send_header("Content-Length", str(len(b))); self.send_header("Cache-Control", "no-store"); self.end_headers(); self.wfile.write(b)
 
         def do_GET(self):
             u = urlparse(self.path); q = parse_qs(u.query)
+            if u.path == "/api/district":
+                if designer is None: return self.send_json(dict(error="Start server.py --design"), 404)
+                try: return self.send_json(designer.chunk(q))
+                except (ValueError, FileNotFoundError) as ex: return self.send_json(dict(error=str(ex)), 400)
+            if u.path == "/" and designer:
+                self.send_response(302); self.send_header("Location", "/endless_fps.html?design=1&seed=" + str(seed)); self.end_headers()
+                return
+            if u.path == "/endless_fps.html" and designer:
+                # Use the same pinned browser files as the offline regression if available.
+                with open(os.path.join(ROOT, "demo", "endless_fps.html"), encoding="utf-8") as file: page = file.read()
+                for name, prefix in LIBS.items():
+                    if os.path.isfile(os.path.join(LIB_DIR, name)): page = page.replace(prefix + name, "/" + name)
+                return self.send_bytes(page.encode(), "text/html; charset=utf-8")
+            if designer and u.path[1:] in LIBS and os.path.isfile(os.path.join(LIB_DIR, u.path[1:])):
+                with open(os.path.join(LIB_DIR, u.path[1:]), "rb") as file:
+                    return self.send_bytes(file.read(), "text/javascript")
+            if designer and u.path.startswith("/api/"): return self.send_json(dict(error="Unknown endpoint"), 404)
             if u.path == "/":
                 self.path = "/endless_fps.html"; return super().do_GET()
             if u.path == "/api/chunk":
@@ -194,6 +220,7 @@ def handler(world, run):
             return super().do_GET()
 
         def do_POST(self):
+            if designer: return self.send_json(dict(error="Read only"), 405)
             u = urlparse(self.path); n = int(self.headers.get("Content-Length", 0))
             if n > 512 * 2 ** 20: return self.send_json(dict(error="too large"), 413)
             body = self.rfile.read(n)
@@ -211,7 +238,19 @@ def handler(world, run):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--port", type=int, default=8765); ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--ahead", type=int, default=3); ap.add_argument("--keep", type=int, default=6)
+    ap.add_argument("--controls", default=os.path.join(ROOT, "results", "e20_controls", "model.pt"))
+    ap.add_argument("--design", action="store_true", help="stream checked 32/64/128 cubed districts with designer controls")
     ap.add_argument("--no-world", action="store_true", help="only serve demo/ and save recordings (generation video)"); a = ap.parse_args()
+    if a.design:
+        if a.no_world or not 0 <= a.seed < 2**32: ap.error("Use --design with a 32-bit unsigned seed and without --no-world")
+        from designer import Designer
+        torch.set_num_threads(2)
+        srv = ThreadingHTTPServer(("127.0.0.1", a.port), handler(None, None, Designer(ROOT, MODEL, a.controls), a.seed))
+        print(f"Designer http://127.0.0.1:{srv.server_port}/", flush=True)
+        try:
+            with srv: srv.serve_forever()
+        except KeyboardInterrupt: pass
+        sys.exit(0)
     if a.no_world: run, pool, world = Run("gen_video", vars(a)), None, None
     else:
         run = Run("e18_demo", vars(a)); pool = share_pool.make_pool(12)   # the pool before any thread (Windows spawn)

@@ -92,13 +92,15 @@ def _territory(g, R):
     return T
 
 
-def fix_dead_space(g, o, s, t, path, min_join=6, rounds=64, join_budget=0.15):
+def fix_dead_space(g, o, s, t, path, min_join=6, rounds=64, join_budget=0.15, *, join_attempts=None):
     """No unreachable floor: every walkable cell must be reachable from the start (any key state; chests and hazards
     stand on reachable floor, so they are ignored for this test).
     - Tiny regions (fewer than `min_join` floor cells) are filled: each floor cell's air column up to the rock.
     - Larger regions, largest first: carve a walkable passage (the route lock, with stairs where needed) between the
       nearest region cell and reachable cell, if that keeps the level playable, keeps every necessary door necessary
-      and loses no reachable cell (at most 2 tries per region, `join_budget` seconds in all); otherwise fill the
+      and loses no reachable cell (historically up to four candidate checks per region, with a
+      wall-clock cutoff). With join_attempts set, replace the cutoff by a fixed global cap on expensive
+      join validation calls; preserve the region search and fallback. Otherwise fill the
       region's air columns.
     - Last, air bubbles that hold no usable floor are filled.
     Filling touches only air no reachable walk uses (the territory: reachable floor cells and the two cells above), so
@@ -111,7 +113,12 @@ def fix_dead_space(g, o, s, t, path, min_join=6, rounds=64, join_budget=0.15):
     keep |= set(map(tuple, o.chests)) | o.hazard_cells() | {tuple(s), tuple(t)}
     nec = [door_necessary(g, o, s, t, i) for i in range(len(o.doors))]
     of = Objects(keys=list(o.keys), doors=list(o.doors))
-    t_join = time.perf_counter() + join_budget
+    if join_attempts is not None and (not isinstance(join_attempts, int) or join_attempts < 0):
+        raise ValueError("join_attempts must be a non-negative integer or None")
+    t_join = time.perf_counter() + join_budget if join_attempts is None else None
+    checks = 0
+    def may_join():
+        return time.perf_counter() < t_join if join_attempts is None else checks < join_attempts
 
     def valid(g2, R):
         R2 = reachable(g2, of, s)
@@ -141,20 +148,23 @@ def fix_dead_space(g, o, s, t, path, min_join=6, rounds=64, join_budget=0.15):
             else: stuck |= m
             continue
         cells = np.argwhere(lab == int(sizes.argmax())); done = False
-        if R and time.perf_counter() < t_join:
+        if R and may_join():
             Ra = np.array(list(R))
             dd = (np.abs(cells[:, None, 1:] - Ra[None, :, 1:]).sum(-1) + 2 * np.abs(cells[:, None, 0] - Ra[None, :, 0]))
             seen = set(); tries = 0                    # only attempts that pass the cheap route check count as tries
             for f in np.argsort(dd, axis=None)[:400]:
                 i, j = np.unravel_index(f, dd.shape)
                 if i in seen: continue
-                if tries >= 4 or time.perf_counter() >= t_join: break
+                if tries >= 4 or not may_join(): break
                 seen.add(i); a = tuple(int(v) for v in cells[i]); b = tuple(int(v) for v in Ra[j])
                 ends = {(e[0] + dz, e[1], e[2]) for e in (a, b) for dz in (-1, 0, 1, 2)}
                 for wps in ([a, b], [b, a]):
+                    if join_attempts is not None:
+                        if tries >= 4 or not may_join(): break
+                        # Do not consult a wall clock in the fixed-work study.
                     p2, _ = rebuild(wps, D); req = tube(p2)
                     if any(not (0 <= c[0] < D) for c in req) or any(c in keep for c in req if c not in ends): continue
-                    tries += 1; g2 = lock(g, p2); ok, R2 = valid(g2, R)
+                    tries += 1; checks += 1; g2 = lock(g, p2); ok, R2 = valid(g2, R)
                     if ok and a in R2: g = g2; joined += 1; done = True; break
                 if done: break
         if not done:
@@ -172,7 +182,7 @@ def fix_dead_space(g, o, s, t, path, min_join=6, rounds=64, join_budget=0.15):
     return g, joined, filled
 
 
-def guarantee_v2(raw, wps, T_obj, D=32, cleanup_fn=None):
+def guarantee_v2(raw, wps, T_obj, D=32, cleanup_fn=None, *, join_attempts=None):
     t0 = time.perf_counter(); rec = {}
     o_in = table_to_objects(T_obj)
     path, exact = rebuild(wps, D); s, t = path[0], path[-1]; s, t, nudged = separate(s, t, D)
@@ -224,7 +234,7 @@ def guarantee_v2(raw, wps, T_obj, D=32, cleanup_fn=None):
                     o.chests.append(q); R4 = reachable(g, o, s)
                     if all(nb(x, R4) for x in o.chests) and t in R4: break
                     o.chests.pop()
-        g, dead_joined, dead_filled = fix_dead_space(g, o, s, t, path)
+        g, dead_joined, dead_filled = fix_dead_space(g, o, s, t, path, join_attempts=join_attempts)
         o_nh = o.copy(); o_nh.hazards = []; Rf = reachable(g, o_nh, s); W_ = World(g)   # hazards with no reachable floor are decoration
         keep_h = [h for h in o.hazards if any(W_.walkable((h[0], h[1] + dy, h[2] + dx), 0) and (h[0], h[1] + dy, h[2] + dx) in Rf
                                               for dy in range(h[3]) for dx in range(h[3]) if h[1] + dy < D and h[2] + dx < D)]

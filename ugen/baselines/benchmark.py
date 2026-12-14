@@ -10,6 +10,7 @@ from time import perf_counter
 import numpy as np
 
 from .. import share_pool
+from ..guarantee_v2 import objects_to_table
 from ..route import rebuild, tube
 from ..voxels import AIR, STAIR
 
@@ -39,7 +40,7 @@ def air_key(grid):
     return sha256(np.packbits(grid == AIR)).digest()
 
 
-def evaluate_batch(drafts, wps, objects, pool):
+def evaluate_batch(drafts, wps, objects, pool, *, join_attempts=None):
     jobs = []
     for draft in drafts:
         if draft.grid is None:
@@ -47,7 +48,7 @@ def evaluate_batch(drafts, wps, objects, pool):
         grid = draft.grid
         if grid.shape != (32, 32, 32) or grid.dtype != np.int8 or grid.min() < AIR or grid.max() > STAIR:
             raise ValueError("Expected a 32³ int8 draft with classes air, solid, and stair")
-        jobs.append((grid, wps, objects, 32, CLEANUP))
+        jobs.append((grid, wps, objects, 32, CLEANUP, join_attempts))
 
     start = perf_counter()
     outcomes = list(map(share_pool.full, jobs)) if pool is None else pool.map(share_pool.full, jobs, chunksize=1)
@@ -59,7 +60,7 @@ def evaluate_batch(drafts, wps, objects, pool):
             records.append(dict(status=draft.status, checker_ok=False))
             grids.append(None)
             continue
-        final, _, record, _ = next(results)
+        final, placed, record, walk = next(results)
         ok = bool(record["checker_ok"] and record["playable_final"])
         records.append(dict(
             status="passed" if ok else "checker_failure",
@@ -70,8 +71,11 @@ def evaluate_batch(drafts, wps, objects, pool):
             repair_share=record["guarantee_share"],
             repair_ms=record["ms"], checker_message=record["checker_msg"],
             doors_dropped=record["doors_dropped"],
+            retained_pairs=len(placed.doors), input_pairs=record["objects_in"]["keys"],
+            cleanup_changed=record["cleanup_changed"], keys_moved=record["keys_moved"],
+            witness_moves=len(walk) - 1 if walk else None,
         ))
-        grids.append((draft.grid, final))
+        grids.append((draft.grid, final, placed, walk))
     return records, grids, repair_seconds
 
 
@@ -80,7 +84,7 @@ def select_attempt(records, budget):
     return min(passing, key=lambda i: records[i]["repair_share"], default=None)
 
 
-def route_result(propose, wps, objects, attempts, copies, pool=None):
+def route_result(propose, wps, objects, attempts, copies, pool=None, *, join_attempts=None):
     """Measure the first attempt separately and reuse it in the larger budget."""
     records, grids, timing = [], [], {}
     generation = repair = 0.0
@@ -92,7 +96,7 @@ def route_result(propose, wps, objects, attempts, copies, pool=None):
         generation += perf_counter() - start
         if len(drafts) != end - begin:
             raise ValueError("Each proposal slot must return a draft or an explicit failure")
-        batch, levels, seconds = evaluate_batch(drafts, wps, objects, pool)
+        batch, levels, seconds = evaluate_batch(drafts, wps, objects, pool, join_attempts=join_attempts)
         records.extend(batch)
         grids.extend(levels)
         repair += seconds
@@ -106,9 +110,13 @@ def route_result(propose, wps, objects, attempts, copies, pool=None):
             generated=sum("raw_playable" in r for r in records[:n]),
         )
         if best is not None:
-            raw, final = grids[best]
+            raw, final, placed, walk = grids[best]
             row.update(records[best], raw_copy=air_key(raw) in copies, final_copy=air_key(final) in copies)
             samples[f"raw_{n}"], samples[f"final_{n}"] = raw, final
+            # Preserve all replay inputs, including deactivated cells inside hazard squares.
+            samples[f"objects_{n}"] = objects_to_table(placed)
+            samples[f"hazard_off_{n}"] = np.asarray(sorted(placed.hazard_off), dtype=np.int16).reshape(-1, 3)
+            samples[f"walk_{n}"] = np.asarray(walk, dtype=np.int16).reshape(-1, 3)
         selected[str(n)] = row
     return dict(attempts=records, selected=selected), samples
 

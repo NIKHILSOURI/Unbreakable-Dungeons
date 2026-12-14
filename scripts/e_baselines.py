@@ -18,7 +18,7 @@ from ugen.baselines.benchmark import (
     Draft, air_key, atomic_json, average_groups, exclusive_run, load_result, rank_library, route_mask,
     route_result, save_result, summarize,
 )
-from ugen.baselines.wfc import pattern_counts, sample_task
+from ugen.baselines.wfc import evaluate_single_job, pattern_counts, sample_task
 from ugen.baselines.world_gan import SOURCE_REVISION, WorldGAN
 from ugen.dreamcubed import MAPS
 from ugen.fullgraph import FullGraphSampler
@@ -96,13 +96,19 @@ class TTDrafts:
             state = read_data(DATA / "quantizer_v2_M512.npz", ("M", "NL", "lo", "hi"))
             state["M"], state["NL"] = int(state["M"]), int(state["NL"])
             self.quantizer = Quantizer.from_state(state)
-            codes = self.basis.encode(train["G"][eligible[:2000]]) if "random_tt" in methods else None
+            if "random_tt" in methods:
+                # A small held-out evaluation rarely draws every code in the null library.
+                # Keep the exact same indices and quantizer but encode only on first use.
+                self._null_grids, self._null_rows = train["G"], eligible[:2000]
+                self._null_cache = {}
+                self.null_size = len(self._null_rows)
         else:
             log(f"Rebuilding {dataset} training quantizer from its fold")
             codes = self.basis.encode(train["G"][eligible])
             self.quantizer = Quantizer(codes, self.fmt.M)
-        if "random_tt" in methods:
+        if "random_tt" in methods and dataset != "v2":
             self.null = self.quantizer.q(codes[:2000])
+            self.null_size = len(self.null)
         self.samplers = {}
         if "tt" in methods:
             self.model = LevelTransformer(self.fmt.V, self.fmt.L, **SIZES["M"]).to(device)
@@ -112,6 +118,16 @@ class TTDrafts:
     def decode(self, quantized, keep):
         codes = self.quantizer.dq_t(torch.as_tensor(quantized, device=self.device))
         return [Draft(grid) for grid in self.basis.decode_t(codes, keep).cpu().numpy()]
+
+    def null_codes(self, ids):
+        if not hasattr(self, "_null_cache"):
+            return self.null[ids]
+        missing = sorted(set(ids) - self._null_cache.keys())
+        if missing:
+            raw = self._null_grids[self._null_rows[missing]]
+            codes = self.quantizer.q(self.basis.encode(raw))
+            self._null_cache.update(zip(missing, codes))
+        return np.stack([self._null_cache[i] for i in ids])
 
     def sample(self, wps, objects, count, seed):
         if count not in self.samplers:
@@ -184,8 +200,8 @@ def make_proposer(method, context, index, wps, objects, exemplar, world, pool):
         if method == "tt":
             return tt.sample(wps, objects, end - begin, seeds[0])
         if method == "random_tt":
-            ids = [np.random.default_rng(seed).integers(len(tt.null)) for seed in seeds]
-            return tt.decode(tt.null[ids], 512)
+            ids = [np.random.default_rng(seed).integers(tt.null_size) for seed in seeds]
+            return tt.decode(tt.null_codes(ids), 512)
         if method in {"retrieval", "random_raw"}:
             library = context["library"]
             if library_order is None:
@@ -289,6 +305,25 @@ def evaluate_group(dataset, group, checkpoint, config, args, weight, pool):
                 previous = json.loads(setup_path.read_text()) if setup_path.exists() else {}
                 atomic_json(setup_path, {**previous, **setup})
         attempts = 1 if method in REFERENCE else config["attempts"]
+        # N=1 has no independent candidates within a route. Dispatch routes instead;
+        # preserve the per-method/route/slot seeds used by make_proposer.
+        if pool is not None and attempts == 1 and method in WFC_METHODS:
+            jobs = []
+            for (index, wps, objects), exemplar, path in zip(routes, order, paths):
+                if path.is_file():
+                    continue
+                base = seed_for(config["seed"], group, index, METHODS.index(method))
+                counts = context["single_patterns"][int(exemplar)] if method == "wfc_one_example" else context["patterns"]
+                mask = route_mask(wps, 32) if method == "wfc_route" else None
+                job = (counts, weight, seed_for(base, 0), mask, config["wfc"]["max_checks"])
+                jobs.append((index, job, wps, objects))
+            for index, result, samples in pool.imap_unordered(evaluate_single_job, jobs, chunksize=1):
+                selected = result["selected"]["1"]
+                if selected["attempt"] is not None:
+                    selected.update(raw_copy=air_key(samples["raw_1"]) in copy_keys,
+                                    final_copy=air_key(samples["final_1"]) in copy_keys)
+                result["search_seconds"] = 0.0
+                save_result(method_path / f"{index:04d}.npz", result, samples)
         for (index, wps, objects), exemplar, path in zip(routes, order, paths):
             if path.is_file():
                 result = load_result(path)
@@ -324,6 +359,9 @@ def parse_args():
     parser.add_argument("--methods", nargs="+", choices=METHODS, default=METHODS)
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
     parser.add_argument("--workers", type=int)
+    parser.add_argument("--routes", type=int, help="Override the held-out route count; different counts are different cohorts.")
+    parser.add_argument("--attempts", type=int, choices=(1, 16), help="Override the per-route draft budget.")
+
     parser.add_argument("--smoke", action="store_true", help="Two v2 validation routes and a short GAN fit.")
     parser.add_argument("--tune-wfc", action="store_true")
     parser.add_argument("--wfc-selection", type=Path, help="wfc_tuning.json from the v2 validation sweep.")
@@ -345,6 +383,13 @@ def main():
     if args.smoke:
         config.update(routes=2, attempts=1, cpu_workers=1)
         config["world_gan"].update(width=4, steps=1, inner_steps=1, embedding_steps=10)
+    if args.smoke and (args.routes is not None or args.attempts is not None):
+        raise ValueError("--smoke fixes its validation route count and budget")
+    if args.routes is not None:
+        if args.routes < 1: raise ValueError("--routes must be positive")
+        config["routes"] = args.routes
+    if args.attempts is not None:
+        config["attempts"] = args.attempts
     if args.workers is not None:
         config["cpu_workers"] = args.workers
     workers = config["cpu_workers"]
