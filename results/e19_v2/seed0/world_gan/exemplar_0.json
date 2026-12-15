@@ -1,0 +1,20 @@
+{
+  "identity": {
+    "grid": "d65a439d135336db85df20e76324d6103063209f0d4bb276d4b38206ccdfedfb",
+    "shape": [
+      32,
+      32,
+      32
+    ],
+    "seed": 2968811710,
+    "settings": {
+      "width": 64,
+      "steps": 4000,
+      "inner_steps": 3,
+      "embedding_steps": 500
+    },
+    "revision": "6e09278c5cef5d40f4faae37e22f92899c88113f"
+  },
+  "sha256": "b8e0f5729f940fa07dbc3dd91a3056463103910db634f4d1805216c47c65dcf6",
+  "fit_seconds": 7594.469004699999
+}

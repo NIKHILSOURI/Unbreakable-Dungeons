@@ -1,0 +1,93 @@
+{
+  "settings": {
+    "seed": 0,
+    "cohort_seed": 20261212,
+    "routes": 100,
+    "tt_batch": 10,
+    "library": 1000,
+    "join_attempts": 4,
+    "wfc_weight": 1.0,
+    "wfc_max_checks": 8000000,
+    "pilot_ids": [
+      313,
+      322,
+      588,
+      619,
+      457,
+      191,
+      969,
+      693,
+      163,
+      388,
+      51,
+      634
+    ],
+    "splits_sha256": [
+      "144dbd502d922c2a78ca25b1a54b513ba2551a6885c3631ba6b0255e13285739",
+      "fd9cccce4df427ca6e05a54ef1fd0ae846a38c7dcaaec7a6ee16e20fe12d3f67",
+      "0659db3177a661ec3168a492b33e004297309a550a4c76d845c780da3fd35c53"
+    ],
+    "world_gan": {
+      "width": 64,
+      "steps": 4000,
+      "inner_steps": 3,
+      "embedding_steps": 500
+    },
+    "tt_v2": [
+      "results/e3l_keep_selftrain_s0/20261122-213321/model_seed0_selftrain.pt",
+      "results/e3l_keep_selftrain_s1/20261122-214727/model_seed1_selftrain.pt",
+      "results/e3l_keep_selftrain_s2/20261122-220037/model_seed2_selftrain.pt"
+    ],
+    "tt_base": [
+      "results/e3d_m512/20261121-182303/model_seed0.pt",
+      "results/e3d_m512/20261121-201315/model_seed1.pt",
+      "results/e3d_m512/20261121-201315/model_seed2.pt"
+    ]
+  },
+  "methods": [
+    "tt",
+    "tt_base",
+    "tt_mismatch",
+    "random_tt128",
+    "random_tt",
+    "random_raw",
+    "retrieval_16",
+    "retrieval",
+    "route_only",
+    "real_pair",
+    "world_gan",
+    "wfc_route",
+    "wfc",
+    "wfc_one_example"
+  ],
+  "dataset": "v2",
+  "smoke": false,
+  "torch": "2.5.1+cu121",
+  "numpy": "2.4.2",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "source": {
+    "scripts/study_design.py": "bfd174a6fe4c1d2ee77dc1af85acc87e6bb273e66e81f2c19a030397d62d4f8b",
+    "scripts/matched_study.py": "087f708977ba7f97993c81384cc3632fc9b501b47fcd696c0b6ce60a0a14d9b1",
+    "scripts/e_baselines.py": "432f9ab98755c9ff795a12907a27c5d0d61d1bec3f8ef960f873b5eb3c7e83df",
+    "scripts/e5_ladder.py": "bc5c1b67a89c2f420551d3bdcdc02c0293d5d15dabcd8f16402671a76006b1bd",
+    "ugen/route.py": "9b5e54ade46e222bd331e34bdd156cc778eda8b2007a429dc8e65ceacafc74bb",
+    "ugen/objects.py": "2dae82833bf2b3f284ebd2cfe4e0a67d7701cc4832f326518aa61753b235ee96",
+    "ugen/checker.py": "d9ca083c592fd51e78b22b7872233e139e97b9fc3fdb34387749385da08f820c",
+    "ugen/guarantee_v2.py": "cdd3809204805772e385b4c0a894b5981cc02b313e5a9d75c8a947ac44db9df2",
+    "ugen/cleanup.py": "f98e824bde46fd42f7c98e8d3b645ea030ef9072bad3d8a06e015031b521413c",
+    "ugen/share_pool.py": "d2b1a7aa87160f34948d2a2a6e627f1967a6b7caf41a8bf4ce996574791db48d",
+    "ugen/baselines/benchmark.py": "9227bb74a73741324c260b8c4c060c4a94fa69d35ea19f12d56c07661a3289a1",
+    "ugen/baselines/world_gan.py": "9def3af64f5f64bf2ed2566e3f3c87ba45788884a3e3ed867566eaf819a01dd2",
+    "ugen/baselines/wfc.py": "9a1f9a88d167c003dd36506039ea792c2ff5d6ebd7288100019d6982606ebdb5",
+    "ugen/tokens.py": "bf8795471c2e1e60f41026b9a680f8721a5748a418f8299339a750ba76ae0957",
+    "ugen/tokens_v2.py": "16630c893718c5cc035fa52a6185cdf2567ffb0f0ba4ee8121f69289a34bcf3b",
+    "ugen/qtt.py": "ec101ea759dc41aa096a8e56ad0a251818bf826005c3a0b1375f68fed94c7867",
+    "ugen/fullgraph.py": "11591bff306e954dcf72cf1d4de1942b7205ba26b7cf74fa2d0f3983943df65c",
+    "ugen/model.py": "68eeb599270a086eafbaacbcd657283dd0651dd6ab81f576c2a163bba4113bc4",
+    "ugen/voxels.py": "97facf4b2bff662b91045a3ef4a56d75d14e552dc375504e25089e52dc595d0c",
+    "scripts/e19_baselines.py": "f52592a2aa150eb29d2f526bbb487f573d7526b990431d6e4ae957da94d8140d",
+    "ugen/baselines/evidence.py": "cedc800ca6d5a460b59395bcad302d230828ae725dc424620c2466317c8ef492",
+    "scripts/verify_study.py": "450d306773e75f3f5321caad1e7325d0c62d3d67fc35c4faea29995f61a671fd"
+  }
+}

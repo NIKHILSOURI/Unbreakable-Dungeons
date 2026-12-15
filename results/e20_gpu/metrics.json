@@ -1,0 +1,61 @@
+{
+  "matched": {
+    "floor_iou": 0.9424433708190918,
+    "height_mae": 0.45979589223861694
+  },
+  "shift_controls": {
+    "floor_iou": 0.6046274900436401,
+    "height_mae": 3.0630111694335938
+  },
+  "shift_drafts": {
+    "floor_iou": 0.8486980199813843,
+    "height_mae": 0.46204251050949097
+  },
+  "shift_one": {
+    "environment": {
+      "floor_iou": 0.9273260235786438,
+      "height_mae": 2.6980037689208984
+    },
+    "shape": {
+      "floor_iou": 0.6264673471450806,
+      "height_mae": 0.8180417418479919
+    },
+    "room": {
+      "floor_iou": 0.9094719886779785,
+      "height_mae": 0.77446049451828
+    },
+    "openness": {
+      "floor_iou": 0.9414375424385071,
+      "height_mae": 0.4596959352493286
+    },
+    "symmetry": {
+      "floor_iou": 0.9326848983764648,
+      "height_mae": 0.46036452054977417
+    },
+    "rise": {
+      "floor_iou": 0.9424636363983154,
+      "height_mae": 0.7056869864463806
+    },
+    "branches": {
+      "floor_iou": 0.9411529898643494,
+      "height_mae": 0.46071165800094604
+    },
+    "winding": {
+      "floor_iou": 0.9417517185211182,
+      "height_mae": 0.4596634805202484
+    },
+    "hazards": {
+      "floor_iou": 0.942191481590271,
+      "height_mae": 0.6304011940956116
+    },
+    "locks": {
+      "floor_iou": 0.9423667192459106,
+      "height_mae": 0.5682691335678101
+    }
+  },
+  "device": "cuda",
+  "train": 8192,
+  "test": 512,
+  "steps": 2400,
+  "seed": 20
+}

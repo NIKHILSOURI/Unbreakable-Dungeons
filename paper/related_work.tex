@@ -1,0 +1,57 @@
+% Related work draft (14 Dec 2026). Every reference was checked online on 14 Dec; keys are in related_work.bib.
+% Merge the keys with the Overleaf bibliography before use (Tarun's keys may differ for the same papers).
+\section{Related Work}
+\label{sec:related}
+
+\subsection{Learned level generators and playability}
+Procedural content generation via machine learning (PCGML) trains generators on example levels~\cite{summerville2018pcgml}.
+Such generators often produce levels that cannot be completed. MarioGPT generates Super Mario Bros levels conditioned on
+a text prompt and a player path, and 88\% of its levels were playable~\cite{sudhakaran2023mariogpt}. Torrado et al.\
+add playable generated levels back into the training set of a conditional GAN, which raised the share of playable
+levels and lowered the number of duplicates~\cite{torrado2020bootstrapping}; our self-training follows the same idea
+with a transformer and ranks samples by how much repair they need. Reinforcement learning offers another route: PCGRL
+casts level design as a sequence of small edits~\cite{khalifa2020pcgrl}, Jiang et al.\ extend it to controllable 3D
+Minecraft mazes and dungeon levels~\cite{jiang2022controllable3d}, and EDRL generates endless Super Mario Bros levels
+segment by segment~\cite{shu2021edrl}. These methods raise the rate of playable output but do not guarantee it. Our
+pipeline makes every level playable by construction and confirms each one by replaying a witness walk.
+
+\subsection{Repair and constraint solving}
+A second line of work enforces playability with a solver. Zhang et al.\ repair GAN-generated Zelda-like levels with a
+mixed integer linear program and compute minimum-cost edits as a network flow problem~\cite{zhang2020milp}. Answer set
+programming describes a design space as constraints and lets a solver find levels inside it~\cite{smith2011asp}.
+WaveFunctionCollapse extends small example images under local adjacency constraints, and Karth and Smith analyse it as
+constraint solving~\cite{karth2017wfc}. Sturgeon combines constraints learned from examples with designed
+ones~\cite{cooper2022sturgeon}. DreamCraft adds functional constraints as loss terms when it optimises Minecraft block
+layouts against a text prompt~\cite{earle2024dreamcraft}. Solver-based methods give strong guarantees but can be slow
+on large 3D grids. Our guarantee is a fixed sequence of graph steps (route lock, door sealing by minimum cut, joining or
+filling unreachable regions) that runs in milliseconds on a CPU, and we report the share of cells it changes as a
+measure of how much the generator needed help.
+
+\subsection{Learned 3D voxel generation}
+World-GAN learns a 3D GAN from a single Minecraft example and represents blocks with learned
+embeddings~\cite{awiszus2021worldgan}. Scaffold Diffusion generates sparse multi-category voxel structures with
+discrete diffusion~\cite{jung2025scaffold}. Dream-Cubed trains 3D diffusion models on a large Minecraft voxel dataset
+with biome conditioning and releases human-built maps as separate biomes~\cite{merino2026dreamcubed}. Li trains a VQ-VAE
+and an autoregressive transformer on $32^3$ Minecraft builds and maps which structural constraints such a model
+learns~\cite{li2026regime}. HDPCG treats gameplay dimensions as coordinates of a joint state space and grounds its
+plans in 3D game scenes~\cite{xu2026hdpcg}. Most of these systems target appearance or structure and do not check that
+a player can reach a goal. We use World-GAN and WaveFunctionCollapse as baselines under the same repair and checker as
+our model, and we use Dream-Cubed's human-built maps as held-out validation data.
+
+\subsection{Endless and chunk-based generation}
+Occupancy-regulated extension assembles levels from a library of chunks anchored at positions the player may occupy;
+its authors note that it does not guarantee playability~\cite{mawhorter2010ore}. EDRL also builds endless levels from
+segments~\cite{shu2021edrl}. Our endless mode writes each $32^3$ chunk with an entrance taken from the previous chunk,
+repairs it, and stores it as tokens plus the repair's changes, so any chunk can be rebuilt exactly when the player
+returns.
+
+\subsection{Tensor trains}
+The tensor-train decomposition writes a high-order tensor as a chain of small three-way cores~\cite{oseledets2011tt}.
+Quantics tensor trains reshape a grid of size $N^d$ into $d\log_2 N$ binary modes, so coarse and fine scales occupy
+different cores~\cite{khoromskij2011quantics}. TT-PCA fits a shared subspace in tensor-train form~\cite{wang2019ttpca};
+our basis is a TT-PCA basis over quantics modes, and its coefficients, ordered coarse to fine, serve as the detail
+tokens of the transformer. We compare it with a dense PCA basis under the same model and recipe.
+
+% Optional sentence for the evaluation section:
+% We follow the evaluation advice of Withington et al.~\cite{withington2024evaluation} and report baselines,
+% statistical tests and failure cases.

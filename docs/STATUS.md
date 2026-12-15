@@ -25,7 +25,9 @@ Claude do everything below.
 | 5 | E18 real-time endless dungeon, PC demo | done 29 Nov | `docs/RESULTS.md` 6b |
 | 6 | Demo videos | done 29 Nov | main: generation video `results/gen_video/20261129-181837/generation_video.mp4`; also the walk `results/e18_demo/20261129-170458/demo_e18.mp4` |
 | 7 | Drop E13 IBM from the docs | done 28 Nov | |
-| 8 | The paper | about 3 weeks | abstract 4 Jan, paper 11 Jan |
+| 7b | E19 baselines (Tarun's design): GPU run with full World-GAN; Dream-Cubed without World-GAN | done 15 Dec | `docs/RESULTS.md` 7d, 7e |
+| 7c | E20 designer model: GPU evaluation and retrain; designer demo (`server.py --design`) checked | done 15 Dec | `results/summary.md` (15 Dec) |
+| 8 | The paper (related work draft in `paper/related_work.tex`; Doom dataset dropped 14 Dec) | about 3 weeks | abstract 4 Jan, paper 11 Jan |
 
 ### 1. Self-train the without-TT (PCA) version (done 29 Nov)
 Result: tie with TT at N <= 4; at N >= 16 TT keeps a small edge over the null that PCA does not. Table in

@@ -594,12 +594,14 @@ Data `data/dreamcubed_f{0..5}_{train,test}.npz` (leave-one-map-out; never commit
 `results/task4_*.out`, summary `results/e17_summary/` (latest). Runs `e17_tt_f*`, `e17_pca_f*`, `e17_rd_f0`, `e17_timing`.
 - Pooled 600 routes, median share model / null: TT N=1 0.61% / 19.2%, N=16 0.00% / 0.15%; PCA N=1 0.06% / 18.7%,
   N=16 0.00% / 0.15%. Per-route wins at N=16: TT 68% / 21% (p 4e-15), PCA 62% / 25% (p 3e-7). Means are heavy-tailed:
-  N=1 null mean 58-128% per fold (random real detail that decodes to near-solid rock), and at N=16 the model's mean is
+  N=1 null mean 5,821-12,758% per fold (corrected 14 Dec: the stored shares are fractions; the cause is the cleanup
+  filling open space the route does not touch, see "Correction, 14 Dec" below), and at N=16 the model's mean is
   above the null's (TT 1.17% vs 0.76%) because about 8% of routes still need more than 5% changed. Checker 100%.
 - Realism N=16: 1-NNA 0.44-0.70 (real held-out 0.47-0.54), TPKL 0.11-0.21. Near-copies (air IoU >= 0.95 to a training
   chunk) 38-89% per fold, real held-out 29-32%: generated chunks lean to common open shapes.
 - Dungeon basis does not transfer (air IoU 0.26-0.28 at 128 tokens; own basis 0.91-0.94).
-- E2 fold 0: TT 0.38M numbers vs PCA 12.58M at the same IoU (0.931 / 0.930, 128 columns).
+- E2 fold 0: rank-128 TT 0.38M numbers vs PCA 12.58M at the same IoU (0.931 / 0.930, 128 columns); the pipeline's
+  R=512 basis has 5.25M numbers (2.4x smaller than PCA).
 - Timing (fold 0, cool GPU) N=1 / N=16 median ms: TT 131 / 428, PCA 112 / 345.
 - Two bugs found and fixed: `ugen/e8.py` crashed when a route ends on its start cell (fold 2 PCA stopped in its final
   evaluation; rerun 15:58-16:21); the chain's log check matched "self-training done" and reported that crash as OK (now
@@ -627,3 +629,49 @@ the finished level re-encoded as the 3D viewer's blob stage does), the 16 candid
 48.8%), the guarantee's changes (109 carved, 5 filled) and the final level in the viewer's tile style.
 `demo/gen_video.html` plays it as 7 captioned stages and records itself (84 s, 1080p60):
 `results/gen_video/20261129-181837/generation_video.mp4` (34 MB) and a 720p copy (4 MB); not in git.
+
+## Correction, 14 Dec: Dream-Cubed shares and four unsupported explanations
+- The E17 shares in `metrics.json` are fractions. Earlier notes read them as percentages (100x too small) for the means:
+  real held-out levels 38-144% per fold (not 0.38-1.44%), N=1 null 5,821-12,758%, N=1 model 30-741% (TT). Medians,
+  per-route wins and N=16 means were right. `docs/RESULTS.md` 7c is corrected.
+- Cause, checked on the 600 real held-out levels (100 per fold) rerun through the guarantee: the connect cleanup's prune
+  fills every open region the route does not touch. 66 of 600 levels go above 100%; on those, 1,147,240 cells were
+  filled and 1,169 dug. Worst level (fold 2, test 73): 26,218 of 26,492 open cells filled, 304 left open, share 86.3
+  (8,634%). The earlier "near-solid rock" explanation was wrong (digging alone cannot pass 100%).
+- Pooled median for real held-out levels: 17.5% (100 of 600 need no change).
+- Also corrected: "33x smaller" holds only for a rank-128 TT basis (pipeline basis 2.4x); the near-copy reason for real
+  held-out chunks (overlap) cannot apply across maps; "slower because the GPU also renders" was not tested; the
+  generation video skips seeds until a route has a key-door pair and shows no chest.
+
+## 14 Dec: framing of the E19 baselines and the on/off-route split
+- Decision: frame retrieval and random raw levels as copy baselines (300/300 raw copies, ours 0); no best-of-N rerun
+  of the baselines; no Doom dataset.
+- New `scripts/e19_split.py` splits repair per 100 open cells into edits on the requested route cells and edits
+  elsewhere (they add up to the total). Added after seeing the CPU pilot, before the GPU run: secondary analysis.
+- CPU pilot (`results/route_study_v1`): ours 23.28 = 14.11 on route + 9.16 away; retrieval 8.61 = 6.75 + 1.86; random
+  raw 23.99 = 14.53 + 9.46 (median away 0.37 vs ours 4.36). Retrieval wins mostly on route cells. Table in RESULTS 7d.
+- Correction to a chat table: `lock_edits` is a separate ablation (route carved into the raw grid), not part of the
+  repair; do not report it as the on-route share.
+
+## 15 Dec: E19 GPU run finished (full-size World-GAN)
+- `results/e19_v2` (metrics.json, rows.csv), all 14 methods x 3 seeds, 4,200 rows; table in RESULTS 7d.
+- Ours 25.27 per 100 cells; full World-GAN 61.95 (reduced CPU version 123.01); WFC with route 56.98. Ours beats every
+  non-copy method (p <= 2e-13).
+- Change from the CPU pilot: random raw real levels 23.63 now beat ours (+1.65, ours worse on 187/300 pairs, p = 2e-5);
+  CPU pilot was a tie (23.28 vs 23.99). Our mean is within the seed spread (22.1 to 27.9). No tie claim over random raw.
+
+## 15 Dec: designer model (E20) on the GPU and the designer demo
+- `e20_controls.py --evaluate` on CUDA reproduces Tarun's saved metrics exactly (`results/e20_eval_gpu.json`).
+- GPU retrain (`results/e20_gpu`, same settings: 8,192 train, 512 test, 2,400 steps, seed 20) matches the CPU model
+  within 0.002 floor IoU (matched: IoU 0.942, height error 0.460).
+- Controls with little or no effect when shifted alone: openness, branches and winding (IoU and height error stay at
+  the matched values), symmetry only slightly (IoU 0.933 vs 0.942). Environment, shape, room, rise, hazards and locks
+  do change the output. Tell Tarun before the paper claims every slider works.
+- Designer demo (`server.py --design`, launch entry "designer", port 8768): Citadel 64³ built and both paths checked
+  (165 / 175 steps, 5.5 s); Grotto rebuilt with the same floor plan and a different look, no console errors.
+
+## 15 Dec: E19 baselines on Dream-Cubed (no World-GAN)
+- `data/dreamcubed_raw/e19` (not for git), 13 methods x 6 folds x 100 routes, about 2.5 h on the GPU. Table in RESULTS 7e.
+- Per route ours beats every method, including retrieval (342/209, p = 2e-7) and the real level (389/157, p = 2e-20);
+  lowest median (1.99 per 100 cells). On the mean, retrieval 57.6, real level 87.7 and ours before self-training 89.9
+  are lower than ours 154.4: a few huge fills away from the route dominate the mean.

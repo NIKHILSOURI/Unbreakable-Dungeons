@@ -1,0 +1,2041 @@
+{
+  "smoke": false,
+  "dataset": "v2",
+  "groups": {
+    "0": {
+      "random_raw": {
+        "attempts": 100,
+        "completed": 100,
+        "raw": 1,
+        "gated_attempts": 77,
+        "gated_completed": 77,
+        "carve": 52,
+        "full": 77,
+        "edits": 197.61
+      },
+      "random_tt": {
+        "attempts": 100,
+        "completed": 100,
+        "raw": 0,
+        "gated_attempts": 77,
+        "gated_completed": 77,
+        "carve": 68,
+        "full": 77,
+        "edits": 300.85
+      },
+      "random_tt128": {
+        "attempts": 100,
+        "completed": 100,
+        "raw": 0,
+        "gated_attempts": 77,
+        "gated_completed": 77,
+        "carve": 73,
+        "full": 77,
+        "edits": 300.01
+      },
+      "real_pair": {
+        "attempts": 100,
+        "completed": 100,
+        "raw": 100,
+        "gated_attempts": 77,
+        "gated_completed": 77,
+        "carve": 77,
+        "full": 77,
+        "edits": 8.87
+      },
+      "retrieval": {
+        "attempts": 100,
+        "completed": 100,
+        "raw": 9,
+        "gated_attempts": 77,
+        "gated_completed": 77,
+        "carve": 32,
+        "full": 77,
+        "edits": 93.27
+      },
+      "retrieval_16": {
+        "attempts": 100,
+        "completed": 100,
+        "raw": 5,
+        "gated_attempts": 77,
+        "gated_completed": 77,
+        "carve": 24,
+        "full": 77,
+        "edits": 122.25
+      },
+      "route_only": {
+        "attempts": 100,
+        "completed": 100,
+        "raw": 0,
+        "gated_attempts": 77,
+        "gated_completed": 77,
+        "carve": 77,
+        "full": 77,
+        "edits": 155.13
+      },
+      "tt": {
+        "attempts": 100,
+        "completed": 100,
+        "raw": 0,
+        "gated_attempts": 77,
+        "gated_completed": 77,
+        "carve": 56,
+        "full": 77,
+        "edits": 164.19
+      },
+      "tt_base": {
+        "attempts": 100,
+        "completed": 100,
+        "raw": 0,
+        "gated_attempts": 77,
+        "gated_completed": 77,
+        "carve": 57,
+        "full": 77,
+        "edits": 171.73
+      },
+      "tt_mismatch": {
+        "attempts": 100,
+        "completed": 100,
+        "raw": 0,
+        "gated_attempts": 77,
+        "gated_completed": 77,
+        "carve": 72,
+        "full": 77,
+        "edits": 276.36
+      },
+      "wfc": {
+        "attempts": 100,
+        "completed": 100,
+        "raw": 0,
+        "gated_attempts": 77,
+        "gated_completed": 77,
+        "carve": 74,
+        "full": 77,
+        "edits": 1373.37
+      },
+      "wfc_one_example": {
+        "attempts": 100,
+        "completed": 87,
+        "raw": 0,
+        "gated_attempts": 77,
+        "gated_completed": 70,
+        "carve": 68,
+        "full": 70,
+        "edits": 772.2298850574713
+      },
+      "wfc_route": {
+        "attempts": 100,
+        "completed": 100,
+        "raw": 100,
+        "gated_attempts": 77,
+        "gated_completed": 77,
+        "carve": 21,
+        "full": 77,
+        "edits": 1276.92
+      },
+      "world_gan": {
+        "attempts": 100,
+        "completed": 100,
+        "raw": 0,
+        "gated_attempts": 77,
+        "gated_completed": 77,
+        "carve": 76,
+        "full": 77,
+        "edits": 313.72
+      }
+    },
+    "1": {
+      "random_raw": {
+        "attempts": 100,
+        "completed": 100,
+        "raw": 1,
+        "gated_attempts": 77,
+        "gated_completed": 77,
+        "carve": 56,
+        "full": 77,
+        "edits": 166.86
+      },
+      "random_tt": {
+        "attempts": 100,
+        "completed": 100,
+        "raw": 0,
+        "gated_attempts": 77,
+        "gated_completed": 77,
+        "carve": 68,
+        "full": 77,
+        "edits": 253.57
+      },
+      "random_tt128": {
+        "attempts": 100,
+        "completed": 100,
+        "raw": 0,
+        "gated_attempts": 77,
+        "gated_completed": 77,
+        "carve": 71,
+        "full": 77,
+        "edits": 262.6
+      },
+      "real_pair": {
+        "attempts": 100,
+        "completed": 100,
+        "raw": 100,
+        "gated_attempts": 77,
+        "gated_completed": 77,
+        "carve": 77,
+        "full": 77,
+        "edits": 8.87
+      },
+      "retrieval": {
+        "attempts": 100,
+        "completed": 100,
+        "raw": 8,
+        "gated_attempts": 77,
+        "gated_completed": 77,
+        "carve": 25,
+        "full": 77,
+        "edits": 96.52
+      },
+      "retrieval_16": {
+        "attempts": 100,
+        "completed": 100,
+        "raw": 4,
+        "gated_attempts": 77,
+        "gated_completed": 77,
+        "carve": 26,
+        "full": 77,
+        "edits": 131.93
+      },
+      "route_only": {
+        "attempts": 100,
+        "completed": 100,
+        "raw": 0,
+        "gated_attempts": 77,
+        "gated_completed": 77,
+        "carve": 77,
+        "full": 77,
+        "edits": 155.13
+      },
+      "tt": {
+        "attempts": 100,
+        "completed": 100,
+        "raw": 0,
+        "gated_attempts": 77,
+        "gated_completed": 77,
+        "carve": 52,
+        "full": 77,
+        "edits": 163.9
+      },
+      "tt_base": {
+        "attempts": 100,
+        "completed": 100,
+        "raw": 0,
+        "gated_attempts": 77,
+        "gated_completed": 77,
+        "carve": 59,
+        "full": 77,
+        "edits": 163.36
+      },
+      "tt_mismatch": {
+        "attempts": 100,
+        "completed": 100,
+        "raw": 0,
+        "gated_attempts": 77,
+        "gated_completed": 77,
+        "carve": 74,
+        "full": 77,
+        "edits": 268.44
+      },
+      "wfc": {
+        "attempts": 100,
+        "completed": 100,
+        "raw": 0,
+        "gated_attempts": 77,
+        "gated_completed": 77,
+        "carve": 73,
+        "full": 77,
+        "edits": 1459.62
+      },
+      "wfc_one_example": {
+        "attempts": 100,
+        "completed": 93,
+        "raw": 0,
+        "gated_attempts": 77,
+        "gated_completed": 71,
+        "carve": 64,
+        "full": 71,
+        "edits": 1618.978494623656
+      },
+      "wfc_route": {
+        "attempts": 100,
+        "completed": 100,
+        "raw": 100,
+        "gated_attempts": 77,
+        "gated_completed": 77,
+        "carve": 26,
+        "full": 75,
+        "edits": 1337.73
+      },
+      "world_gan": {
+        "attempts": 100,
+        "completed": 100,
+        "raw": 0,
+        "gated_attempts": 77,
+        "gated_completed": 77,
+        "carve": 66,
+        "full": 73,
+        "edits": 656.94
+      }
+    },
+    "2": {
+      "random_raw": {
+        "attempts": 100,
+        "completed": 100,
+        "raw": 1,
+        "gated_attempts": 77,
+        "gated_completed": 77,
+        "carve": 58,
+        "full": 77,
+        "edits": 165.07
+      },
+      "random_tt": {
+        "attempts": 100,
+        "completed": 100,
+        "raw": 0,
+        "gated_attempts": 77,
+        "gated_completed": 77,
+        "carve": 67,
+        "full": 77,
+        "edits": 281.42
+      },
+      "random_tt128": {
+        "attempts": 100,
+        "completed": 100,
+        "raw": 0,
+        "gated_attempts": 77,
+        "gated_completed": 77,
+        "carve": 69,
+        "full": 77,
+        "edits": 291.63
+      },
+      "real_pair": {
+        "attempts": 100,
+        "completed": 100,
+        "raw": 100,
+        "gated_attempts": 77,
+        "gated_completed": 77,
+        "carve": 77,
+        "full": 77,
+        "edits": 8.87
+      },
+      "retrieval": {
+        "attempts": 100,
+        "completed": 100,
+        "raw": 6,
+        "gated_attempts": 77,
+        "gated_completed": 77,
+        "carve": 33,
+        "full": 77,
+        "edits": 103.88
+      },
+      "retrieval_16": {
+        "attempts": 100,
+        "completed": 100,
+        "raw": 10,
+        "gated_attempts": 77,
+        "gated_completed": 77,
+        "carve": 26,
+        "full": 77,
+        "edits": 132.52
+      },
+      "route_only": {
+        "attempts": 100,
+        "completed": 100,
+        "raw": 0,
+        "gated_attempts": 77,
+        "gated_completed": 77,
+        "carve": 77,
+        "full": 77,
+        "edits": 155.13
+      },
+      "tt": {
+        "attempts": 100,
+        "completed": 100,
+        "raw": 0,
+        "gated_attempts": 77,
+        "gated_completed": 77,
+        "carve": 50,
+        "full": 77,
+        "edits": 157.51
+      },
+      "tt_base": {
+        "attempts": 100,
+        "completed": 100,
+        "raw": 0,
+        "gated_attempts": 77,
+        "gated_completed": 77,
+        "carve": 50,
+        "full": 77,
+        "edits": 177.67
+      },
+      "tt_mismatch": {
+        "attempts": 100,
+        "completed": 100,
+        "raw": 0,
+        "gated_attempts": 77,
+        "gated_completed": 77,
+        "carve": 70,
+        "full": 77,
+        "edits": 265.12
+      },
+      "wfc": {
+        "attempts": 100,
+        "completed": 100,
+        "raw": 0,
+        "gated_attempts": 77,
+        "gated_completed": 77,
+        "carve": 76,
+        "full": 77,
+        "edits": 1519.75
+      },
+      "wfc_one_example": {
+        "attempts": 100,
+        "completed": 90,
+        "raw": 0,
+        "gated_attempts": 77,
+        "gated_completed": 71,
+        "carve": 69,
+        "full": 71,
+        "edits": 1260.6888888888889
+      },
+      "wfc_route": {
+        "attempts": 100,
+        "completed": 100,
+        "raw": 100,
+        "gated_attempts": 77,
+        "gated_completed": 77,
+        "carve": 25,
+        "full": 76,
+        "edits": 1207.47
+      },
+      "world_gan": {
+        "attempts": 100,
+        "completed": 100,
+        "raw": 0,
+        "gated_attempts": 77,
+        "gated_completed": 77,
+        "carve": 76,
+        "full": 77,
+        "edits": 299.77
+      }
+    }
+  },
+  "totals": {
+    "random_raw": {
+      "attempts": 300,
+      "completed": 300,
+      "raw": 3,
+      "gated_attempts": 231,
+      "gated_completed": 231,
+      "carve": 166,
+      "full": 231,
+      "edits": 176.51333333333332
+    },
+    "random_tt": {
+      "attempts": 300,
+      "completed": 300,
+      "raw": 0,
+      "gated_attempts": 231,
+      "gated_completed": 231,
+      "carve": 203,
+      "full": 231,
+      "edits": 278.61333333333334
+    },
+    "random_tt128": {
+      "attempts": 300,
+      "completed": 300,
+      "raw": 0,
+      "gated_attempts": 231,
+      "gated_completed": 231,
+      "carve": 213,
+      "full": 231,
+      "edits": 284.74666666666667
+    },
+    "real_pair": {
+      "attempts": 300,
+      "completed": 300,
+      "raw": 300,
+      "gated_attempts": 231,
+      "gated_completed": 231,
+      "carve": 231,
+      "full": 231,
+      "edits": 8.87
+    },
+    "retrieval": {
+      "attempts": 300,
+      "completed": 300,
+      "raw": 23,
+      "gated_attempts": 231,
+      "gated_completed": 231,
+      "carve": 90,
+      "full": 231,
+      "edits": 97.89
+    },
+    "retrieval_16": {
+      "attempts": 300,
+      "completed": 300,
+      "raw": 19,
+      "gated_attempts": 231,
+      "gated_completed": 231,
+      "carve": 76,
+      "full": 231,
+      "edits": 128.9
+    },
+    "route_only": {
+      "attempts": 300,
+      "completed": 300,
+      "raw": 0,
+      "gated_attempts": 231,
+      "gated_completed": 231,
+      "carve": 231,
+      "full": 231,
+      "edits": 155.13
+    },
+    "tt": {
+      "attempts": 300,
+      "completed": 300,
+      "raw": 0,
+      "gated_attempts": 231,
+      "gated_completed": 231,
+      "carve": 158,
+      "full": 231,
+      "edits": 161.86666666666667
+    },
+    "tt_base": {
+      "attempts": 300,
+      "completed": 300,
+      "raw": 0,
+      "gated_attempts": 231,
+      "gated_completed": 231,
+      "carve": 166,
+      "full": 231,
+      "edits": 170.92
+    },
+    "tt_mismatch": {
+      "attempts": 300,
+      "completed": 300,
+      "raw": 0,
+      "gated_attempts": 231,
+      "gated_completed": 231,
+      "carve": 216,
+      "full": 231,
+      "edits": 269.97333333333336
+    },
+    "wfc": {
+      "attempts": 300,
+      "completed": 300,
+      "raw": 0,
+      "gated_attempts": 231,
+      "gated_completed": 231,
+      "carve": 223,
+      "full": 231,
+      "edits": 1450.9133333333334
+    },
+    "wfc_one_example": {
+      "attempts": 300,
+      "completed": 270,
+      "raw": 0,
+      "gated_attempts": 231,
+      "gated_completed": 212,
+      "carve": 201,
+      "full": 212,
+      "edits": 1226.7074074074073
+    },
+    "wfc_route": {
+      "attempts": 300,
+      "completed": 300,
+      "raw": 300,
+      "gated_attempts": 231,
+      "gated_completed": 231,
+      "carve": 72,
+      "full": 228,
+      "edits": 1274.04
+    },
+    "world_gan": {
+      "attempts": 300,
+      "completed": 300,
+      "raw": 0,
+      "gated_attempts": 231,
+      "gated_completed": 231,
+      "carve": 218,
+      "full": 227,
+      "edits": 423.4766666666667
+    }
+  },
+  "paired": {
+    "routes": 100,
+    "seeds": 3,
+    "proposals": 4200,
+    "verified_walks": 4170,
+    "contrasts": {
+      "tt-minus-tt_base": {
+        "repair_per_100": {
+          "routes": 100,
+          "mean": -2.9202509197448747,
+          "seed_means": [
+            -7.01535347904265,
+            -1.0268294707745553,
+            -0.7185698094174203
+          ],
+          "lower": 80,
+          "ties": 0,
+          "higher": 20,
+          "interval95": [
+            -6.755140768413758,
+            3.664579835565746
+          ]
+        },
+        "edited_voxels": {
+          "routes": 100,
+          "mean": -9.053333333333335,
+          "seed_means": [
+            -7.54,
+            0.54,
+            -20.16
+          ],
+          "lower": 65,
+          "ties": 1,
+          "higher": 34,
+          "interval95": [
+            -14.23358333333333,
+            -3.379916666666669
+          ]
+        },
+        "raw_reachable": {
+          "routes": 100,
+          "mean": 0.0,
+          "seed_means": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": 0,
+          "ties": 100,
+          "higher": 0,
+          "interval95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "tt-minus-tt_mismatch": {
+        "repair_per_100": {
+          "routes": 100,
+          "mean": -13.033002076757718,
+          "seed_means": [
+            -15.830579056705739,
+            -11.418028381857587,
+            -11.850398791709825
+          ],
+          "lower": 80,
+          "ties": 0,
+          "higher": 20
+        },
+        "edited_voxels": {
+          "routes": 100,
+          "mean": -108.10666666666668,
+          "seed_means": [
+            -112.17,
+            -104.54,
+            -107.61
+          ],
+          "lower": 89,
+          "ties": 0,
+          "higher": 11
+        },
+        "raw_reachable": {
+          "routes": 100,
+          "mean": 0.0,
+          "seed_means": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": 0,
+          "ties": 100,
+          "higher": 0
+        }
+      },
+      "tt-minus-random_tt128": {
+        "repair_per_100": {
+          "routes": 100,
+          "mean": -16.49708927207673,
+          "seed_means": [
+            -28.52891794228206,
+            -9.21438134412195,
+            -11.747968529826178
+          ],
+          "lower": 91,
+          "ties": 0,
+          "higher": 9,
+          "interval95": [
+            -25.749402806776047,
+            -6.413976221835539
+          ]
+        },
+        "edited_voxels": {
+          "routes": 100,
+          "mean": -122.87999999999998,
+          "seed_means": [
+            -135.82,
+            -98.7,
+            -134.12
+          ],
+          "lower": 94,
+          "ties": 0,
+          "higher": 6,
+          "interval95": [
+            -143.30725,
+            -102.5351666666667
+          ]
+        },
+        "raw_reachable": {
+          "routes": 100,
+          "mean": 0.0,
+          "seed_means": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": 0,
+          "ties": 100,
+          "higher": 0,
+          "interval95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "tt-minus-random_tt": {
+        "repair_per_100": {
+          "routes": 100,
+          "mean": -12.497854631684623,
+          "seed_means": [
+            -23.841853897653465,
+            -7.753691454045029,
+            -5.8980185433553745
+          ],
+          "lower": 79,
+          "ties": 0,
+          "higher": 21,
+          "interval95": [
+            -22.33445609210397,
+            -1.7359631422965427
+          ]
+        },
+        "edited_voxels": {
+          "routes": 100,
+          "mean": -116.74666666666668,
+          "seed_means": [
+            -136.66,
+            -89.67,
+            -123.91
+          ],
+          "lower": 89,
+          "ties": 0,
+          "higher": 11,
+          "interval95": [
+            -141.68733333333333,
+            -92.16808333333334
+          ]
+        },
+        "raw_reachable": {
+          "routes": 100,
+          "mean": 0.0,
+          "seed_means": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": 0,
+          "ties": 100,
+          "higher": 0,
+          "interval95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "tt-minus-random_raw": {
+        "repair_per_100": {
+          "routes": 100,
+          "mean": 1.6473607286573746,
+          "seed_means": [
+            -11.257313759565054,
+            6.528666570594665,
+            9.67072937494251
+          ],
+          "lower": 35,
+          "ties": 0,
+          "higher": 65,
+          "interval95": [
+            -7.436399306343106,
+            12.617838101683406
+          ]
+        },
+        "edited_voxels": {
+          "routes": 100,
+          "mean": -14.646666666666663,
+          "seed_means": [
+            -33.42,
+            -2.96,
+            -7.56
+          ],
+          "lower": 51,
+          "ties": 0,
+          "higher": 49,
+          "interval95": [
+            -34.31341666666667,
+            5.613416666666664
+          ]
+        },
+        "raw_reachable": {
+          "routes": 100,
+          "mean": -0.01,
+          "seed_means": [
+            -0.01,
+            -0.01,
+            -0.01
+          ],
+          "lower": 3,
+          "ties": 97,
+          "higher": 0,
+          "interval95": [
+            -0.02333333333333333,
+            0.0
+          ]
+        }
+      },
+      "retrieval-minus-tt": {
+        "repair_per_100": {
+          "routes": 100,
+          "mean": -16.72294459673127,
+          "seed_means": [
+            -13.867590853849231,
+            -17.60584315771561,
+            -18.69539977862896
+          ],
+          "lower": 97,
+          "ties": 0,
+          "higher": 3,
+          "interval95": [
+            -25.848266342232144,
+            -11.553484213369238
+          ]
+        },
+        "edited_voxels": {
+          "routes": 100,
+          "mean": -63.97666666666666,
+          "seed_means": [
+            -70.92,
+            -67.38,
+            -53.63
+          ],
+          "lower": 94,
+          "ties": 0,
+          "higher": 6,
+          "interval95": [
+            -76.83041666666668,
+            -53.04316666666667
+          ]
+        },
+        "raw_reachable": {
+          "routes": 100,
+          "mean": 0.07666666666666666,
+          "seed_means": [
+            0.09,
+            0.08,
+            0.06
+          ],
+          "lower": 0,
+          "ties": 77,
+          "higher": 23,
+          "interval95": [
+            0.04999999999999999,
+            0.10666666666666666
+          ]
+        }
+      },
+      "retrieval_16-minus-tt": {
+        "repair_per_100": {
+          "routes": 100,
+          "mean": -13.371316348222846,
+          "seed_means": [
+            -10.76178616654604,
+            -13.393226246614388,
+            -15.958936631508106
+          ],
+          "lower": 94,
+          "ties": 0,
+          "higher": 6,
+          "interval95": [
+            -22.664154471972054,
+            -8.157963003746755
+          ]
+        },
+        "edited_voxels": {
+          "routes": 100,
+          "mean": -32.96666666666667,
+          "seed_means": [
+            -41.94,
+            -31.97,
+            -24.99
+          ],
+          "lower": 84,
+          "ties": 1,
+          "higher": 15,
+          "interval95": [
+            -47.46333333333333,
+            -21.17
+          ]
+        },
+        "raw_reachable": {
+          "routes": 100,
+          "mean": 0.06333333333333332,
+          "seed_means": [
+            0.05,
+            0.04,
+            0.1
+          ],
+          "lower": 0,
+          "ties": 81,
+          "higher": 19,
+          "interval95": [
+            0.039999999999999994,
+            0.09
+          ]
+        }
+      },
+      "retrieval_16-minus-random_raw": {
+        "repair_per_100": {
+          "routes": 100,
+          "mean": -11.723955619565473,
+          "seed_means": [
+            -22.019099926111092,
+            -6.864559676019724,
+            -6.288207256565596
+          ],
+          "lower": 85,
+          "ties": 0,
+          "higher": 15,
+          "interval95": [
+            -18.381651573088966,
+            -6.829919633966371
+          ]
+        },
+        "edited_voxels": {
+          "routes": 100,
+          "mean": -47.61333333333333,
+          "seed_means": [
+            -75.36,
+            -34.93,
+            -32.55
+          ],
+          "lower": 91,
+          "ties": 0,
+          "higher": 9,
+          "interval95": [
+            -63.02116666666667,
+            -33.59991666666667
+          ]
+        },
+        "raw_reachable": {
+          "routes": 100,
+          "mean": 0.05333333333333333,
+          "seed_means": [
+            0.04,
+            0.03,
+            0.09
+          ],
+          "lower": 2,
+          "ties": 80,
+          "higher": 18,
+          "interval95": [
+            0.026666666666666665,
+            0.07999999999999999
+          ]
+        }
+      },
+      "retrieval-minus-retrieval_16": {
+        "repair_per_100": {
+          "routes": 100,
+          "mean": -3.351628248508423,
+          "seed_means": [
+            -3.1058046873031913,
+            -4.212616911101219,
+            -2.73646314712086
+          ],
+          "lower": 93,
+          "ties": 0,
+          "higher": 7,
+          "interval95": [
+            -4.181218731289973,
+            -2.491711363965696
+          ]
+        },
+        "edited_voxels": {
+          "routes": 100,
+          "mean": -31.010000000000005,
+          "seed_means": [
+            -28.98,
+            -35.41,
+            -28.64
+          ],
+          "lower": 92,
+          "ties": 1,
+          "higher": 7,
+          "interval95": [
+            -38.110083333333336,
+            -23.54966666666667
+          ]
+        },
+        "raw_reachable": {
+          "routes": 100,
+          "mean": 0.01333333333333333,
+          "seed_means": [
+            0.04,
+            0.04,
+            -0.04
+          ],
+          "lower": 16,
+          "ties": 64,
+          "higher": 20,
+          "interval95": [
+            -0.026666666666666665,
+            0.05333333333333333
+          ]
+        }
+      },
+      "wfc_route-minus-wfc": {
+        "repair_per_100": {
+          "routes": 100,
+          "mean": -122.45220173113955,
+          "seed_means": [
+            -124.05230316986572,
+            -96.61511970876484,
+            -146.68918231478818
+          ],
+          "lower": 99,
+          "ties": 0,
+          "higher": 1,
+          "interval95": [
+            -143.88401886345056,
+            -103.18890985604472
+          ]
+        },
+        "edited_voxels": {
+          "routes": 100,
+          "mean": -176.87333333333333,
+          "seed_means": [
+            -96.45,
+            -121.89,
+            -312.28
+          ],
+          "lower": 65,
+          "ties": 0,
+          "higher": 35,
+          "interval95": [
+            -248.36216666666667,
+            -102.57283333333336
+          ]
+        },
+        "raw_reachable": {
+          "routes": 100,
+          "mean": 1.0,
+          "seed_means": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "lower": 0,
+          "ties": 0,
+          "higher": 100,
+          "interval95": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "wfc_route-minus-tt": {
+        "repair_per_100": {
+          "routes": 100,
+          "mean": 31.710921391793477,
+          "seed_means": [
+            35.72870394752723,
+            34.17340603570709,
+            25.23065419214609
+          ],
+          "lower": 4,
+          "ties": 0,
+          "higher": 96,
+          "interval95": [
+            20.714913133024744,
+            40.230843662164595
+          ]
+        },
+        "edited_voxels": {
+          "routes": 100,
+          "mean": 1112.1733333333332,
+          "seed_means": [
+            1112.73,
+            1173.83,
+            1049.96
+          ],
+          "lower": 0,
+          "ties": 0,
+          "higher": 100,
+          "interval95": [
+            1050.7725833333334,
+            1174.9141666666665
+          ]
+        },
+        "raw_reachable": {
+          "routes": 100,
+          "mean": 1.0,
+          "seed_means": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "lower": 0,
+          "ties": 0,
+          "higher": 100,
+          "interval95": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "random_tt128-minus-random_tt": {
+        "repair_per_100": {
+          "routes": 100,
+          "mean": 3.9992346403921073,
+          "seed_means": [
+            4.687064044628596,
+            1.460689890076924,
+            5.849949986470806
+          ],
+          "lower": 15,
+          "ties": 0,
+          "higher": 85,
+          "interval95": [
+            0.7803618741936162,
+            6.344618338218363
+          ]
+        },
+        "edited_voxels": {
+          "routes": 100,
+          "mean": 6.133333333333331,
+          "seed_means": [
+            -0.84,
+            9.03,
+            10.21
+          ],
+          "lower": 36,
+          "ties": 1,
+          "higher": 63,
+          "interval95": [
+            -2.4369166666666664,
+            13.72
+          ]
+        },
+        "raw_reachable": {
+          "routes": 100,
+          "mean": 0.0,
+          "seed_means": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lower": 0,
+          "ties": 100,
+          "higher": 0,
+          "interval95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "conditions": {
+      "tt": {
+        "attempts": 300,
+        "generated": 300,
+        "raw_reachable": 0,
+        "passed": 300,
+        "statuses": {
+          "passed": 300
+        },
+        "edited_voxels": {
+          "mean": 161.86666666666667,
+          "median": 150.0,
+          "p90": 231.0
+        },
+        "repair_per_100": {
+          "mean": 25.27289253470279,
+          "median": 18.044805656100944,
+          "p90": 34.34699136380453
+        },
+        "final_air": {
+          "mean": 837.6633333333333,
+          "median": 847.5,
+          "p90": 1245.1
+        },
+        "route_errors": {
+          "mean": 118.97333333333333,
+          "median": 115.5,
+          "p90": 184.4000000000001
+        },
+        "off_route_edits": {
+          "mean": 55.946666666666665,
+          "median": 41.0,
+          "p90": 115.0
+        },
+        "witness_moves": {
+          "mean": 67.13666666666667,
+          "median": 65.0,
+          "p90": 110.0
+        },
+        "raw_air": {
+          "mean": 722.66,
+          "median": 718.0,
+          "p90": 1109.2
+        },
+        "lock_edits": {
+          "mean": 118.97333333333333,
+          "median": 115.5,
+          "p90": 184.4000000000001
+        },
+        "input_pairs": 327,
+        "retained_pairs": 327,
+        "necessary_pairs": 327,
+        "exact_pairs": 267,
+        "raw_copy": 0,
+        "final_copy": 0,
+        "gated_outputs": 231,
+        "lock_reachable": 300,
+        "lock_gates_preserved": 158,
+        "final_gates_preserved": 231,
+        "lock_necessary_pairs": 247,
+        "draft_seconds": 0.1358290999996825,
+        "repair_seconds": 0.057723949999854085
+      },
+      "tt_base": {
+        "attempts": 300,
+        "generated": 300,
+        "raw_reachable": 0,
+        "passed": 300,
+        "statuses": {
+          "passed": 300
+        },
+        "edited_voxels": {
+          "mean": 170.92,
+          "median": 161.5,
+          "p90": 246.10000000000025
+        },
+        "repair_per_100": {
+          "mean": 28.193143454447668,
+          "median": 23.703061676798377,
+          "p90": 43.85449536288062
+        },
+        "final_air": {
+          "mean": 705.5066666666667,
+          "median": 676.0,
+          "p90": 1083.3000000000002
+        },
+        "route_errors": {
+          "mean": 126.78333333333333,
+          "median": 122.5,
+          "p90": 192.20000000000005
+        },
+        "off_route_edits": {
+          "mean": 58.39666666666667,
+          "median": 40.0,
+          "p90": 130.10000000000025
+        },
+        "witness_moves": {
+          "mean": 67.41666666666667,
+          "median": 65.5,
+          "p90": 110.0
+        },
+        "raw_air": {
+          "mean": 578.5566666666666,
+          "median": 553.5,
+          "p90": 972.0
+        },
+        "lock_edits": {
+          "mean": 126.78333333333333,
+          "median": 122.5,
+          "p90": 192.20000000000005
+        },
+        "input_pairs": 327,
+        "retained_pairs": 327,
+        "necessary_pairs": 327,
+        "exact_pairs": 267,
+        "raw_copy": 0,
+        "final_copy": 0,
+        "gated_outputs": 231,
+        "lock_reachable": 300,
+        "lock_gates_preserved": 166,
+        "final_gates_preserved": 231,
+        "lock_necessary_pairs": 256,
+        "draft_seconds": 0.13572179999982836,
+        "repair_seconds": 0.05033240000011574
+      },
+      "tt_mismatch": {
+        "attempts": 300,
+        "generated": 300,
+        "raw_reachable": 0,
+        "passed": 300,
+        "statuses": {
+          "passed": 300
+        },
+        "edited_voxels": {
+          "mean": 269.97333333333336,
+          "median": 234.5,
+          "p90": 469.20000000000005
+        },
+        "repair_per_100": {
+          "mean": 38.3058946114605,
+          "median": 29.973501712839735,
+          "p90": 72.8160092139361
+        },
+        "final_air": {
+          "mean": 823.3333333333334,
+          "median": 822.5,
+          "p90": 1203.1000000000004
+        },
+        "route_errors": {
+          "mean": 153.73,
+          "median": 150.0,
+          "p90": 220.4000000000001
+        },
+        "off_route_edits": {
+          "mean": 133.65333333333334,
+          "median": 81.0,
+          "p90": 353.20000000000005
+        },
+        "witness_moves": {
+          "mean": 69.15666666666667,
+          "median": 66.5,
+          "p90": 114.10000000000002
+        },
+        "raw_air": {
+          "mean": 706.3133333333334,
+          "median": 702.5,
+          "p90": 1142.5
+        },
+        "lock_edits": {
+          "mean": 153.73,
+          "median": 150.0,
+          "p90": 220.4000000000001
+        },
+        "input_pairs": 327,
+        "retained_pairs": 327,
+        "necessary_pairs": 327,
+        "exact_pairs": 267,
+        "raw_copy": 0,
+        "final_copy": 0,
+        "gated_outputs": 231,
+        "lock_reachable": 300,
+        "lock_gates_preserved": 216,
+        "final_gates_preserved": 231,
+        "lock_necessary_pairs": 312,
+        "draft_seconds": 0.1348238999999012,
+        "repair_seconds": 0.05506394999974873
+      },
+      "random_tt128": {
+        "attempts": 300,
+        "generated": 300,
+        "raw_reachable": 0,
+        "passed": 300,
+        "statuses": {
+          "passed": 300
+        },
+        "edited_voxels": {
+          "mean": 284.74666666666667,
+          "median": 245.0,
+          "p90": 487.1
+        },
+        "repair_per_100": {
+          "mean": 41.76998180677952,
+          "median": 30.88888632189352,
+          "p90": 75.4670746211743
+        },
+        "final_air": {
+          "mean": 805.98,
+          "median": 787.5,
+          "p90": 1131.3000000000002
+        },
+        "route_errors": {
+          "mean": 154.81,
+          "median": 152.0,
+          "p90": 227.10000000000002
+        },
+        "off_route_edits": {
+          "mean": 147.82333333333332,
+          "median": 84.5,
+          "p90": 375.4000000000001
+        },
+        "witness_moves": {
+          "mean": 68.98333333333333,
+          "median": 66.5,
+          "p90": 114.0
+        },
+        "raw_air": {
+          "mean": 686.5,
+          "median": 681.0,
+          "p90": 1021.0
+        },
+        "lock_edits": {
+          "mean": 154.81,
+          "median": 152.0,
+          "p90": 227.10000000000002
+        },
+        "input_pairs": 327,
+        "retained_pairs": 327,
+        "necessary_pairs": 327,
+        "exact_pairs": 267,
+        "raw_copy": 0,
+        "final_copy": 0,
+        "gated_outputs": 231,
+        "lock_reachable": 300,
+        "lock_gates_preserved": 213,
+        "final_gates_preserved": 231,
+        "lock_necessary_pairs": 309,
+        "draft_seconds": 0.022510699998292694,
+        "repair_seconds": 0.05691840000008597
+      },
+      "random_tt": {
+        "attempts": 300,
+        "generated": 300,
+        "raw_reachable": 0,
+        "passed": 300,
+        "statuses": {
+          "passed": 300
+        },
+        "edited_voxels": {
+          "mean": 278.61333333333334,
+          "median": 223.5,
+          "p90": 552.8000000000002
+        },
+        "repair_per_100": {
+          "mean": 37.77074716638741,
+          "median": 24.51725082146769,
+          "p90": 72.29224662336327
+        },
+        "final_air": {
+          "mean": 905.33,
+          "median": 872.0,
+          "p90": 1266.0
+        },
+        "route_errors": {
+          "mean": 152.52,
+          "median": 149.5,
+          "p90": 227.0
+        },
+        "off_route_edits": {
+          "mean": 143.98,
+          "median": 61.5,
+          "p90": 427.1
+        },
+        "witness_moves": {
+          "mean": 68.63666666666667,
+          "median": 66.5,
+          "p90": 114.0
+        },
+        "raw_air": {
+          "mean": 828.2366666666667,
+          "median": 823.5,
+          "p90": 1200.9
+        },
+        "lock_edits": {
+          "mean": 152.52,
+          "median": 149.5,
+          "p90": 227.0
+        },
+        "input_pairs": 327,
+        "retained_pairs": 327,
+        "necessary_pairs": 327,
+        "exact_pairs": 267,
+        "raw_copy": 0,
+        "final_copy": 0,
+        "gated_outputs": 231,
+        "lock_reachable": 300,
+        "lock_gates_preserved": 203,
+        "final_gates_preserved": 231,
+        "lock_necessary_pairs": 299,
+        "draft_seconds": 0.033545300000241696,
+        "repair_seconds": 0.06501009999919916
+      },
+      "random_raw": {
+        "attempts": 300,
+        "generated": 300,
+        "raw_reachable": 3,
+        "passed": 300,
+        "statuses": {
+          "passed": 300
+        },
+        "edited_voxels": {
+          "mean": 176.51333333333332,
+          "median": 147.5,
+          "p90": 250.0
+        },
+        "repair_per_100": {
+          "mean": 23.625531806045412,
+          "median": 14.689162561576355,
+          "p90": 30.77818833277349
+        },
+        "final_air": {
+          "mean": 1017.1766666666666,
+          "median": 1008.5,
+          "p90": 1454.1
+        },
+        "route_errors": {
+          "mean": 152.15666666666667,
+          "median": 147.5,
+          "p90": 222.0
+        },
+        "off_route_edits": {
+          "mean": 44.42,
+          "median": 4.0,
+          "p90": 88.30000000000007
+        },
+        "witness_moves": {
+          "mean": 67.73,
+          "median": 66.0,
+          "p90": 110.20000000000005
+        },
+        "raw_air": {
+          "mean": 906.3733333333333,
+          "median": 901.5,
+          "p90": 1330.2
+        },
+        "lock_edits": {
+          "mean": 152.15666666666667,
+          "median": 147.5,
+          "p90": 222.0
+        },
+        "input_pairs": 327,
+        "retained_pairs": 327,
+        "necessary_pairs": 327,
+        "exact_pairs": 267,
+        "raw_copy": 300,
+        "final_copy": 0,
+        "gated_outputs": 231,
+        "lock_reachable": 300,
+        "lock_gates_preserved": 166,
+        "final_gates_preserved": 231,
+        "lock_necessary_pairs": 248,
+        "draft_seconds": 0.021740399999089277,
+        "repair_seconds": 0.06286700000055134
+      },
+      "retrieval_16": {
+        "attempts": 300,
+        "generated": 300,
+        "raw_reachable": 19,
+        "passed": 300,
+        "statuses": {
+          "passed": 300
+        },
+        "edited_voxels": {
+          "mean": 128.9,
+          "median": 116.5,
+          "p90": 193.0
+        },
+        "repair_per_100": {
+          "mean": 11.901576186479945,
+          "median": 10.238994593288194,
+          "p90": 18.734888576006227
+        },
+        "final_air": {
+          "mean": 1147.69,
+          "median": 1142.5,
+          "p90": 1552.6000000000001
+        },
+        "route_errors": {
+          "mean": 122.67,
+          "median": 118.0,
+          "p90": 178.10000000000002
+        },
+        "off_route_edits": {
+          "mean": 21.8,
+          "median": 3.0,
+          "p90": 65.20000000000005
+        },
+        "witness_moves": {
+          "mean": 66.14333333333333,
+          "median": 63.5,
+          "p90": 108.10000000000002
+        },
+        "raw_air": {
+          "mean": 1044.6166666666666,
+          "median": 1048.0,
+          "p90": 1441.1
+        },
+        "lock_edits": {
+          "mean": 122.67,
+          "median": 118.0,
+          "p90": 178.10000000000002
+        },
+        "input_pairs": 327,
+        "retained_pairs": 327,
+        "necessary_pairs": 327,
+        "exact_pairs": 267,
+        "raw_copy": 300,
+        "final_copy": 0,
+        "gated_outputs": 231,
+        "lock_reachable": 300,
+        "lock_gates_preserved": 76,
+        "final_gates_preserved": 231,
+        "lock_necessary_pairs": 124,
+        "draft_seconds": 0.02211529999931372,
+        "repair_seconds": 0.09543479999956617
+      },
+      "retrieval": {
+        "attempts": 300,
+        "generated": 300,
+        "raw_reachable": 23,
+        "passed": 300,
+        "statuses": {
+          "passed": 300
+        },
+        "edited_voxels": {
+          "mean": 97.89,
+          "median": 89.0,
+          "p90": 151.10000000000002
+        },
+        "repair_per_100": {
+          "mean": 8.549947937971519,
+          "median": 7.63152588458108,
+          "p90": 11.896241863170165
+        },
+        "final_air": {
+          "mean": 1178.8833333333334,
+          "median": 1189.5,
+          "p90": 1608.1
+        },
+        "route_errors": {
+          "mean": 89.83,
+          "median": 90.0,
+          "p90": 141.20000000000005
+        },
+        "off_route_edits": {
+          "mean": 19.493333333333332,
+          "median": 2.0,
+          "p90": 67.0
+        },
+        "witness_moves": {
+          "mean": 64.26333333333334,
+          "median": 62.0,
+          "p90": 103.10000000000002
+        },
+        "raw_air": {
+          "mean": 1103.89,
+          "median": 1109.5,
+          "p90": 1498.3000000000002
+        },
+        "lock_edits": {
+          "mean": 89.83,
+          "median": 90.0,
+          "p90": 141.20000000000005
+        },
+        "input_pairs": 327,
+        "retained_pairs": 327,
+        "necessary_pairs": 327,
+        "exact_pairs": 267,
+        "raw_copy": 300,
+        "final_copy": 0,
+        "gated_outputs": 231,
+        "lock_reachable": 300,
+        "lock_gates_preserved": 90,
+        "final_gates_preserved": 231,
+        "lock_necessary_pairs": 141,
+        "draft_seconds": 0.02185050000070987,
+        "repair_seconds": 0.0922926499993082
+      },
+      "route_only": {
+        "attempts": 300,
+        "generated": 300,
+        "raw_reachable": 0,
+        "passed": 300,
+        "statuses": {
+          "passed": 300
+        },
+        "edited_voxels": {
+          "mean": 155.13,
+          "median": 154.0,
+          "p90": 242.10000000000002
+        },
+        "repair_per_100": {
+          "mean": 100.0,
+          "median": 100.0,
+          "p90": 100.0
+        },
+        "final_air": {
+          "mean": 155.13,
+          "median": 154.0,
+          "p90": 242.10000000000002
+        },
+        "route_errors": {
+          "mean": 167.53,
+          "median": 165.0,
+          "p90": 243.30000000000007
+        },
+        "off_route_edits": {
+          "mean": 9.29,
+          "median": 0.0,
+          "p90": 60.0
+        },
+        "witness_moves": {
+          "mean": 69.53,
+          "median": 66.5,
+          "p90": 114.10000000000002
+        },
+        "raw_air": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p90": 0.0
+        },
+        "lock_edits": {
+          "mean": 167.53,
+          "median": 165.0,
+          "p90": 243.30000000000007
+        },
+        "input_pairs": 327,
+        "retained_pairs": 327,
+        "necessary_pairs": 327,
+        "exact_pairs": 267,
+        "raw_copy": 0,
+        "final_copy": 0,
+        "gated_outputs": 231,
+        "lock_reachable": 300,
+        "lock_gates_preserved": 231,
+        "final_gates_preserved": 231,
+        "lock_necessary_pairs": 327,
+        "draft_seconds": 2.8799998290196527e-05,
+        "repair_seconds": 0.014443099998970865
+      },
+      "real_pair": {
+        "attempts": 300,
+        "generated": 300,
+        "raw_reachable": 300,
+        "passed": 300,
+        "statuses": {
+          "passed": 300
+        },
+        "edited_voxels": {
+          "mean": 8.87,
+          "median": 0.0,
+          "p90": 52.40000000000009
+        },
+        "repair_per_100": {
+          "mean": 0.909557160910154,
+          "median": 0.0,
+          "p90": 4.6178010471204365
+        },
+        "final_air": {
+          "mean": 909.0,
+          "median": 916.5,
+          "p90": 1285.0000000000002
+        },
+        "route_errors": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p90": 0.0
+        },
+        "off_route_edits": {
+          "mean": 8.5,
+          "median": 0.0,
+          "p90": 49.30000000000007
+        },
+        "witness_moves": {
+          "mean": 69.53,
+          "median": 66.5,
+          "p90": 114.10000000000002
+        },
+        "raw_air": {
+          "mean": 901.33,
+          "median": 899.5,
+          "p90": 1285.0000000000002
+        },
+        "lock_edits": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p90": 0.0
+        },
+        "input_pairs": 327,
+        "retained_pairs": 327,
+        "necessary_pairs": 327,
+        "exact_pairs": 267,
+        "raw_copy": 0,
+        "final_copy": 0,
+        "gated_outputs": 231,
+        "lock_reachable": 300,
+        "lock_gates_preserved": 231,
+        "final_gates_preserved": 231,
+        "lock_necessary_pairs": 327,
+        "draft_seconds": 1.0450001354911365e-05,
+        "repair_seconds": 0.05595184999992853
+      },
+      "world_gan": {
+        "attempts": 300,
+        "generated": 300,
+        "raw_reachable": 0,
+        "passed": 300,
+        "statuses": {
+          "passed": 300
+        },
+        "edited_voxels": {
+          "mean": 423.4766666666667,
+          "median": 336.5,
+          "p90": 749.0000000000002
+        },
+        "repair_per_100": {
+          "mean": 61.95323260604741,
+          "median": 40.43527904645204,
+          "p90": 135.36521136521142
+        },
+        "final_air": {
+          "mean": 1419.1733333333334,
+          "median": 795.0,
+          "p90": 3584.1000000000004
+        },
+        "route_errors": {
+          "mean": 160.53333333333333,
+          "median": 156.5,
+          "p90": 232.20000000000005
+        },
+        "off_route_edits": {
+          "mean": 282.6766666666667,
+          "median": 201.5,
+          "p90": 605.8000000000002
+        },
+        "witness_moves": {
+          "mean": 68.83666666666667,
+          "median": 66.0,
+          "p90": 114.0
+        },
+        "raw_air": {
+          "mean": 1494.81,
+          "median": 762.0,
+          "p90": 3942.6000000000004
+        },
+        "lock_edits": {
+          "mean": 160.53333333333333,
+          "median": 156.5,
+          "p90": 232.20000000000005
+        },
+        "input_pairs": 327,
+        "retained_pairs": 323,
+        "necessary_pairs": 323,
+        "exact_pairs": 263,
+        "raw_copy": 0,
+        "final_copy": 0,
+        "gated_outputs": 231,
+        "lock_reachable": 300,
+        "lock_gates_preserved": 218,
+        "final_gates_preserved": 227,
+        "lock_necessary_pairs": 314,
+        "draft_seconds": 0.02918890000000829,
+        "repair_seconds": 0.05528584999956365
+      },
+      "wfc_route": {
+        "attempts": 300,
+        "generated": 300,
+        "raw_reachable": 300,
+        "passed": 300,
+        "statuses": {
+          "passed": 300
+        },
+        "edited_voxels": {
+          "mean": 1274.04,
+          "median": 1229.0,
+          "p90": 1862.7000000000003
+        },
+        "repair_per_100": {
+          "mean": 56.98381392649626,
+          "median": 49.630154457989605,
+          "p90": 100.58205677699293
+        },
+        "final_air": {
+          "mean": 2515.1833333333334,
+          "median": 2535.0,
+          "p90": 3287.2
+        },
+        "route_errors": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p90": 0.0
+        },
+        "off_route_edits": {
+          "mean": 1273.13,
+          "median": 1228.0,
+          "p90": 1860.9
+        },
+        "witness_moves": {
+          "mean": 64.52333333333333,
+          "median": 63.0,
+          "p90": 102.10000000000002
+        },
+        "raw_air": {
+          "mean": 3677.3433333333332,
+          "median": 3649.5,
+          "p90": 4575.3
+        },
+        "lock_edits": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p90": 0.0
+        },
+        "input_pairs": 327,
+        "retained_pairs": 324,
+        "necessary_pairs": 324,
+        "exact_pairs": 265,
+        "raw_copy": 0,
+        "final_copy": 0,
+        "gated_outputs": 231,
+        "lock_reachable": 300,
+        "lock_gates_preserved": 72,
+        "final_gates_preserved": 228,
+        "lock_necessary_pairs": 137,
+        "draft_seconds": 7.283549100000073,
+        "repair_seconds": 0.6856730500003323
+      },
+      "wfc": {
+        "attempts": 300,
+        "generated": 300,
+        "raw_reachable": 0,
+        "passed": 300,
+        "statuses": {
+          "passed": 300
+        },
+        "edited_voxels": {
+          "mean": 1450.9133333333334,
+          "median": 1412.5,
+          "p90": 2099.2000000000007
+        },
+        "repair_per_100": {
+          "mean": 179.43601565763583,
+          "median": 127.37202253183987,
+          "p90": 328.3909385174085
+        },
+        "final_air": {
+          "mean": 1090.8533333333332,
+          "median": 1042.0,
+          "p90": 1715.6000000000001
+        },
+        "route_errors": {
+          "mean": 161.11,
+          "median": 156.0,
+          "p90": 238.0
+        },
+        "off_route_edits": {
+          "mean": 1308.2166666666667,
+          "median": 1257.0,
+          "p90": 1970.6000000000004
+        },
+        "witness_moves": {
+          "mean": 69.27,
+          "median": 66.5,
+          "p90": 114.0
+        },
+        "raw_air": {
+          "mean": 2114.213333333333,
+          "median": 2111.0,
+          "p90": 2919.9000000000005
+        },
+        "lock_edits": {
+          "mean": 161.11,
+          "median": 156.0,
+          "p90": 238.0
+        },
+        "input_pairs": 327,
+        "retained_pairs": 327,
+        "necessary_pairs": 327,
+        "exact_pairs": 267,
+        "raw_copy": 0,
+        "final_copy": 0,
+        "gated_outputs": 231,
+        "lock_reachable": 300,
+        "lock_gates_preserved": 223,
+        "final_gates_preserved": 231,
+        "lock_necessary_pairs": 319,
+        "draft_seconds": 5.864644999999655,
+        "repair_seconds": 0.190041249999922
+      },
+      "wfc_one_example": {
+        "attempts": 300,
+        "generated": 270,
+        "raw_reachable": 0,
+        "passed": 270,
+        "statuses": {
+          "contradiction": 30,
+          "passed": 270
+        },
+        "edited_voxels": {
+          "mean": 1226.7074074074073,
+          "median": 1069.0,
+          "p90": 2139.3999999999996
+        },
+        "repair_per_100": {
+          "mean": 130.80636415386158,
+          "median": 76.09193952117568,
+          "p90": 235.98520703779948
+        },
+        "final_air": {
+          "mean": 1612.1814814814816,
+          "median": 1454.5,
+          "p90": 2994.7999999999997
+        },
+        "route_errors": {
+          "mean": 160.27407407407406,
+          "median": 156.0,
+          "p90": 236.1
+        },
+        "off_route_edits": {
+          "mean": 1086.2407407407406,
+          "median": 962.5,
+          "p90": 2031.6
+        },
+        "witness_moves": {
+          "mean": 68.58888888888889,
+          "median": 66.0,
+          "p90": 114.1
+        },
+        "raw_air": {
+          "mean": 2439.133333333333,
+          "median": 2332.5,
+          "p90": 4048.6
+        },
+        "lock_edits": {
+          "mean": 160.27407407407406,
+          "median": 156.0,
+          "p90": 236.1
+        },
+        "input_pairs": 302,
+        "retained_pairs": 302,
+        "necessary_pairs": 302,
+        "exact_pairs": 245,
+        "raw_copy": 0,
+        "final_copy": 0,
+        "gated_outputs": 212,
+        "lock_reachable": 270,
+        "lock_gates_preserved": 201,
+        "final_gates_preserved": 212,
+        "lock_necessary_pairs": 290,
+        "draft_seconds": 8.455360249998193,
+        "repair_seconds": 0.12008440000045084
+      }
+    }
+  }
+}
