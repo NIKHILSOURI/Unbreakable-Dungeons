@@ -136,8 +136,30 @@ The method is quantum-inspired (tensor trains) and runs on classical hardware; a
 - Final numbers: `docs/RESULTS.md`. Figures: `results/figures/` (F3 generated grid, F4 share vs steps, F5 ladder, F6
   rate-distortion, F6b scaling, F7 share vs N, F8 endless chain, F9 bond spectra, F10 bond truncation), redrawn by
   `scripts/make_figures.py`. New: TT vs PCA table, environments table and grids, timing table, demo stills.
-- Citations checked so far: `paper/refs_missing.bib`.
+- Venue: FDG 2027 via EasyChair, ACM single column, up to 16 pages excluding references, double anonymised. Abstract
+  and metadata 4 Jan 2027, full paper 11 Jan 2027. Draft on Tarun's Overleaf.
+- Baselines (added 15 Dec): `docs/RESULTS.md` 7d (dungeons, GPU, full World-GAN) and 7e (Dream-Cubed, no World-GAN);
+  split table by `scripts/e19_split.py <rows.csv>`. Claims that hold:
+  - Ours beats WFC (3 versions), full-size World-GAN and every non-copy control on dungeons (p <= 2e-13).
+  - Every method that needs less repair on dungeons copies a training level (retrieval, random raw level; 300/300 raw
+    copies, ours 0). Say "among methods that make new levels, ours needs the least repair".
+  - Random raw real levels beat ours slightly on dungeons (23.63 vs 25.27, p = 2e-5): no tie or win claim.
+  - Dream-Cubed: ours wins route by route against every method, retrieval and the real level included, and has the
+    lowest median; on the mean retrieval, the real level and the pre-self-training model are lower. Report both.
+  - The on/off-route split was added after the CPU pilot: call it a secondary analysis.
+- Designer (E20, Tarun): openness, branches and winding barely change the output when shifted alone, symmetry only a
+  little (`results/e20_controls/metrics.json`, `results/e20_gpu`). Tarun fixes them or the paper claims only the controls
+  that work (environment, shape, room, rise, hazards, locks). Demo: `python -u demo/server.py --design`.
+- No figure yet for the baselines (repair per method, dungeons and Dream-Cubed); make one if space allows.
+- Related work draft: `paper/related_work.tex` + `paper/related_work.bib` (21 entries checked 14 Dec). It supersedes
+  `paper/refs_missing.bib` (5 shared keys; the only extra entry there, ferreira2025qrc, is quantum hardware work, not
+  needed since E13 was dropped). Match keys to the Overleaf bib; mawhorter2010ore still needs pages and DOI.
 - Style: `docs/paper-style-guide.md`. No em-dashes; never "GPT" (small transformer, not a language model).
+- Future work line: Doom (keycards and locked doors) as a real-game test of the key-door guarantee; Doom data dropped
+  14 Dec (2.5D, licence, time).
+- Before submitting: no author names, GitHub user or repo URL, acknowledgements or funding in the PDF, figures, video or
+  supplementary files; the generation video MP4 still shows "nothing staged" (re-record from `demo/gen_video.html` or
+  cut that card). Dream-Cubed: show generated levels only, never real chunks.
 - Limitations to state: no human study (the A* bot walk stands in, spec 11.7); TT tokens tie PCA tokens on quality
   (their advantage is size and scaling); plain mode (no cleanup) does not beat the null; no VQ-VAE tokenizer comparison
   (the version without TT is PCA); the full pipeline runs at 32³ only (E12 scales the tokenizer, not generation).
@@ -168,7 +190,11 @@ The method is quantum-inspired (tensor trains) and runs on classical hardware; a
 - E5 baselines B3 (no route) and B4 (PCA) were not self-trained; task 1 fixes B4.
 - The seam metric separates real from glued seams only weakly (0.035 vs 0.044).
 - `fix_dead_space` stops joining after a 0.15 s time budget, so the guarantee's output can depend on CPU speed and
-  load (found 29 Nov on noise grids). Consider an iteration budget before any final rerun.
+  load (found 29 Nov on noise grids). Consider an iteration budget before any final rerun. Tarun's E19 study uses
+  the new `join_attempts` cap (fixed work), so its numbers do not depend on CPU speed; earlier results keep the time budget.
+- E19: random raw levels gave slightly different results on the CPU pilot and the GPU run (0/300 trace hashes match);
+  cause not checked. Dream-Cubed E19: 69/600 of our levels and 55/600 real levels exactly match a training chunk;
+  cause not checked.
 - E18 runs `20261129-162700` and `-162836` are short start-up tests. In the 30-minute run (`-163100`) the chunk
   files on disk were overwritten by their metadata (bug, fixed); its sizes and exact-reload checks were taken before
   that, and the disk-reload timing comes from the video run (`-170458`).
